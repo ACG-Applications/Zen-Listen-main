@@ -146,7 +146,7 @@ const WordBlock = ({
 
   const buttonClasses = {
     available:
-      "bg-white dark:bg-surface border-gray-200 dark:border-line-2 text-gray-700 dark:text-body hover:border-gray-300 dark:hover:border-line-2 hover:shadow hover:text-black dark:hover:text-ink",
+      "bg-surface border-gray-200 dark:border-line-2 text-gray-700 dark:text-body hover:border-gray-300 dark:hover:border-line-2 hover:shadow hover:text-black dark:hover:text-ink",
     selected: "bg-gray-50 dark:bg-raised border-gray-200 dark:border-line-2 text-black dark:text-ink hover:bg-gray-100 dark:hover:bg-white/10",
     correct: "bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/30 text-green-600 dark:text-green-300 cursor-default",
   }[variant];
@@ -154,7 +154,7 @@ const WordBlock = ({
   return (
     <div className="relative group hover:z-50">
       {showTooltip && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white dark:bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
           {showWordFurigana && hasFurigana && (
             <div className="text-base font-semibold">
               <FuriganaText text={chunk.furigana} showFurigana={true} />
@@ -165,7 +165,7 @@ const WordBlock = ({
             <div className="text-xs text-gray-600 dark:text-body font-medium">{chunk.en}</div>
           )}
 
-          <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white dark:border-t-surface" />
+          <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-surface" />
         </div>
       )}
 
@@ -238,7 +238,7 @@ const App: React.FC = () => {
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", isDark ? "#090c11" : "#fdfdfd");
+      ?.setAttribute("content", isDark ? "#090c11" : "#f6f1e6");
   }, [theme]);
 
   // Handle Esc key for closing modal
@@ -513,7 +513,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-[#fdfdfd] dark:bg-page text-[#2c2c2c] dark:text-ink selection:bg-gray-100 dark:selection:bg-white/10 font-sans transition-all duration-700">
+    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-gray-100 dark:selection:bg-white/10 font-sans transition-all duration-700">
 
       {/* --- HOW TO MODAL --- */}
       {isHowToOpen && (
@@ -522,7 +522,7 @@ const App: React.FC = () => {
           onClick={() => setIsHowToOpen(false)}
         >
           <div
-            className="bg-white dark:bg-surface rounded-2xl shadow-xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95 duration-200"
+            className="bg-surface rounded-2xl shadow-xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-center mb-6">
@@ -800,7 +800,7 @@ const App: React.FC = () => {
           <button
             onClick={() => navigateHistory("prev")}
             disabled={!canGoBack}
-            className={`px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-white dark:bg-surface shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink" : "pointer-events-none"}`}
+            className={`px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-surface shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink" : "pointer-events-none"}`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -824,7 +824,7 @@ const App: React.FC = () => {
           {isViewingHistory && (
             <button
               onClick={() => navigateHistory("next")}
-              className="px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-white dark:bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink active:scale-90 flex items-center space-x-2"
+              className="px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink active:scale-90 flex items-center space-x-2"
             >
               <span className="text-[10px] font-bold tracking-[0.2em] uppercase">
                 Next
@@ -1075,11 +1075,11 @@ const App: React.FC = () => {
                         >
                           {/* Tooltip */}
                           {showEigo && chunk.en !== "?" && (
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white dark:bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
                               <div className="text-xs text-gray-600 dark:text-body font-medium">
                                 {chunk.en}
                               </div>
-                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white dark:border-t-surface" />
+                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-surface" />
                             </div>
                           )}
 
@@ -1112,11 +1112,11 @@ const App: React.FC = () => {
                         >
                           {/* Tooltip */}
                           {showEigo && chunk.en !== "?" && (
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white dark:bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
                               <div className="text-xs text-gray-600 dark:text-body font-medium">
                                 {chunk.en}
                               </div>
-                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white dark:border-t-surface" />
+                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-surface" />
                             </div>
                           )}
 
@@ -1147,7 +1147,7 @@ const App: React.FC = () => {
                     Reveal English
                   </button>
                 ) : (
-                  <p className="text-xl text-gray-600 dark:text-body font-light tracking-wide animate-in fade-in duration-300">
+                  <p className="text-xl text-gray-700 dark:text-body font-light tracking-wide animate-in fade-in duration-300">
                     {displayedSentence.translation}
                   </p>
                 )}
@@ -1323,7 +1323,7 @@ const App: React.FC = () => {
                           className={`w-full mt-4 py-3 rounded-xl border flex items-center justify-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${
                             isSequencePlaying
                               ? "bg-gray-50 dark:bg-raised text-gray-400 dark:text-muted border-gray-200 dark:border-line-2 cursor-wait"
-                              : "bg-white dark:bg-surface text-black dark:text-ink border-gray-300 dark:border-line-2 hover:bg-gray-50 dark:hover:bg-raised hover:border-gray-400 dark:hover:border-line-2 active:scale-[0.98]"
+                              : "bg-surface text-black dark:text-ink border-gray-300 dark:border-line-2 hover:bg-gray-50 dark:hover:bg-raised hover:border-gray-400 dark:hover:border-line-2 active:scale-[0.98]"
                           }`}
                         >
                           {isSequencePlaying ? (

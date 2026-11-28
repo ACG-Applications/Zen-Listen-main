@@ -9,9 +9,9 @@
 :root {
   color-scheme: light;
 
-  --zl-page: 253 253 253; /* #fdfdfd — page background */
-  --zl-body-bg: 250 250 250; /* #fafafa — behind the app shell */
-  --zl-surface: 255 255 255; /* cards, word blocks */
+  --zl-page: 246 241 230; /* #f6f1e6 — warm cream, easier than white */
+  --zl-body-bg: 246 241 230; /* matches the page so overscroll has no seam */
+  --zl-surface: 255 252 246; /* #fffcf6 — warm white cards and word blocks */
   --zl-raised: 249 250 251; /* hovered / secondary surfaces */
   --zl-line: 243 244 246; /* hairline borders */
   --zl-line-2: 229 231 235; /* stronger borders */

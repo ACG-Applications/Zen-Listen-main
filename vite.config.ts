@@ -27,8 +27,8 @@ export default defineConfig(() => {
             name: 'Zen Listen',
             short_name: 'Zen Listen',
             description: 'JLPT Listening and Typing Practice',
-            theme_color: '#fdfdfd',
-            background_color: '#fdfdfd',
+            theme_color: '#f6f1e6',
+            background_color: '#f6f1e6',
             display: 'standalone',
             start_url: '/Zen-Listen-main/', 
             icons: [
