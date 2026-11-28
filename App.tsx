@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { getShuffledBank, shuffle } from "./services/sentenceService";
 import { parseFurigana } from "./services/furigana";
+import { AUTOMATIC, voiceLabel, type VoiceLike } from "./services/voices";
+import { useVoice } from "./hooks/useVoice";
 import { useRecorder } from "./hooks/useRecorder";
 import { JapaneseSentence, AppState, JLPTLevel, WordChunk } from "./types";
 
@@ -127,6 +129,42 @@ const Toggle = ({
   </label>
 );
 
+const VoicePicker = ({ voice }: { voice: ReturnType<typeof useVoice> }) => (
+  <div className="flex flex-col items-end space-y-1">
+    <div className="flex items-center space-x-3">
+      <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted">
+        Voice
+      </span>
+      <select
+        value={voice.selectedURI}
+        onChange={(event) => voice.select(event.target.value)}
+        aria-label="Speech voice"
+        className="max-w-[13rem] cursor-pointer truncate border-b border-line-2 bg-transparent pb-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-500 transition-colors hover:text-black focus:outline-none dark:text-muted dark:hover:text-ink"
+      >
+        <option value={AUTOMATIC}>Automatic</option>
+        {voice.voices.map((item) => (
+          <option key={item.voiceURI} value={item.voiceURI}>
+            {voiceLabel(item)}
+            {item.localService ? "" : " · online"}
+          </option>
+        ))}
+      </select>
+    </div>
+
+    {voice.resolved.reason === "offline-substitute" &&
+      voice.resolved.voice && (
+        <p className="text-[10px] text-gray-500 dark:text-muted">
+          Offline — using {voiceLabel(voice.resolved.voice)}
+        </p>
+      )}
+    {voice.resolved.reason === "online-unavailable" && (
+      <p className="text-[10px] text-gray-500 dark:text-muted">
+        Offline — this voice needs a connection
+      </p>
+    )}
+  </div>
+);
+
 const WordBlock = ({
   chunk,
   showEigo,
@@ -213,6 +251,7 @@ const App: React.FC = () => {
   const [isHowToOpen, setIsHowToOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  const voice = useVoice();
   const recorder = useRecorder();
 
   const initialBankRef = useRef<WordChunk[]>([]);
@@ -270,15 +309,39 @@ const App: React.FC = () => {
     osc.stop(ctx.currentTime + 0.5);
   }, []);
 
-  const speak = useCallback((text: string, rate: number = 0.9) => {
-    if (!text) return;
-    if (document.hidden) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ja-JP";
-    utterance.rate = rate;
-    window.speechSynthesis.speak(utterance);
-  }, []);
+  const speak = useCallback(
+    (text: string, rate: number = 0.9) => {
+      if (!text) return;
+      if (document.hidden) return;
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+
+      const utter = (voiceToUse: VoiceLike | null, allowRetry: boolean) => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "ja-JP";
+        utterance.rate = rate;
+        if (voiceToUse) utterance.voice = voiceToUse as SpeechSynthesisVoice;
+
+        if (allowRetry) {
+          utterance.onerror = (event: SpeechSynthesisErrorEvent) => {
+            // A cloud voice while offline fails with "network"; retry once on a
+            // local voice so the sentence is still spoken.
+            if (event.error !== "network") return;
+            const fallback = voice.offlineFallback;
+            if (fallback && fallback.voiceURI !== voiceToUse?.voiceURI) {
+              utter(fallback, false);
+            }
+          };
+        }
+
+        synth.speak(utterance);
+      };
+
+      utter(voice.resolved.voice, true);
+    },
+    [voice.resolved.voice, voice.offlineFallback],
+  );
 
   const initSession = useCallback(
     async (targetLevel: JLPTLevel = level) => {
@@ -630,6 +693,12 @@ const App: React.FC = () => {
                     <strong>Word Audio:</strong> Speaks each word as you tap it.
                   </li>
                   <li>
+                    <strong>Voice:</strong> Chooses the Japanese voice. Automatic
+                    uses the browser default; online voices (marked “· online”)
+                    fall back to a local voice such as Sayaka when you are
+                    offline.
+                  </li>
+                  <li>
                     <strong>Dark Mode:</strong> Use the moon/sun button next to
                     the JLPT levels to switch themes. Your choice is remembered
                     on this device.
@@ -744,25 +813,28 @@ const App: React.FC = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="flex items-center justify-end space-x-6 md:hidden">
-            <button
-              onClick={() => {
-                setIsMenuOpen(false);
-                setIsHowToOpen(true);
-              }}
-              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
-            >
-              How To
-            </button>
-            <button
-              onClick={() => {
-                setIsMenuOpen(false);
-                handleReset();
-              }}
-              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-400 transition-colors"
-            >
-              Reset Session
-            </button>
+          <div className="flex w-full flex-col items-end space-y-3 md:hidden">
+            <div className="flex items-center justify-end space-x-6">
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setIsHowToOpen(true);
+                }}
+                className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+              >
+                How To
+              </button>
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  handleReset();
+                }}
+                className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-400 transition-colors"
+              >
+                Reset Session
+              </button>
+            </div>
+            <VoicePicker voice={voice} />
           </div>
         )}
 
@@ -792,6 +864,11 @@ const App: React.FC = () => {
             checked={showWordFurigana}
             onChange={() => setShowWordFurigana(!showWordFurigana)}
           />
+        </div>
+
+        {/* Voice choice: set once, so it stays out of the way on phones. */}
+        <div className="hidden items-center justify-end md:flex">
+          <VoicePicker voice={voice} />
         </div>
       </div>
 
