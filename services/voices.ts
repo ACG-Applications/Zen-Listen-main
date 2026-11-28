@@ -96,7 +96,16 @@ export function resolveVoice({
   selectedName?: string;
   online: boolean;
 }): ResolvedVoice {
-  if (!selectedURI && !selectedName) return { voice: null, reason: "automatic" };
+  if (!selectedURI && !selectedName) {
+    // Automatic normally means "leave it to the browser", but a browser whose
+    // ja-JP default is a cloud voice (Edge's Natural voices, Chrome's Google one)
+    // cannot speak at all while offline, so prefer a local voice up front instead
+    // of burning a failed attempt first.
+    const local = online ? null : preferredOfflineVoice(voices);
+    return local
+      ? { voice: local, reason: "offline-substitute" }
+      : { voice: null, reason: "automatic" };
+  }
 
   const chosen =
     voices.find((voice) => voice.voiceURI === selectedURI) ??

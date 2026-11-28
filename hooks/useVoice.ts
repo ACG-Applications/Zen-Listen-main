@@ -53,33 +53,37 @@ const listVoices = (): VoiceLike[] => {
  */
 export function useVoice() {
   const [voices, setVoices] = useState<VoiceLike[]>(listVoices);
+  const [ready, setReady] = useState(false);
   const [stored, setStored] = useState<StoredVoice | null>(readStoredVoice);
   const [online, setOnline] = useState<boolean>(() =>
     typeof navigator === "undefined" ? true : navigator.onLine !== false,
   );
 
   useEffect(() => {
-    const sync = () => setVoices((current) => {
+    const sync = () => {
       const next = listVoices();
-      // Avoid a re-render loop when the browser hands back the same set.
-      if (
+      if (next.length > 0) setReady(true);
+      setVoices((current) =>
         current.length === next.length &&
         current.every((voice, i) => voice.voiceURI === next[i]?.voiceURI)
-      ) {
-        return current;
-      }
-      return next;
-    });
+          ? current
+          : next,
+      );
+    };
 
     const synth = window.speechSynthesis;
     synth?.addEventListener?.("voiceschanged", sync);
     // Chrome can fire voiceschanged before the list is populated; check again.
-    const timers = [300, 1200, 3000].map((ms) => window.setTimeout(sync, ms));
+    const timers = [300, 1200].map((ms) => window.setTimeout(sync, ms));
+    // If nothing ever arrives, stop waiting so the UI can say there are no voices
+    // instead of showing a permanently empty picker.
+    const settle = window.setTimeout(() => setReady(true), 3000);
     sync();
 
     return () => {
       synth?.removeEventListener?.("voiceschanged", sync);
       timers.forEach((timer) => window.clearTimeout(timer));
+      window.clearTimeout(settle);
     };
   }, []);
 
@@ -122,6 +126,9 @@ export function useVoice() {
   return {
     /** Japanese voices only, offline-capable first. */
     voices: japanese,
+    /** True once the browser has answered (or we have waited long enough) so the
+     *  UI can distinguish "still loading" from "this browser has none". */
+    ready,
     /** Best voice that works without a connection, for retry-after-network-error. */
     offlineFallback: useMemo(() => preferredOfflineVoice(voices), [voices]),
     /** True when at least one offline-capable Japanese voice is installed. */

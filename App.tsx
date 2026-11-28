@@ -162,6 +162,11 @@ const VoicePicker = ({ voice }: { voice: ReturnType<typeof useVoice> }) => (
         Offline — this voice needs a connection
       </p>
     )}
+    {voice.ready && voice.voices.length === 0 && (
+      <p className="text-[10px] text-gray-500 dark:text-muted">
+        No Japanese voices in this browser
+      </p>
+    )}
   </div>
 );
 
