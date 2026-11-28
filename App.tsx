@@ -107,7 +107,7 @@ const Toggle = ({
   onChange: () => void;
 }) => (
   <label className="flex items-center cursor-pointer space-x-3 group">
-    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted group-hover:text-black dark:group-hover:text-ink transition-colors">
+    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted group-hover:text-black dark:group-hover:text-ink transition-colors">
       {label}
     </span>
     <div className="relative">
@@ -146,15 +146,15 @@ const WordBlock = ({
 
   const buttonClasses = {
     available:
-      "bg-surface border-gray-200 dark:border-line-2 text-gray-700 dark:text-body hover:border-gray-300 dark:hover:border-line-2 hover:shadow hover:text-black dark:hover:text-ink",
-    selected: "bg-gray-50 dark:bg-raised border-gray-200 dark:border-line-2 text-black dark:text-ink hover:bg-gray-100 dark:hover:bg-white/10",
+      "bg-surface border-line text-gray-700 dark:text-body hover:border-line-2 hover:shadow hover:text-black dark:hover:text-ink",
+    selected: "bg-raised border-line-2 text-black dark:text-ink hover:bg-line",
     correct: "bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/30 text-green-600 dark:text-green-300 cursor-default",
   }[variant];
 
   return (
     <div className="relative group hover:z-50">
       {showTooltip && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
           {showWordFurigana && hasFurigana && (
             <div className="text-base font-semibold">
               <FuriganaText text={chunk.furigana} showFurigana={true} />
@@ -513,7 +513,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-gray-100 dark:selection:bg-white/10 font-sans transition-all duration-700">
+    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700">
 
       {/* --- HOW TO MODAL --- */}
       {isHowToOpen && (
@@ -531,7 +531,7 @@ const App: React.FC = () => {
               </h2>
               <button
                 onClick={() => setIsHowToOpen(false)}
-                className="text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+                className="text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -672,7 +672,7 @@ const App: React.FC = () => {
               className={`text-xs font-semibold tracking-[0.4em] transition-all duration-300 ${
                 level === lvl
                   ? "text-black dark:text-ink scale-125"
-                  : "text-gray-200 dark:text-white/20 hover:text-gray-400 dark:hover:text-muted"
+                  : "text-gray-200 dark:text-white/20 hover:text-gray-500 dark:hover:text-muted"
               }`}
             >
               {lvl}
@@ -689,7 +689,7 @@ const App: React.FC = () => {
             title={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="flex h-6 w-6 items-center justify-center rounded-full text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 dark:focus-visible:ring-white/30"
+            className="flex h-6 w-6 items-center justify-center rounded-full text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 dark:focus-visible:ring-white/30"
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -699,7 +699,7 @@ const App: React.FC = () => {
           <div className="hidden items-center space-x-6 md:flex">
           <button
             onClick={() => setIsHowToOpen(true)}
-            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors flex items-center space-x-1"
+            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors flex items-center space-x-1"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -720,7 +720,7 @@ const App: React.FC = () => {
 
           <button
             onClick={handleReset}
-            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-400 transition-colors"
+            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-400 transition-colors"
           >
             Reset Session
           </button>
@@ -732,7 +732,7 @@ const App: React.FC = () => {
             aria-haspopup="true"
             aria-expanded={isMenuOpen}
             aria-label="Session menu"
-            className="md:hidden text-sm leading-none font-bold text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors px-1"
+            className="md:hidden text-sm leading-none font-bold text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors px-1"
           >
             ⋯
           </button>
@@ -750,7 +750,7 @@ const App: React.FC = () => {
                 setIsMenuOpen(false);
                 setIsHowToOpen(true);
               }}
-              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
             >
               How To
             </button>
@@ -759,7 +759,7 @@ const App: React.FC = () => {
                 setIsMenuOpen(false);
                 handleReset();
               }}
-              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-400 transition-colors"
+              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-400 transition-colors"
             >
               Reset Session
             </button>
@@ -800,7 +800,7 @@ const App: React.FC = () => {
           <button
             onClick={() => navigateHistory("prev")}
             disabled={!canGoBack}
-            className={`px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-surface shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink" : "pointer-events-none"}`}
+            className={`px-5 py-3 rounded-full border border-line bg-surface shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-line-2 text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink" : "pointer-events-none"}`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -824,7 +824,7 @@ const App: React.FC = () => {
           {isViewingHistory && (
             <button
               onClick={() => navigateHistory("next")}
-              className="px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink active:scale-90 flex items-center space-x-2"
+              className="px-5 py-3 rounded-full border border-line bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-line-2 text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink active:scale-90 flex items-center space-x-2"
             >
               <span className="text-[10px] font-bold tracking-[0.2em] uppercase">
                 Next
@@ -891,13 +891,13 @@ const App: React.FC = () => {
                   <audio controls src={recording.before} className="h-9" />
                   <button
                     onClick={handleRecordBefore}
-                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                   >
                     Re-record
                   </button>
                   <button
                     onClick={handleDeleteBefore}
-                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
                     aria-label="Delete recording"
                   >
                     ✕
@@ -907,7 +907,7 @@ const App: React.FC = () => {
                 <button
                   onClick={handleRecordBefore}
                   disabled={appState === AppState.LOADING || !sentence}
-                  className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors disabled:opacity-40 ${recorder.isRecording ? "text-red-500 dark:text-red-400" : "text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink"}`}
+                  className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors disabled:opacity-40 ${recorder.isRecording ? "text-red-500 dark:text-red-400" : "text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink"}`}
                 >
                   {recorder.isRecording ? (
                     <svg
@@ -950,10 +950,10 @@ const App: React.FC = () => {
 
         {!isViewingHistory && (
           <div className="w-full space-y-8">
-            <div className="relative flex flex-col items-center min-h-[100px] justify-center border-b border-gray-100 dark:border-line pb-4 pt-4">
+            <div className="relative flex flex-col items-center min-h-[100px] justify-center border-b border-line pb-4 pt-4">
               <div className="flex flex-wrap justify-center gap-3 items-center">
                 {selectedWords.length === 0 && (
-                  <span className="text-gray-400 dark:text-muted text-xl font-light tracking-wide mt-2">
+                  <span className="text-gray-500 dark:text-muted text-xl font-light tracking-wide mt-2">
                     Tap words below to build the sentence
                   </span>
                 )}
@@ -994,7 +994,7 @@ const App: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
                     <button
                       onClick={playMySentence}
-                      className="flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+                      className="flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1020,7 +1020,7 @@ const App: React.FC = () => {
                     </button>
                     <button
                       onClick={handleClearAll}
-                      className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-400 transition-colors"
+                      className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-400 transition-colors"
                     >
                       Clear All
                     </button>
@@ -1075,7 +1075,7 @@ const App: React.FC = () => {
                         >
                           {/* Tooltip */}
                           {showEigo && chunk.en !== "?" && (
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
                               <div className="text-xs text-gray-600 dark:text-body font-medium">
                                 {chunk.en}
                               </div>
@@ -1112,7 +1112,7 @@ const App: React.FC = () => {
                         >
                           {/* Tooltip */}
                           {showEigo && chunk.en !== "?" && (
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-surface border border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
                               <div className="text-xs text-gray-600 dark:text-body font-medium">
                                 {chunk.en}
                               </div>
@@ -1142,7 +1142,7 @@ const App: React.FC = () => {
                 {!isViewingHistory && !showTranslation ? (
                   <button
                     onClick={() => setShowTranslation(true)}
-                    className="text-xs font-semibold tracking-[0.1em] text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors border-b border-gray-200 dark:border-line-2 hover:border-black dark:hover:border-ink pb-0.5"
+                    className="text-xs font-semibold tracking-[0.1em] text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors border-b border-line-2 hover:border-black dark:hover:border-ink pb-0.5"
                   >
                     Reveal English
                   </button>
@@ -1166,7 +1166,7 @@ const App: React.FC = () => {
               <div className="w-full max-w-lg mx-auto">
                 <button
                   onClick={() => setShadowOpen((v) => !v)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3 text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                   aria-expanded={shadowOpen}
                 >
                   <span>Shadow &amp; Compare</span>
@@ -1221,7 +1221,7 @@ const App: React.FC = () => {
                     </div>
 
                     {/* 2. First Impression */}
-                    <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 dark:bg-raised border border-gray-100 dark:border-line">
+                    <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-raised border border-line">
                       <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted">
                         My first impression
                       </span>
@@ -1234,7 +1234,7 @@ const App: React.FC = () => {
                           />
                           <button
                             onClick={handleDeleteBefore}
-                            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
                             aria-label="Delete first impression"
                           >
                             ✕
@@ -1249,7 +1249,7 @@ const App: React.FC = () => {
 
                     {/* 3. Post-Solve Attempt */}
                     {recorder.isSupported && (
-                      <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 dark:bg-raised border border-gray-100 dark:border-line">
+                      <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-raised border border-line">
                         <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted">
                           {recorder.isRecording
                             ? "Recording…"
@@ -1266,13 +1266,13 @@ const App: React.FC = () => {
                             />
                             <button
                               onClick={handleRecordAfter}
-                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
+                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                             >
                               Re-record
                             </button>
                             <button
                               onClick={handleDeleteAfter}
-                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
                               aria-label="Delete second attempt"
                             >
                               ✕
@@ -1281,7 +1281,7 @@ const App: React.FC = () => {
                         ) : (
                           <button
                             onClick={handleRecordAfter}
-                            className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${recorder.isRecording ? "text-red-500 dark:text-red-400" : "text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink"}`}
+                            className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${recorder.isRecording ? "text-red-500 dark:text-red-400" : "text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink"}`}
                           >
                             {recorder.isRecording ? (
                               <svg
@@ -1322,14 +1322,14 @@ const App: React.FC = () => {
                           disabled={isSequencePlaying}
                           className={`w-full mt-4 py-3 rounded-xl border flex items-center justify-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${
                             isSequencePlaying
-                              ? "bg-gray-50 dark:bg-raised text-gray-400 dark:text-muted border-gray-200 dark:border-line-2 cursor-wait"
-                              : "bg-surface text-black dark:text-ink border-gray-300 dark:border-line-2 hover:bg-gray-50 dark:hover:bg-raised hover:border-gray-400 dark:hover:border-line-2 active:scale-[0.98]"
+                              ? "bg-raised text-gray-500 dark:text-muted border-line-2 cursor-wait"
+                              : "bg-surface text-black dark:text-ink border-line-2 hover:bg-raised hover:border-line-2 active:scale-[0.98]"
                           }`}
                         >
                           {isSequencePlaying ? (
                             <>
                               <svg
-                                className="animate-spin h-4 w-4 text-gray-400 dark:text-muted"
+                                className="animate-spin h-4 w-4 text-gray-500 dark:text-muted"
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -1385,7 +1385,7 @@ const App: React.FC = () => {
         )}
       </div>
 
-      <footer className="mt-auto pt-8 text-[10px] text-gray-400 dark:text-muted opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full">
+      <footer className="mt-auto pt-8 text-[10px] text-gray-500 dark:text-muted opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full">
         Base code by{" "}
         <a
           href="https://github.com/chrisloveliverpool-debug/Zen-Listen"

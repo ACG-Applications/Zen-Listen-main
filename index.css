@@ -12,9 +12,9 @@
   --zl-page: 246 241 230; /* #f6f1e6 — warm cream, easier than white */
   --zl-body-bg: 246 241 230; /* matches the page so overscroll has no seam */
   --zl-surface: 255 252 246; /* #fffcf6 — warm white cards and word blocks */
-  --zl-raised: 249 250 251; /* hovered / secondary surfaces */
-  --zl-line: 243 244 246; /* hairline borders */
-  --zl-line-2: 229 231 235; /* stronger borders */
+  --zl-raised: 240 233 221; /* #f0e9dd — selected tiles, rows, hovers */
+  --zl-line: 235 227 213; /* #ebe3d5 — hairline borders */
+  --zl-line-2: 227 216 197; /* #e3d8c5 — card borders */
   --zl-ink: 0 0 0; /* primary text */
   --zl-body: 75 85 99; /* secondary text */
   --zl-muted: 156 163 175; /* labels, icons */
