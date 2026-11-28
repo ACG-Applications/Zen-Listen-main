@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { getShuffledBank, shuffle } from "./services/sentenceService";
 import { parseFurigana } from "./services/furigana";
 import { AUTOMATIC, voiceLabel, type VoiceLike } from "./services/voices";
