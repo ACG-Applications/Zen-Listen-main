@@ -1,8 +1,19 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { getShuffledBank, shuffle } from "./services/sentenceService";
 import { parseFurigana } from "./services/furigana";
 import { AUTOMATIC, voiceLabel, type VoiceLike } from "./services/voices";
+import {
+  MISS_GAP,
+  SET_SIZES,
+  buildStudySet,
+  deckAfterAnswer,
+  insertWithGap,
+  loadSetSize,
+  saveSetSize,
+} from "./services/study";
+import { countMastered } from "./services/progress";
 import { useVoice } from "./hooks/useVoice";
+import { useProgress } from "./hooks/useProgress";
 import { useRecorder } from "./hooks/useRecorder";
 import { JapaneseSentence, AppState, JLPTLevel, WordChunk } from "./types";
 
@@ -170,6 +181,74 @@ const VoicePicker = ({ voice }: { voice: ReturnType<typeof useVoice> }) => (
   </div>
 );
 
+const SetSizePicker = ({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (size: number) => void;
+}) => (
+  <div className="flex items-center space-x-3">
+    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted">
+      Set
+    </span>
+    <select
+      value={value === Infinity ? "all" : String(value)}
+      onChange={(event) =>
+        onChange(
+          event.target.value === "all" ? Infinity : Number(event.target.value),
+        )
+      }
+      aria-label="Sentences per study set"
+      title="Sentences per study set"
+      className="max-w-[9rem] cursor-pointer truncate border-b border-line-2 bg-transparent pb-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-500 transition-colors hover:text-black focus:outline-none dark:text-muted dark:hover:text-ink"
+    >
+      {SET_SIZES.map((size) => (
+        <option
+          key={String(size)}
+          value={size === Infinity ? "all" : String(size)}
+        >
+          {size === Infinity ? "All" : size}
+        </option>
+      ))}
+    </select>
+  </div>
+);
+
+/** Mastered / total for the current level: a rail on desktop, text on phones. */
+const ProgressRail = ({
+  level,
+  mastered,
+  total,
+}: {
+  level: JLPTLevel;
+  mastered: number;
+  total: number;
+}) => {
+  if (total === 0) return null;
+  const pct = Math.round((mastered / total) * 100);
+  return (
+    <div
+      className="fixed left-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex"
+      title={`${mastered} of ${total} ${level} sentences mastered`}
+      aria-label={`${mastered} of ${total} ${level} sentences mastered`}
+    >
+      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-muted">
+        {level}
+      </span>
+      <div className="relative h-44 w-1.5 overflow-hidden rounded-full bg-line-2 dark:bg-white/10">
+        <div
+          className="absolute inset-x-0 bottom-0 rounded-full bg-green-500/80 transition-[height] duration-700 dark:bg-green-400/70"
+          style={{ height: `${pct}%` }}
+        />
+      </div>
+      <span className="whitespace-nowrap text-[10px] font-semibold tabular-nums text-gray-500 dark:text-muted">
+        {mastered}/{total}
+      </span>
+    </div>
+  );
+};
+
 const HistoryNav = ({
   canGoBack,
   isViewingHistory,
@@ -310,8 +389,15 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<JapaneseSentence[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
 
-  // DECK STATE
-  const [remainingSentences, setRemainingSentences] = useState<JapaneseSentence[]>([]);
+  // DECK STATE — held in a ref so callbacks never read a stale deck.
+  const deckRef = useRef<JapaneseSentence[]>([]);
+  const bankCacheRef = useRef<Partial<Record<JLPTLevel, JapaneseSentence[]>>>({});
+  const [bank, setBank] = useState<{
+    level: JLPTLevel;
+    sentences: JapaneseSentence[];
+  } | null>(null);
+  const [setSize, setSetSize] = useState<number>(loadSetSize);
+  const [isRevealed, setIsRevealed] = useState(false);
 
   const [recording, setRecording] = useState<EphemeralRecordings>({});
   const [isSequencePlaying, setIsSequencePlaying] = useState(false);
@@ -326,6 +412,12 @@ const App: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const voice = useVoice();
+  const {
+    map: progressMap,
+    record: recordProgress,
+    reset: resetProgress,
+    getMap: getProgressMap,
+  } = useProgress();
   const recorder = useRecorder();
 
   const initialBankRef = useRef<WordChunk[]>([]);
@@ -417,32 +509,45 @@ const App: React.FC = () => {
     [voice.resolved.voice, voice.offlineFallback],
   );
 
+  const getBank = useCallback(async (targetLevel: JLPTLevel) => {
+    const cached = bankCacheRef.current[targetLevel];
+    if (cached) return cached;
+    const loaded = await getShuffledBank(targetLevel);
+    bankCacheRef.current[targetLevel] = loaded;
+    return loaded;
+  }, []);
+
   const initSession = useCallback(
-    async (targetLevel: JLPTLevel = level) => {
+    async (targetLevel: JLPTLevel = level, size: number = setSize) => {
       window.speechSynthesis.cancel();
 
       setAppState(AppState.LOADING);
       setSelectedWords([]);
       setAvailableWords([]);
       setIsCorrect(false);
+      setIsRevealed(false);
       setHistoryIndex(null);
       setRecording({});
       setShowTranslation(false);
       setIsSequencePlaying(false);
 
       try {
-        let deck = remainingSentences;
+        const fullBank = await getBank(targetLevel);
+        setBank({ level: targetLevel, sentences: fullBank });
 
-        // If the deck is empty, fetch a fresh shuffled bank
+        let deck = deckRef.current;
+
+        // An empty deck means the set is finished (or the level/size changed):
+        // build the next set from everything not yet mastered.
         if (deck.length === 0) {
-          deck = await getShuffledBank(targetLevel);
+          deck = buildStudySet(fullBank, getProgressMap(), targetLevel, size);
+          // Whole level mastered — keep practising by reviewing all of it again.
+          if (deck.length === 0) deck = fullBank;
         }
 
         // Pop the first sentence off the deck
         const newSentence = deck[0];
-        const newDeck = deck.slice(1);
-        
-        setRemainingSentences(newDeck);
+        deckRef.current = deck.slice(1);
 
         setSentence(newSentence);
         const shuffledBank = shuffle(newSentence.wordBank || []);
@@ -454,19 +559,39 @@ const App: React.FC = () => {
         setAppState(AppState.IDLE);
       }
     },
-    [level, remainingSentences],
+    [level, setSize, getBank, getProgressMap],
   );
 
   const handleReset = () => {
-    setRemainingSentences([]);
+    deckRef.current = [];
     initSession();
   };
 
   const handleLevelChange = (newLevel: JLPTLevel) => {
     if (newLevel === level) return;
     setLevel(newLevel);
-    setRemainingSentences([]); // Clear deck when switching levels
+    deckRef.current = []; // a new level starts a new set
     initSession(newLevel);
+  };
+
+  const handleSetSizeChange = (size: number) => {
+    setSetSize(size);
+    saveSetSize(size);
+    deckRef.current = []; // a new set size starts a new set
+    initSession(level, size);
+  };
+
+  const handleResetProgress = () => {
+    if (
+      !window.confirm(
+        "Reset all mastered progress? This cannot be undone.",
+      )
+    ) {
+      return;
+    }
+    resetProgress();
+    deckRef.current = [];
+    initSession();
   };
 
   const playAudio = useCallback(async () => {
@@ -494,6 +619,11 @@ const App: React.FC = () => {
       .replace(cleanRegex, "");
 
     if (joinedUserWords === cleanTarget) {
+      // A correct recall advances the streak; once mastered the sentence leaves
+      // the deck, otherwise it is re-queued a few places later.
+      const streak = recordProgress(level, sentence.kanji, "correct");
+      deckRef.current = deckAfterAnswer(deckRef.current, sentence, streak);
+
       setIsCorrect(true);
       setAppState(AppState.FINISHED);
       playSuccessSound();
@@ -511,11 +641,27 @@ const App: React.FC = () => {
     }
   };
 
+  /**
+   * Reveal instead of building the sentence. Counts as a miss so the mastery
+   * streak means "recalled three times", not "seen three times", and puts the
+   * sentence back near the front of the deck.
+   */
+  const handleReveal = () => {
+    if (!sentence || isCorrect || isRevealed) return;
+    recordProgress(level, sentence.kanji, "miss");
+    deckRef.current = insertWithGap(deckRef.current, sentence, MISS_GAP);
+    setIsRevealed(true);
+    setShowTranslation(true);
+    speak(sentence.kanji, isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE);
+  };
+
   const handleWordClick = (
     chunk: WordChunk,
     index: number,
     fromBank: boolean,
   ) => {
+    if (isRevealed) return;
+
     if (isCorrect) {
       // In correct state, clicking a word just speaks it
       speak(chunk.ja, 0.75);
@@ -585,6 +731,16 @@ const App: React.FC = () => {
   const fadeUp =
     "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-forwards";
 
+  // Mastered/total for the current level, from the bank we already loaded.
+  const counts = useMemo(
+    () =>
+      bank && bank.level === level
+        ? countMastered(bank.sentences, progressMap, level)
+        : { total: 0, mastered: 0 },
+    [bank, progressMap, level],
+  );
+  const levelComplete = counts.total > 0 && counts.mastered === counts.total;
+
   const handleRecordBefore = async () => {
     if (recorder.isRecording) {
       const url = await recorder.stop();
@@ -651,6 +807,11 @@ const App: React.FC = () => {
 
   return (
     <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700">
+      <ProgressRail
+        level={level}
+        mastered={counts.mastered}
+        total={counts.total}
+      />
 
       {/* --- HOW TO MODAL --- */}
       {isHowToOpen && (
@@ -790,6 +951,33 @@ const App: React.FC = () => {
                   <strong>Next</strong> to move forward again.
                 </p>
               </section>
+
+              <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">
+                  Progress
+                </h3>
+                <p>
+                  A sentence is <strong>mastered</strong> after three correct
+                  recalls, spaced apart rather than back to back. The rail on the
+                  left shows how many of the level you have mastered; on a phone
+                  it sits under the title.
+                </p>
+                <p className="mt-2">
+                  <strong>Set</strong> limits how many sentences you work through
+                  at once — 10 leaves you about 30 solves to clear a set.{" "}
+                  <strong>Show answer</strong> reveals the sentence, which counts
+                  as a miss and starts its streak again.
+                </p>
+                <button
+                  onClick={() => {
+                    setIsHowToOpen(false);
+                    handleResetProgress();
+                  }}
+                  className="mt-3 text-[10px] font-bold uppercase tracking-[0.2em] text-red-500 hover:text-red-600 dark:text-red-400 transition-colors"
+                >
+                  Reset all progress
+                </button>
+              </section>
             </div>
 
             <button
@@ -912,6 +1100,7 @@ const App: React.FC = () => {
               </button>
             </div>
             <VoicePicker voice={voice} />
+            <SetSizePicker value={setSize} onChange={handleSetSizeChange} />
           </div>
         )}
 
@@ -947,6 +1136,10 @@ const App: React.FC = () => {
         <div className="hidden items-center justify-end md:flex">
           <VoicePicker voice={voice} />
         </div>
+
+        <div className="hidden items-center justify-end md:flex">
+          <SetSizePicker value={setSize} onChange={handleSetSizeChange} />
+        </div>
       </div>
 
       <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 xl:pt-24">
@@ -955,6 +1148,19 @@ const App: React.FC = () => {
             {isViewingHistory ? "Review Mode" : "🧘 Zen Listen 🧘"}
           </h1>
         </header>
+
+        {counts.total > 0 && (
+          <div className="text-center space-y-1">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-muted lg:hidden">
+              {counts.mastered} / {counts.total} mastered
+            </p>
+            {levelComplete && (
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-green-600 dark:text-green-400">
+                All {level} sentences mastered — reviewing again
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-col items-center space-y-6">
           <button
@@ -1102,7 +1308,7 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            {!isCorrect && (
+            {!isCorrect && !isRevealed && (
               <div className="flex flex-col items-center space-y-4 pt-2">
                 {selectedWords.length > 0 && (
                   <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
@@ -1141,6 +1347,13 @@ const App: React.FC = () => {
                   </div>
                 )}
 
+                <button
+                  onClick={handleReveal}
+                  className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                >
+                  Show answer
+                </button>
+
                 <div className="flex flex-wrap justify-center gap-3">
                   {availableWords.map((chunk, idx) => (
                     <WordBlock
@@ -1158,7 +1371,7 @@ const App: React.FC = () => {
           </div>
         )}
 
-        {(isCorrect || isViewingHistory) && displayedSentence && (
+        {(isCorrect || isRevealed || isViewingHistory) && displayedSentence && (
           <div
             className={`flex flex-col items-center space-y-8 w-full ${fadeUp}`}
           >
