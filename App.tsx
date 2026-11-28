@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+﻿import React, { useState, useEffect, useRef, useCallback } from "react";
 import { getShuffledBank, shuffle } from "./services/sentenceService";
 import { parseFurigana } from "./services/furigana";
 import { AUTOMATIC, voiceLabel, type VoiceLike } from "./services/voices";
@@ -139,7 +139,7 @@ const VoicePicker = ({ voice }: { voice: ReturnType<typeof useVoice> }) => (
         value={voice.selectedURI}
         onChange={(event) => voice.select(event.target.value)}
         aria-label="Speech voice"
-        className="max-w-[13rem] cursor-pointer truncate border-b border-line-2 bg-transparent pb-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-500 transition-colors hover:text-black focus:outline-none dark:text-muted dark:hover:text-ink"
+        className="max-w-[9rem] cursor-pointer truncate border-b border-line-2 bg-transparent pb-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-500 transition-colors hover:text-black focus:outline-none dark:text-muted dark:hover:text-ink"
       >
         <option value={AUTOMATIC}>Automatic</option>
         {voice.voices.map((item) => (
@@ -803,7 +803,7 @@ const App: React.FC = () => {
       )}
       {/* ------------------- */}
 
-      <div className="zl-controls z-30 flex w-full flex-col items-end space-y-4 md:fixed md:right-12 md:top-12 md:w-auto md:space-y-6">
+      <div className="zl-controls z-30 flex w-full flex-col items-end space-y-4 xl:fixed xl:right-12 xl:top-12 xl:w-auto xl:space-y-0 xl:gap-y-4">
         {/* --- Antonio (top right) --- */}
         <img
           src={`${import.meta.env.BASE_URL}Antonio.png`}
@@ -841,7 +841,7 @@ const App: React.FC = () => {
           </button>
         </nav>
 
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6 xl:contents">
           <div className="hidden items-center space-x-6 md:flex">
           <button
             onClick={() => setIsHowToOpen(true)}
@@ -915,7 +915,7 @@ const App: React.FC = () => {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6 xl:contents">
           <Toggle
             label="Slow Audio"
             checked={isSlowAudio}
@@ -929,7 +929,7 @@ const App: React.FC = () => {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6 xl:contents">
           <Toggle
             label="Word Eigo"
             checked={showEigo}
@@ -949,7 +949,7 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 md:pt-24">
+      <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 xl:pt-24">
         <header className="text-center opacity-40">
           <h1 className="text-sm font-medium tracking-[0.3em] uppercase">
             {isViewingHistory ? "Review Mode" : "🧘 Zen Listen 🧘"}
