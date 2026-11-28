@@ -2,9 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Theme tokens ---------------------------------------------------------
+   RGB triples so Tailwind's `<alpha-value>` opacity modifiers keep working.
+   `.dark` is toggled on <html> by the theme switch in App.tsx (and by the
+   inline bootstrap script in index.html to avoid a flash of light mode). */
+:root {
+  color-scheme: light;
+
+  --zl-page: 253 253 253; /* #fdfdfd — page background */
+  --zl-body-bg: 250 250 250; /* #fafafa — behind the app shell */
+  --zl-surface: 255 255 255; /* cards, word blocks */
+  --zl-raised: 249 250 251; /* hovered / secondary surfaces */
+  --zl-line: 243 244 246; /* hairline borders */
+  --zl-line-2: 229 231 235; /* stronger borders */
+  --zl-ink: 0 0 0; /* primary text */
+  --zl-body: 75 85 99; /* secondary text */
+  --zl-muted: 156 163 175; /* labels, icons */
+  --zl-faint: 209 213 219; /* placeholders */
+}
+
+.dark {
+  color-scheme: dark;
+
+  --zl-page: 9 12 17; /* #090c11 */
+  --zl-body-bg: 9 12 17;
+  --zl-surface: 22 27 34; /* #161b22 */
+  --zl-raised: 28 35 44; /* #1c232c */
+  --zl-line: 38 46 57; /* #262e39 */
+  --zl-line-2: 52 62 75; /* #343e4b */
+  --zl-ink: 230 237 243; /* #e6edf3 */
+  --zl-body: 168 179 191; /* #a8b3bf */
+  --zl-muted: 138 150 163; /* #8a96a3 */
+  --zl-faint: 95 106 118; /* #5f6a76 */
+}
+
 body {
     font-family: 'Inter', 'Noto Sans JP', sans-serif;
-    background-color: #fafafa;
+    background-color: rgb(var(--zl-body-bg));
+    color: rgb(var(--zl-ink));
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 /* Base bump — scales every Tailwind rem value up 6% */
 html {

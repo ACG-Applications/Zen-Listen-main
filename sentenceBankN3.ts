@@ -462,7 +462,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
   {
     "kanji": "授業に遅れたので、先生に謝りました",
     "kana": "じゅぎょうにおくれたので、せんせいにあやまりました",
-    "furigana": "授業[じゅぎょう]に遅[おく]れたので、先生[せんせい]に謝[あや]りました",
+    "furigana": "授業[じゅぎょう]に遅[おく]れたので、先生[せんせい]に謝[あやま]りました",
     "translation": "Since I was late for class, I apologized to the teacher.",
     "wordBank": [
       { "ja": "授業", "furigana": "授業[じゅぎょう]", "en": "class" },
@@ -471,7 +471,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "ので", "furigana": "ので", "en": "because" },
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
       { "ja": "に", "furigana": "に", "en": "to" },
-      { "ja": "謝りました", "furigana": "謝[あや]りました", "en": "apologized" },
+      { "ja": "謝りました", "furigana": "謝[あやま]りました", "en": "apologized" },
       { "ja": "間に合った", "furigana": "間[ま]に合[あ]った", "en": "was in time " },
       { "ja": "怒りました", "furigana": "怒[おこ]りました", "en": "got angry " }
     ]

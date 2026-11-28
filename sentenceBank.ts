@@ -620,7 +620,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   {
     "kanji": "新しい隣人はとても親切です",
     "kana": "あたらしいとなりびとはとてもしんせつです",
-    "furigana": "新[あたら]しい隣[となり]の人[ひと]はとても親切[しんせつ]です",
+    "furigana": "新[あたら]しい隣人[となりびと]はとても親切[しんせつ]です",
     "translation": "The new neighbor is very kind.",
     "wordBank": [
       { "ja": "新しい", "furigana": "新[あたら]しい", "en": "new" },
@@ -1217,7 +1217,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "wordBank": [
       { "ja": "エレベーター", "furigana": "エレベーター", "en": "Elevator" },
       { "ja": "で", "furigana": "で", "en": "by (means)" },
-      { "ja": "三階", "furigana": "三階[さんがい]", "en": "third floor" },
+      { "ja": "三階", "furigana": "三階[さんかい]", "en": "third floor" },
       { "ja": "に", "furigana": "に", "en": "to (destination)" },
       { "ja": "上がります", "furigana": "上[あ]がります", "en": "go up" },
       { "ja": "下がります", "furigana": "下[さ]がります", "en": "go down" },
@@ -1284,7 +1284,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "いらっしゃいませ。何を探していますか",
-    "kana": "いらっしゃいませなにをさがしていますか",
+    "kana": "いらっしゃいませ。なにをさがしていますか",
     "furigana": "いらっしゃいませ。何[なに]を探[さが]していますか",
     "translation": "Welcome. What are you looking for?",
     "wordBank": [
@@ -1625,7 +1625,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "次、どうぞ",
-    "kana": "つぎどうぞ",
+    "kana": "つぎ、どうぞ",
     "furigana": "次[つぎ]、どうぞ",
     "translation": "Next, please.",
     "wordBank": [
@@ -2803,7 +2803,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   {
     "kanji": "電子レンジで温めます",
     "kana": "でんしれんじであたためます",
-    "furigana": "電子レンジで温[あたた]めます",
+    "furigana": "電子[でんし]レンジで温[あたた]めます",
     "translation": "I heat it in the microwave.",
     "wordBank": [
       { "ja": "電子レンジ", "furigana": "電子[でんし]レンジ", "en": "Microwave" },
@@ -3010,7 +3010,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   {
     "kanji": "コピー機が故障しました",
     "kana": "こぴーきがこしょうしました",
-    "furigana": "コピー機[こぴーき]が故障[こしょう]しました",
+    "furigana": "コピー機[き]が故障[こしょう]しました",
     "translation": "The copier broke down.",
     "wordBank": [
       { "ja": "コピー機", "furigana": "コピー機[き]", "en": "Copier" },

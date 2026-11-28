@@ -124,7 +124,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "どんなに困難であろうとも、最後まで諦めないつもりだ",
-    "kana": "どんなにこんなんであるうとも、さいごまであきらめないつもりだ",
+    "kana": "どんなにこんなんであろうとも、さいごまであきらめないつもりだ",
     "furigana": "どんなに困難[こんなん]であろうとも、最後[さいご]まで諦[あきら]めないつもりだ",
     "translation": "No matter how difficult it may be, I intend not to give up until the end.",
     "wordBank": [
@@ -461,7 +461,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "彼の演説は、聴衆に強い印象を与えたに相違ない",
-    "kana": "かれのえんぜつは、ちょうしゅうにつよいいんしょうをあたえたそういない",
+    "kana": "かれのえんぜつは、ちょうしゅうにつよいいんしょうをあたえたにそういない",
     "furigana": "彼[かれ]の演説[えんぜつ]は、聴衆[ちょうしゅう]に強[つよ]い印象[いんしょう]を与[あた]えたに相違[そうい]ない",
     "translation": "There is no doubt that his speech made a strong impression on the audience.",
     "wordBank": [

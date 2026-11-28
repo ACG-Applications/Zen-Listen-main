@@ -56,7 +56,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このままでは、プロジェクトが失敗するおそれがあります",
-    "kana": "このままでは、ぷろじぇくとかしっぱいするおそれがあります",
+    "kana": "このままでは、ぷろじぇくとがしっぱいするおそれがあります",
     "furigana": "このままでは、プロジェクトが失敗[しっぱい]するおそれがあります",
     "translation": "If things continue like this, there is a risk that the project will fail.",
     "wordBank": [
@@ -331,7 +331,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このプロジェクトを成功させるためには、チームワークが欠かせません",
-    "kana": "このぷろじぇくときせいこうさせるためには、ちーむわーくがかけません",
+    "kana": "このぷろじぇくとをせいこうさせるためには、ちーむわーくがかかせません",
     "furigana": "このプロジェクトを成功[せいこう]させるためには、チームワークが欠[か]かせません",
     "translation": "In order to make this project successful, teamwork is indispensable.",
     "wordBank": [

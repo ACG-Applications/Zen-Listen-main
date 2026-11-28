@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { getShuffledBank, shuffle } from "./services/sentenceService";
+import { parseFurigana } from "./services/furigana";
 import { useRecorder } from "./hooks/useRecorder";
 import { JapaneseSentence, AppState, JLPTLevel, WordChunk } from "./types";
 
@@ -13,90 +14,118 @@ interface EphemeralRecordings {
   after?: string; // data URL, post-solve "shadow"
 }
 
+const THEME_STORAGE_KEY = "zen-listen:theme";
+type Theme = "light" | "dark";
+
+// Saved choice wins; otherwise follow the OS preference (the inline script in
+// index.html has already applied it to <html> before first paint).
+const readInitialTheme = (): Theme => {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    /* ignore */
+  }
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+
+const SunIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="h-4 w-4"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.5}
+      d="M12 3v1.5M12 19.5V21M4.5 12H3m18 0h-1.5M6.34 6.34 5.28 5.28m13.44 13.44-1.06-1.06M17.66 6.34l1.06-1.06M5.28 18.72l1.06-1.06M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"
+    />
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="h-4 w-4"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.5}
+      d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+    />
+  </svg>
+);
+
 const FuriganaText = ({
   text,
   showFurigana,
 }: {
   text: string;
   showFurigana: boolean;
-}) => {
-  const parseFurigana = (str: string) => {
-    if (str.includes("[")) {
-      const parts = [];
-      const regex = /([^\[]+)\[([^\]]+)\]/g;
-      let lastIndex = 0;
-      let match;
+}) => (
+  <>
+    {parseFurigana(text).map((segment, index) =>
+      segment.reading ? (
+        <ruby
+          key={index}
+          className="mx-0 text-inherit"
+          style={{ rubyAlign: "start", rubyPosition: "over" }}
+        >
+          {segment.text}
+          <rt
+            className={`text-[0.55em] font-bold text-red-600 dark:text-red-400 transition-all duration-300 ${showFurigana ? "opacity-100" : "opacity-0 overflow-hidden"}`}
+            style={{ lineHeight: "1.6", paddingBottom: "2px" }}
+          >
+            {segment.reading}
+          </rt>
+        </ruby>
+      ) : (
+        <span key={index} className="text-inherit">
+          {segment.text}
+        </span>
+      ),
+    )}
+  </>
+);
 
-      while ((match = regex.exec(str)) !== null) {
-        const baseText = match[1];
-        const reading = match[2];
-
-        const kanjiMatch = baseText.match(/[\u4e00-\u9faf]+/);
-
-        if (kanjiMatch) {
-          const kanji = kanjiMatch[0];
-          const beforeKanji = baseText.split(kanji)[0];
-          const afterKanji = baseText.split(kanji)[1] || "";
-
-          if (beforeKanji) {
-            parts.push(
-              <span key={`pre-${match.index}`} className="text-inherit">
-                {beforeKanji}
-              </span>,
-            );
-          }
-
-          parts.push(
-            <ruby
-              key={`ruby-${match.index}`}
-              className="mx-0 text-inherit"
-              style={{ rubyAlign: "start", rubyPosition: "over" }}
-            >
-              {kanji}
-              <rt
-                className={`text-[0.55em] font-bold text-red-600 transition-all duration-300 ${showFurigana ? "opacity-100" : "opacity-0 overflow-hidden"}`}
-                style={{ lineHeight: "1.6", paddingBottom: "2px" }}
-              >
-                {reading}
-              </rt>
-            </ruby>,
-          );
-
-          if (afterKanji) {
-            parts.push(
-              <span key={`post-${match.index}`} className="text-inherit">
-                {afterKanji}
-              </span>,
-            );
-          }
-        } else {
-          parts.push(
-            <span key={`text-${match.index}`} className="text-inherit">
-              {baseText}
-            </span>,
-          );
-        }
-
-        lastIndex = regex.lastIndex;
-      }
-
-      if (lastIndex < str.length) {
-        parts.push(
-          <span key={`text-end`} className="text-inherit">
-            {str.slice(lastIndex)}
-          </span>,
-        );
-      }
-      return parts.length > 0 ? parts : [str];
-    }
-    return [
-      <span key="raw" className="text-inherit">
-        {str}
-      </span>,
-    ];
-  };
-  return <>{parseFurigana(text)}</>;
-};
+const Toggle = ({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+}) => (
+  <label className="flex items-center cursor-pointer space-x-3 group">
+    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted group-hover:text-black dark:group-hover:text-ink transition-colors">
+      {label}
+    </span>
+    <div className="relative">
+      <input
+        type="checkbox"
+        className="sr-only"
+        checked={checked}
+        onChange={onChange}
+      />
+      <div
+        className={`block w-10 h-6 rounded-full transition-colors ${checked ? "bg-black dark:bg-blue-500" : "bg-gray-200 dark:bg-white/20"}`}
+      ></div>
+      <div
+        className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${checked ? "translate-x-4" : ""}`}
+      ></div>
+    </div>
+  </label>
+);
 
 const WordBlock = ({
   chunk,
@@ -117,15 +146,15 @@ const WordBlock = ({
 
   const buttonClasses = {
     available:
-      "bg-white border-gray-200 text-gray-700 hover:border-gray-300 hover:shadow hover:text-black",
-    selected: "bg-gray-50 border-gray-200 text-black hover:bg-gray-100",
-    correct: "bg-green-50 border-green-200 text-green-600 cursor-default",
+      "bg-white dark:bg-surface border-gray-200 dark:border-line-2 text-gray-700 dark:text-body hover:border-gray-300 dark:hover:border-line-2 hover:shadow hover:text-black dark:hover:text-ink",
+    selected: "bg-gray-50 dark:bg-raised border-gray-200 dark:border-line-2 text-black dark:text-ink hover:bg-gray-100 dark:hover:bg-white/10",
+    correct: "bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/30 text-green-600 dark:text-green-300 cursor-default",
   }[variant];
 
   return (
     <div className="relative group hover:z-50">
       {showTooltip && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white border border-gray-200 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white dark:bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
           {showWordFurigana && hasFurigana && (
             <div className="text-base font-semibold">
               <FuriganaText text={chunk.furigana} showFurigana={true} />
@@ -133,10 +162,10 @@ const WordBlock = ({
           )}
 
           {showEigo && chunk.en !== "?" && (
-            <div className="text-xs text-gray-600 font-medium">{chunk.en}</div>
+            <div className="text-xs text-gray-600 dark:text-body font-medium">{chunk.en}</div>
           )}
 
-          <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white" />
+          <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white dark:border-t-surface" />
         </div>
       )}
 
@@ -183,6 +212,7 @@ const App: React.FC = () => {
   });
   const [isHowToOpen, setIsHowToOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const recorder = useRecorder();
 
   const initialBankRef = useRef<WordChunk[]>([]);
@@ -195,6 +225,21 @@ const App: React.FC = () => {
       /* ignore */
     }
   }, [shadowOpen]);
+
+  // Apply the theme class, persist the choice and keep the PWA/status-bar colour
+  // in sync so the browser chrome matches the page.
+  useEffect(() => {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      /* ignore */
+    }
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", isDark ? "#090c11" : "#fdfdfd");
+  }, [theme]);
 
   // Handle Esc key for closing modal
   useEffect(() => {
@@ -468,25 +513,25 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-[#fdfdfd] text-[#2c2c2c] selection:bg-gray-100 font-sans transition-all duration-700">
+    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-[#fdfdfd] dark:bg-page text-[#2c2c2c] dark:text-ink selection:bg-gray-100 dark:selection:bg-white/10 font-sans transition-all duration-700">
 
       {/* --- HOW TO MODAL --- */}
       {isHowToOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 dark:bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={() => setIsHowToOpen(false)}
         >
           <div
-            className="bg-white rounded-2xl shadow-xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95 duration-200"
+            className="bg-white dark:bg-surface rounded-2xl shadow-xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-semibold text-black tracking-wide">
+              <h2 className="text-xl font-semibold text-black dark:text-ink tracking-wide">
                 How to use Zen Listen
               </h2>
               <button
                 onClick={() => setIsHowToOpen(false)}
-                className="text-gray-400 hover:text-black transition-colors"
+                className="text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -505,9 +550,9 @@ const App: React.FC = () => {
               </button>
             </div>
 
-            <div className="space-y-6 text-sm text-gray-600 leading-relaxed">
+            <div className="space-y-6 text-sm text-gray-600 dark:text-body leading-relaxed">
               <section>
-                <h3 className="font-bold text-black mb-1">The basics</h3>
+                <h3 className="font-bold text-black dark:text-ink mb-1">The basics</h3>
                 <p>
                   Listen to the sentence using the big blue speaker button.
                   Then, tap the word blocks below to build what you heard. Tap
@@ -517,7 +562,7 @@ const App: React.FC = () => {
               </section>
 
               <section>
-                <h3 className="font-bold text-black mb-1">Getting help</h3>
+                <h3 className="font-bold text-black dark:text-ink mb-1">Getting help</h3>
                 <p>
                   Hover over any word (or long-press on mobile) to see its
                   English meaning and reading. This works on both the available
@@ -525,8 +570,8 @@ const App: React.FC = () => {
                 </p>
               </section>
 
-              <section className="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-                <h3 className="font-bold text-blue-600 mb-1 flex items-center gap-2">
+              <section className="bg-blue-50/50 dark:bg-blue-500/10 p-4 rounded-xl border border-blue-100 dark:border-blue-500/30">
+                <h3 className="font-bold text-blue-600 dark:text-blue-300 mb-1 flex items-center gap-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-4 w-4"
@@ -564,14 +609,14 @@ const App: React.FC = () => {
                     your First Impression, then your Shadow back-to-back.
                   </li>
                 </ul>
-                <p className="text-xs text-blue-600/80 italic">
+                <p className="text-xs text-blue-600/80 dark:text-blue-300/80 italic">
                   Comparing your attempts shows you exactly what your ear
                   missed.
                 </p>
               </section>
 
               <section>
-                <h3 className="font-bold text-black mb-1">Toggles</h3>
+                <h3 className="font-bold text-black dark:text-ink mb-1">Toggles</h3>
                 <ul className="list-disc list-inside space-y-1">
                   <li>
                     <strong>Furigana:</strong> Shows/hides readings over the
@@ -584,11 +629,16 @@ const App: React.FC = () => {
                   <li>
                     <strong>Word Audio:</strong> Speaks each word as you tap it.
                   </li>
+                  <li>
+                    <strong>Dark Mode:</strong> Use the moon/sun button next to
+                    the JLPT levels to switch themes. Your choice is remembered
+                    on this device.
+                  </li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="font-bold text-black mb-1">History</h3>
+                <h3 className="font-bold text-black dark:text-ink mb-1">History</h3>
                 <p>
                   Use the <strong>Review</strong> button on the right edge to
                   step back through sentences you've already solved.
@@ -598,7 +648,7 @@ const App: React.FC = () => {
 
             <button
               onClick={() => setIsHowToOpen(false)}
-              className="mt-8 w-full py-3 bg-black text-white rounded-xl text-xs font-semibold tracking-[0.2em] uppercase hover:bg-gray-800 transition-all active:scale-[0.98]"
+              className="mt-8 w-full py-3 bg-black dark:bg-ink text-white dark:text-page rounded-xl text-xs font-semibold tracking-[0.2em] uppercase hover:bg-gray-800 dark:hover:bg-ink/80 transition-all active:scale-[0.98]"
             >
               Got it
             </button>
@@ -621,20 +671,35 @@ const App: React.FC = () => {
               onClick={() => handleLevelChange(lvl)}
               className={`text-xs font-semibold tracking-[0.4em] transition-all duration-300 ${
                 level === lvl
-                  ? "text-black scale-125"
-                  : "text-gray-200 hover:text-gray-400"
+                  ? "text-black dark:text-ink scale-125"
+                  : "text-gray-200 dark:text-white/20 hover:text-gray-400 dark:hover:text-muted"
               }`}
             >
               {lvl}
             </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            aria-pressed={theme === "dark"}
+            title={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            className="flex h-6 w-6 items-center justify-center rounded-full text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 dark:focus-visible:ring-white/30"
+          >
+            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+          </button>
         </nav>
 
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
           <div className="hidden items-center space-x-6 md:flex">
           <button
             onClick={() => setIsHowToOpen(true)}
-            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors flex items-center space-x-1"
+            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors flex items-center space-x-1"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -655,7 +720,7 @@ const App: React.FC = () => {
 
           <button
             onClick={handleReset}
-            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-red-400 transition-colors"
+            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-400 transition-colors"
           >
             Reset Session
           </button>
@@ -667,29 +732,15 @@ const App: React.FC = () => {
             aria-haspopup="true"
             aria-expanded={isMenuOpen}
             aria-label="Session menu"
-            className="md:hidden text-sm leading-none font-bold text-gray-400 hover:text-black transition-colors px-1"
+            className="md:hidden text-sm leading-none font-bold text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors px-1"
           >
             ⋯
           </button>
-          <label className="flex items-center cursor-pointer space-x-3 group">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 group-hover:text-black transition-colors">
-              Furigana
-            </span>
-            <div className="relative">
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={showFurigana}
-                onChange={() => setShowFurigana(!showFurigana)}
-              />
-              <div
-                className={`block w-10 h-6 rounded-full transition-colors ${showFurigana ? "bg-black" : "bg-gray-200"}`}
-              ></div>
-              <div
-                className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${showFurigana ? "translate-x-4" : ""}`}
-              ></div>
-            </div>
-          </label>
+          <Toggle
+            label="Furigana"
+            checked={showFurigana}
+            onChange={() => setShowFurigana(!showFurigana)}
+          />
         </div>
 
         {isMenuOpen && (
@@ -699,7 +750,7 @@ const App: React.FC = () => {
                 setIsMenuOpen(false);
                 setIsHowToOpen(true);
               }}
-              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors"
+              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
             >
               How To
             </button>
@@ -708,7 +759,7 @@ const App: React.FC = () => {
                 setIsMenuOpen(false);
                 handleReset();
               }}
-              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-red-400 transition-colors"
+              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-400 transition-colors"
             >
               Reset Session
             </button>
@@ -716,87 +767,31 @@ const App: React.FC = () => {
         )}
 
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
-          <label className="flex items-center cursor-pointer space-x-3 group">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 group-hover:text-black transition-colors">
-              Slow Audio
-            </span>
-            <div className="relative">
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={isSlowAudio}
-                onChange={() => setIsSlowAudio(!isSlowAudio)}
-              />
-              <div
-                className={`block w-10 h-6 rounded-full transition-colors ${isSlowAudio ? "bg-black" : "bg-gray-200"}`}
-              ></div>
-              <div
-                className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${isSlowAudio ? "translate-x-4" : ""}`}
-              ></div>
-            </div>
-          </label>
+          <Toggle
+            label="Slow Audio"
+            checked={isSlowAudio}
+            onChange={() => setIsSlowAudio(!isSlowAudio)}
+          />
 
-          <label className="flex items-center cursor-pointer space-x-3 group">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 group-hover:text-black transition-colors">
-              Word Audio
-            </span>
-            <div className="relative">
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={enableWordAudio}
-                onChange={() => setEnableWordAudio(!enableWordAudio)}
-              />
-              <div
-                className={`block w-10 h-6 rounded-full transition-colors ${enableWordAudio ? "bg-black" : "bg-gray-200"}`}
-              ></div>
-              <div
-                className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${enableWordAudio ? "translate-x-4" : ""}`}
-              ></div>
-            </div>
-          </label>
+          <Toggle
+            label="Word Audio"
+            checked={enableWordAudio}
+            onChange={() => setEnableWordAudio(!enableWordAudio)}
+          />
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
-          <label className="flex items-center cursor-pointer space-x-3 group">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 group-hover:text-black transition-colors">
-              Word Eigo
-            </span>
-            <div className="relative">
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={showEigo}
-                onChange={() => setShowEigo(!showEigo)}
-              />
-              <div
-                className={`block w-10 h-6 rounded-full transition-colors ${showEigo ? "bg-black" : "bg-gray-200"}`}
-              ></div>
-              <div
-                className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${showEigo ? "translate-x-4" : ""}`}
-              ></div>
-            </div>
-          </label>
+          <Toggle
+            label="Word Eigo"
+            checked={showEigo}
+            onChange={() => setShowEigo(!showEigo)}
+          />
 
-          <label className="flex items-center cursor-pointer space-x-3 group">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 group-hover:text-black transition-colors">
-              Word Furigana
-            </span>
-            <div className="relative">
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={showWordFurigana}
-                onChange={() => setShowWordFurigana(!showWordFurigana)}
-              />
-              <div
-                className={`block w-10 h-6 rounded-full transition-colors ${showWordFurigana ? "bg-black" : "bg-gray-200"}`}
-              ></div>
-              <div
-                className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${showWordFurigana ? "translate-x-4" : ""}`}
-              ></div>
-            </div>
-          </label>
+          <Toggle
+            label="Word Furigana"
+            checked={showWordFurigana}
+            onChange={() => setShowWordFurigana(!showWordFurigana)}
+          />
         </div>
       </div>
 
@@ -805,7 +800,7 @@ const App: React.FC = () => {
           <button
             onClick={() => navigateHistory("prev")}
             disabled={!canGoBack}
-            className={`px-5 py-3 rounded-full border border-gray-100 bg-white shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-gray-200 text-gray-400 hover:text-black" : "pointer-events-none"}`}
+            className={`px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-white dark:bg-surface shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink" : "pointer-events-none"}`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -829,7 +824,7 @@ const App: React.FC = () => {
           {isViewingHistory && (
             <button
               onClick={() => navigateHistory("next")}
-              className="px-5 py-3 rounded-full border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:shadow-md hover:border-gray-200 text-gray-400 hover:text-black active:scale-90 flex items-center space-x-2"
+              className="px-5 py-3 rounded-full border border-gray-100 dark:border-line bg-white dark:bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-gray-200 dark:hover:border-line-2 text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink active:scale-90 flex items-center space-x-2"
             >
               <span className="text-[10px] font-bold tracking-[0.2em] uppercase">
                 Next
@@ -868,11 +863,11 @@ const App: React.FC = () => {
                 (appState === AppState.LOADING || !sentence)) ||
               (isViewingHistory && !history[historyIndex])
             }
-            className={`group relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-500 bg-blue-50 border border-blue-100 shadow-sm hover:shadow-lg hover:bg-blue-100 hover:border-blue-200 active:scale-95 disabled:opacity-30 ${appState === AppState.LOADING ? "animate-pulse" : ""}`}
+            className={`group relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-500 bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/30 shadow-sm hover:shadow-lg hover:bg-blue-100 dark:hover:bg-blue-500/20 hover:border-blue-200 dark:hover:border-blue-500/40 active:scale-95 disabled:opacity-30 ${appState === AppState.LOADING ? "animate-pulse" : ""}`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className={`w-8 h-8 transition-colors ${!isViewingHistory && !sentence ? "text-blue-200" : "text-blue-500 group-hover:text-blue-700"}`}
+              className={`w-8 h-8 transition-colors ${!isViewingHistory && !sentence ? "text-blue-200 dark:text-blue-500/40" : "text-blue-500 dark:text-blue-300 group-hover:text-blue-700"}`}
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -896,13 +891,13 @@ const App: React.FC = () => {
                   <audio controls src={recording.before} className="h-9" />
                   <button
                     onClick={handleRecordBefore}
-                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors"
+                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                   >
                     Re-record
                   </button>
                   <button
                     onClick={handleDeleteBefore}
-                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-red-500 transition-colors"
+                    className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
                     aria-label="Delete recording"
                   >
                     ✕
@@ -912,7 +907,7 @@ const App: React.FC = () => {
                 <button
                   onClick={handleRecordBefore}
                   disabled={appState === AppState.LOADING || !sentence}
-                  className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors disabled:opacity-40 ${recorder.isRecording ? "text-red-500" : "text-gray-400 hover:text-black"}`}
+                  className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors disabled:opacity-40 ${recorder.isRecording ? "text-red-500 dark:text-red-400" : "text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink"}`}
                 >
                   {recorder.isRecording ? (
                     <svg
@@ -955,10 +950,10 @@ const App: React.FC = () => {
 
         {!isViewingHistory && (
           <div className="w-full space-y-8">
-            <div className="relative flex flex-col items-center min-h-[100px] justify-center border-b border-gray-100 pb-4 pt-4">
+            <div className="relative flex flex-col items-center min-h-[100px] justify-center border-b border-gray-100 dark:border-line pb-4 pt-4">
               <div className="flex flex-wrap justify-center gap-3 items-center">
                 {selectedWords.length === 0 && (
-                  <span className="text-gray-400 text-xl font-light tracking-wide mt-2">
+                  <span className="text-gray-400 dark:text-muted text-xl font-light tracking-wide mt-2">
                     Tap words below to build the sentence
                   </span>
                 )}
@@ -978,7 +973,7 @@ const App: React.FC = () => {
                   <div className="ml-2 animate-in zoom-in fade-in duration-500 fill-mode-forwards flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-8 w-8 text-green-500"
+                      className="h-8 w-8 text-green-500 dark:text-green-400"
                       viewBox="0 0 20 20"
                       fill="currentColor"
                     >
@@ -999,7 +994,7 @@ const App: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex-nowrap md:space-x-6">
                     <button
                       onClick={playMySentence}
-                      className="flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors"
+                      className="flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1025,7 +1020,7 @@ const App: React.FC = () => {
                     </button>
                     <button
                       onClick={handleClearAll}
-                      className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 hover:text-red-400 transition-colors"
+                      className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-400 transition-colors"
                     >
                       Clear All
                     </button>
@@ -1055,7 +1050,7 @@ const App: React.FC = () => {
           >
             <div className="text-center space-y-4">
               <div className="space-y-2">
-                <p className="text-4xl font-normal text-black flex justify-center flex-wrap gap-x-1 leading-[2] items-baseline">
+                <p className="text-4xl font-normal text-black dark:text-ink text-center leading-[2]">
                   <FuriganaText
                     text={displayedSentence.furigana || displayedSentence.kanji}
                     showFurigana={showFurigana}
@@ -1080,11 +1075,11 @@ const App: React.FC = () => {
                         >
                           {/* Tooltip */}
                           {showEigo && chunk.en !== "?" && (
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white border border-gray-200 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
-                              <div className="text-xs text-gray-600 font-medium">
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white dark:bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+                              <div className="text-xs text-gray-600 dark:text-body font-medium">
                                 {chunk.en}
                               </div>
-                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white" />
+                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white dark:border-t-surface" />
                             </div>
                           )}
 
@@ -1092,7 +1087,7 @@ const App: React.FC = () => {
                             onClick={() =>
                               enableWordAudio && speak(chunk.ja, 0.75)
                             }
-                            className="px-3 py-1.5 rounded-lg bg-green-50/50 border border-green-200 text-base font-medium text-green-700 flex items-center transition-colors hover:bg-green-100/50 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-green-50/50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/30 text-base font-medium text-green-700 dark:text-green-300 flex items-center transition-colors hover:bg-green-100/50 dark:hover:bg-green-500/20 cursor-pointer"
                           >
                             <FuriganaText
                               text={chunk.furigana}
@@ -1117,11 +1112,11 @@ const App: React.FC = () => {
                         >
                           {/* Tooltip */}
                           {showEigo && chunk.en !== "?" && (
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white border border-gray-200 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
-                              <div className="text-xs text-gray-600 font-medium">
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-xs bg-white dark:bg-surface border border-gray-200 dark:border-line-2 shadow-xl rounded-lg p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 flex flex-col items-center gap-1">
+                              <div className="text-xs text-gray-600 dark:text-body font-medium">
                                 {chunk.en}
                               </div>
-                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white" />
+                              <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white dark:border-t-surface" />
                             </div>
                           )}
 
@@ -1129,7 +1124,7 @@ const App: React.FC = () => {
                             onClick={() =>
                               enableWordAudio && speak(chunk.ja, 0.75)
                             }
-                            className="px-3 py-1.5 rounded-lg bg-violet-50/50 border border-dashed border-violet-300 text-base font-medium text-violet-500 opacity-80 flex items-center transition-colors hover:bg-violet-100/50 hover:opacity-100 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-violet-50/50 dark:bg-violet-500/10 border border-dashed border-violet-300 dark:border-violet-500/40 text-base font-medium text-violet-500 dark:text-violet-300 opacity-80 flex items-center transition-colors hover:bg-violet-100/50 dark:hover:bg-violet-500/20 hover:opacity-100 cursor-pointer"
                           >
                             <FuriganaText
                               text={chunk.furigana}
@@ -1147,12 +1142,12 @@ const App: React.FC = () => {
                 {!isViewingHistory && !showTranslation ? (
                   <button
                     onClick={() => setShowTranslation(true)}
-                    className="text-xs font-semibold tracking-[0.1em] text-gray-400 hover:text-black transition-colors border-b border-gray-200 hover:border-black pb-0.5"
+                    className="text-xs font-semibold tracking-[0.1em] text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors border-b border-gray-200 dark:border-line-2 hover:border-black dark:hover:border-ink pb-0.5"
                   >
                     Reveal English
                   </button>
                 ) : (
-                  <p className="text-xl text-gray-600 font-light tracking-wide animate-in fade-in duration-300">
+                  <p className="text-xl text-gray-600 dark:text-body font-light tracking-wide animate-in fade-in duration-300">
                     {displayedSentence.translation}
                   </p>
                 )}
@@ -1162,7 +1157,7 @@ const App: React.FC = () => {
               onClick={() =>
                 isViewingHistory ? setHistoryIndex(null) : initSession()
               }
-              className="px-10 py-4 bg-black text-white rounded-full text-xs font-semibold hover:bg-gray-800 transition-all hover:px-12 active:scale-95 tracking-[0.4em] uppercase shadow-lg shadow-black/5"
+              className="px-10 py-4 bg-black dark:bg-ink text-white dark:text-page rounded-full text-xs font-semibold hover:bg-gray-800 dark:hover:bg-ink/80 transition-all hover:px-12 active:scale-95 tracking-[0.4em] uppercase shadow-lg shadow-black/5"
             >
               {isViewingHistory ? "Back to Current" : "Next Sentence"}
             </button>
@@ -1171,7 +1166,7 @@ const App: React.FC = () => {
               <div className="w-full max-w-lg mx-auto">
                 <button
                   onClick={() => setShadowOpen((v) => !v)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3 text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                   aria-expanded={shadowOpen}
                 >
                   <span>Shadow &amp; Compare</span>
@@ -1194,8 +1189,8 @@ const App: React.FC = () => {
                 {shadowOpen && (
                   <div className={`mt-2 space-y-4 ${fadeUp}`}>
                     {/* 1. Model */}
-                    <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-blue-50/50 border border-blue-100">
-                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-blue-500">
+                    <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-blue-50/50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/30">
+                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-blue-500 dark:text-blue-300">
                         Model
                       </span>
                       <button
@@ -1205,12 +1200,12 @@ const App: React.FC = () => {
                             isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE,
                           )
                         }
-                        className="p-2 rounded-full hover:bg-blue-100 transition-colors"
+                        className="p-2 rounded-full hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors"
                         aria-label="Play model"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          className="h-5 w-5 text-blue-500"
+                          className="h-5 w-5 text-blue-500 dark:text-blue-300"
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
@@ -1226,8 +1221,8 @@ const App: React.FC = () => {
                     </div>
 
                     {/* 2. First Impression */}
-                    <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 border border-gray-100">
-                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500">
+                    <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 dark:bg-raised border border-gray-100 dark:border-line">
+                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted">
                         My first impression
                       </span>
                       {recording.before ? (
@@ -1239,14 +1234,14 @@ const App: React.FC = () => {
                           />
                           <button
                             onClick={handleDeleteBefore}
-                            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-red-500 transition-colors"
+                            className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
                             aria-label="Delete first impression"
                           >
                             ✕
                           </button>
                         </div>
                       ) : (
-                        <span className="text-[10px] text-gray-300 italic">
+                        <span className="text-[10px] text-gray-300 dark:text-faint italic">
                           not recorded
                         </span>
                       )}
@@ -1254,8 +1249,8 @@ const App: React.FC = () => {
 
                     {/* 3. Post-Solve Attempt */}
                     {recorder.isSupported && (
-                      <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 border border-gray-100">
-                        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500">
+                      <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 dark:bg-raised border border-gray-100 dark:border-line">
+                        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-muted">
                           {recorder.isRecording
                             ? "Recording…"
                             : recording.after
@@ -1271,13 +1266,13 @@ const App: React.FC = () => {
                             />
                             <button
                               onClick={handleRecordAfter}
-                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors"
+                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink transition-colors"
                             >
                               Re-record
                             </button>
                             <button
                               onClick={handleDeleteAfter}
-                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-red-500 transition-colors"
+                              className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 dark:text-muted hover:text-red-500 dark:hover:text-red-400 transition-colors"
                               aria-label="Delete second attempt"
                             >
                               ✕
@@ -1286,7 +1281,7 @@ const App: React.FC = () => {
                         ) : (
                           <button
                             onClick={handleRecordAfter}
-                            className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${recorder.isRecording ? "text-red-500" : "text-gray-400 hover:text-black"}`}
+                            className={`flex items-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${recorder.isRecording ? "text-red-500 dark:text-red-400" : "text-gray-400 dark:text-muted hover:text-black dark:hover:text-ink"}`}
                           >
                             {recorder.isRecording ? (
                               <svg
@@ -1327,14 +1322,14 @@ const App: React.FC = () => {
                           disabled={isSequencePlaying}
                           className={`w-full mt-4 py-3 rounded-xl border flex items-center justify-center space-x-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${
                             isSequencePlaying
-                              ? "bg-gray-50 text-gray-400 border-gray-200 cursor-wait"
-                              : "bg-white text-black border-gray-300 hover:bg-gray-50 hover:border-gray-400 active:scale-[0.98]"
+                              ? "bg-gray-50 dark:bg-raised text-gray-400 dark:text-muted border-gray-200 dark:border-line-2 cursor-wait"
+                              : "bg-white dark:bg-surface text-black dark:text-ink border-gray-300 dark:border-line-2 hover:bg-gray-50 dark:hover:bg-raised hover:border-gray-400 dark:hover:border-line-2 active:scale-[0.98]"
                           }`}
                         >
                           {isSequencePlaying ? (
                             <>
                               <svg
-                                className="animate-spin h-4 w-4 text-gray-400"
+                                className="animate-spin h-4 w-4 text-gray-400 dark:text-muted"
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -1390,13 +1385,13 @@ const App: React.FC = () => {
         )}
       </div>
 
-      <footer className="mt-auto pt-8 text-[10px] text-gray-400 opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full">
+      <footer className="mt-auto pt-8 text-[10px] text-gray-400 dark:text-muted opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full">
         Base code by{" "}
         <a
           href="https://github.com/chrisloveliverpool-debug/Zen-Listen"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold underline decoration-gray-300 hover:text-black transition-colors"
+          className="font-bold underline decoration-gray-300 dark:decoration-line-2 hover:text-black dark:hover:text-ink transition-colors"
         >
           chrisloveliverpool-debug
         </a>{" "}
@@ -1405,7 +1400,7 @@ const App: React.FC = () => {
           href="https://github.com/ACG-Applications"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold underline decoration-gray-300 hover:text-black transition-colors"
+          className="font-bold underline decoration-gray-300 dark:decoration-line-2 hover:text-black dark:hover:text-ink transition-colors"
         >
           ACG-Applications
         </a>{" "}
@@ -1414,7 +1409,7 @@ const App: React.FC = () => {
           href="https://github.com/deepseek-ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold underline decoration-gray-300 hover:text-black transition-colors"
+          className="font-bold underline decoration-gray-300 dark:decoration-line-2 hover:text-black dark:hover:text-ink transition-colors"
         >
           DeepSeek
         </a>
