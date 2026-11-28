@@ -170,6 +170,75 @@ const VoicePicker = ({ voice }: { voice: ReturnType<typeof useVoice> }) => (
   </div>
 );
 
+const HistoryNav = ({
+  canGoBack,
+  isViewingHistory,
+  onPrev,
+  onNext,
+}: {
+  canGoBack: boolean;
+  isViewingHistory: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+}) => {
+  const pill =
+    "flex items-center space-x-1.5 rounded-full border px-4 py-2.5 shadow-sm transition-all duration-300 active:scale-90 text-[10px] font-bold uppercase tracking-[0.2em]";
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        onClick={onPrev}
+        disabled={!canGoBack}
+        aria-label="Review the previous sentence"
+        className={`${pill} ${
+          canGoBack
+            ? "border-line bg-surface text-gray-500 hover:border-line-2 hover:text-black hover:shadow-md dark:text-muted dark:hover:text-ink"
+            : "pointer-events-none opacity-0"
+        }`}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+        <span>Review</span>
+      </button>
+
+      {isViewingHistory && (
+        <button
+          onClick={onNext}
+          aria-label="Next saved sentence"
+          className={`${pill} border-line bg-surface text-gray-500 hover:border-line-2 hover:text-black hover:shadow-md dark:text-muted dark:hover:text-ink`}
+        >
+          <span>Next</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+};
+
 const WordBlock = ({
   chunk,
   showEigo,
@@ -714,8 +783,11 @@ const App: React.FC = () => {
               <section>
                 <h3 className="font-bold text-black dark:text-ink mb-1">History</h3>
                 <p>
-                  Use the <strong>Review</strong> button on the right edge to
-                  step back through sentences you've already solved.
+                  Once you have solved a sentence, a{" "}
+                  <strong>Review</strong> button appears next to the green tick.
+                  Use it to step back through sentences you've already solved;
+                  while reviewing, the same spot offers{" "}
+                  <strong>Next</strong> to move forward again.
                 </p>
               </section>
             </div>
@@ -877,59 +949,6 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      {history.length > 0 && (
-        <div className="fixed right-12 top-1/2 -translate-y-1/2 flex flex-col items-center space-y-4 z-20">
-          <button
-            onClick={() => navigateHistory("prev")}
-            disabled={!canGoBack}
-            className={`px-5 py-3 rounded-full border border-line bg-surface shadow-sm transition-all duration-300 active:scale-90 disabled:opacity-0 flex items-center space-x-2 ${canGoBack ? "hover:shadow-md hover:border-line-2 text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink" : "pointer-events-none"}`}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase">
-              Review
-            </span>
-          </button>
-
-          {isViewingHistory && (
-            <button
-              onClick={() => navigateHistory("next")}
-              className="px-5 py-3 rounded-full border border-line bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-line-2 text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink active:scale-90 flex items-center space-x-2"
-            >
-              <span className="text-[10px] font-bold tracking-[0.2em] uppercase">
-                Next
-              </span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
-          )}
-        </div>
-      )}
-
       <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 md:pt-24">
         <header className="text-center opacity-40">
           <h1 className="text-sm font-medium tracking-[0.3em] uppercase">
@@ -1067,6 +1086,19 @@ const App: React.FC = () => {
                     </svg>
                   </div>
                 )}
+
+                {/* History sits on the same line as the tick, so it never
+                    collides with the control panel above it. */}
+                {history.length > 0 && (
+                  <div className="ml-1 flex items-center">
+                    <HistoryNav
+                      canGoBack={canGoBack}
+                      isViewingHistory={isViewingHistory}
+                      onPrev={() => navigateHistory("prev")}
+                      onNext={() => navigateHistory("next")}
+                    />
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1178,6 +1210,19 @@ const App: React.FC = () => {
                           </button>
                         </div>
                       ))}
+
+                    {/* History steps while reviewing, on the same line as the
+                        correct chunks. */}
+                    {history.length > 0 && (
+                      <div className="ml-2 flex items-center">
+                        <HistoryNav
+                          canGoBack={canGoBack}
+                          isViewingHistory={isViewingHistory}
+                          onPrev={() => navigateHistory("prev")}
+                          onNext={() => navigateHistory("next")}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   {/* The distractors (Purple, dashed) */}
