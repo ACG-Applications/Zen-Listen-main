@@ -42,7 +42,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "彼ともあろう人物が、そんな単純なミスをするとは思えない",
-    "kana": "かれともあろうじんぶつが、そんなたんじゅんなみすをするとはおもえない",
+    "kana": "かれともあろうじんぶつが、そんなたんじゅんなミスをするとはおもえない",
     "furigana": "彼[かれ]ともあろう人物[じんぶつ]が、そんな単純[たんじゅん]なミスをするとは思[おも]えない",
     "translation": "I can't believe that a person of his caliber would make such a simple mistake.",
     "wordBank": [
@@ -326,7 +326,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "その会社は、新製品のヒットを機に、業績を大きく伸ばした",
-    "kana": "そのかいしゃは、しんせいひんのひっとをきに、ぎょうせきをおおきくのばした",
+    "kana": "そのかいしゃは、しんせいひんのヒットをきに、ぎょうせきをおおきくのばした",
     "furigana": "その会社[かいしゃ]は、新製品[しんせいひん]のヒットを機[き]に、業績[ぎょうせき]を大[おお]きく伸[の]ばした",
     "translation": "That company significantly expanded its performance with the hit of a new product as an opportunity.",
     "wordBank": [
@@ -483,7 +483,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このプロジェクトは、彼の熱意なくしては、到底成功しなかっただろう",
-    "kana": "このぷろじぇくとは、かれのねついなくしては、とうていせいこうしなかっただろう",
+    "kana": "このプロジェクトは、かれのねついなくしては、とうていせいこうしなかっただろう",
     "furigana": "このプロジェクトは、彼[かれ]の熱意[ねつい]なくしては、到底[とうてい]成功[せいこう]しなかっただろう",
     "translation": "Without his enthusiasm, this project would never have succeeded.",
     "wordBank": [

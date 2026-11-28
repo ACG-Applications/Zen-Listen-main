@@ -266,7 +266,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "夏は冷たいアイスクリームが一番好きです",
-    "kana": "なつはつめたいあいすくりーむがいちばんすきです",
+    "kana": "なつはつめたいアイスクリームがいちばんすきです",
     "furigana": "夏[なつ]は冷[つめ]たいアイスクリームが一番[いちばん]好[す]きです",
     "translation": "In summer, I like cold ice cream the most.",
     "wordBank": [
@@ -284,7 +284,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "毎日コーヒーを二杯飲みます",
-    "kana": "まいにちこーひーをにはいのみます",
+    "kana": "まいにちコーヒーをにはいのみます",
     "furigana": "毎日[まいにち]コーヒーを二杯[にはい]飲[の]みます",
     "translation": "I drink two cups of coffee every day.",
     "wordBank": [
@@ -335,7 +335,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "先週友達に誕生日プレゼントをもらいました",
-    "kana": "せんしゅうともだちにたんじょうびぷれぜんとをもらいました",
+    "kana": "せんしゅうともだちにたんじょうびプレゼントをもらいました",
     "furigana": "先週[せんしゅう]友達[ともだち]に誕生日[たんじょうび]プレゼントをもらいました",
     "translation": "Last week I got a birthday present from my friend.",
     "wordBank": [
@@ -416,7 +416,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "スーパーで肉と魚を買いました",
-    "kana": "すーぱーでにくとさかなをかいました",
+    "kana": "スーパーでにくとさかなをかいました",
     "furigana": "スーパーで肉[にく]と魚[さかな]を買[か]いました",
     "translation": "I bought meat and fish at the supermarket.",
     "wordBank": [
@@ -466,7 +466,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "飲み物を買いにコンビニへ行きます",
-    "kana": "のみものをかいにこんびにへいきます",
+    "kana": "のみものをかいにコンビニへいきます",
     "furigana": "飲[の]み物[もの]を買[か]いにコンビニへ行[い]きます",
     "translation": "I go to the convenience store to buy a drink.",
     "wordBank": [
@@ -483,7 +483,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このレストランは値段が高いですがとても人気です",
-    "kana": "このれすとらんはねだんがたかいですがとてもにんきです",
+    "kana": "このレストランはねだんがたかいですがとてもにんきです",
     "furigana": "このレストランは値段[ねだん]が高[たか]いですがとても人気[にんき]です",
     "translation": "This restaurant is expensive but very popular.",
     "wordBank": [
@@ -553,7 +553,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "妹は小さい時からピアノを弾きます",
-    "kana": "いもうとはちいさいときからぴあのをひきます",
+    "kana": "いもうとはちいさいときからピアノをひきます",
     "furigana": "妹[いもうと]は小[ちい]さい時[とき]からピアノを弾[ひ]きます",
     "translation": "My younger sister has played piano since she was small.",
     "wordBank": [
@@ -945,7 +945,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "銀行はスーパーの隣にあります",
-    "kana": "ぎんこうはすーぱーのとなりにあります",
+    "kana": "ぎんこうはスーパーのとなりにあります",
     "furigana": "銀行[ぎんこう]はスーパーの隣[となり]にあります",
     "translation": "The bank is next to the supermarket.",
     "wordBank": [
@@ -996,7 +996,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "バス停まで歩いて五分です",
-    "kana": "ばすていまであるいてごふんです",
+    "kana": "バスていまであるいてごふんです",
     "furigana": "バス停[てい]まで歩[ある]いて五分[ごふん]です",
     "translation": "It's a five-minute walk to the bus stop.",
     "wordBank": [
@@ -1062,7 +1062,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "タクシーで行った方がいいです",
-    "kana": "たくしーでいったほうがいいです",
+    "kana": "タクシーでいったほうがいいです",
     "furigana": "タクシーで行[い]った方[ほう]がいいです",
     "translation": "It's better to go by taxi.",
     "wordBank": [
@@ -1180,7 +1180,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "まわりにコンビニがありますか",
-    "kana": "まわりにこんびにがありますか",
+    "kana": "まわりにコンビニがありますか",
     "furigana": "まわりにコンビニがありますか",
     "translation": "Is there a convenience store around here?",
     "wordBank": [
@@ -1211,7 +1211,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "エレベーターで三階に上がります",
-    "kana": "えれべーたーでさんかいにあがります",
+    "kana": "エレベーターでさんかいにあがります",
     "furigana": "エレベーターで三階[さんかい]に上[あ]がります",
     "translation": "Take the elevator up to the third floor.",
     "wordBank": [
@@ -1361,7 +1361,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "サイズが合いません",
-    "kana": "さいずがあいません",
+    "kana": "サイズがあいません",
     "furigana": "サイズが合[あ]いません",
     "translation": "The size doesn't fit.",
     "wordBank": [
@@ -1374,7 +1374,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "クレジットカードは使えますか",
-    "kana": "くれじっとかーどはつかえますか",
+    "kana": "クレジットカードはつかえますか",
     "furigana": "クレジットカードは使[つか]えますか",
     "translation": "Can I use a credit card?",
     "wordBank": [
@@ -1416,7 +1416,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "レシートをください",
-    "kana": "れしーとをください",
+    "kana": "レシートをください",
     "furigana": "レシートをください",
     "translation": "Please give me the receipt.",
     "wordBank": [
@@ -1443,7 +1443,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ラーメンに卵を入れてください",
-    "kana": "らーめんにたまごをいれてください",
+    "kana": "ラーメンにたまごをいれてください",
     "furigana": "ラーメンに卵[たまご]を入[い]れてください",
     "translation": "Please add an egg to the ramen.",
     "wordBank": [
@@ -1571,7 +1571,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "アルコールはありますか",
-    "kana": "あるこーるはありますか",
+    "kana": "アルコールはありますか",
     "furigana": "アルコールはありますか",
     "translation": "Do you have alcohol?",
     "wordBank": [
@@ -1611,7 +1611,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ポイントカードは持っていますか",
-    "kana": "ぽいんとかーどはもっていますか",
+    "kana": "ポイントカードはもっていますか",
     "furigana": "ポイントカードは持[も]っていますか",
     "translation": "Do you have a point card?",
     "wordBank": [
@@ -1975,7 +1975,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "素晴らしいアイデアです",
-    "kana": "すばらしいあいであです",
+    "kana": "すばらしいアイデアです",
     "furigana": "素晴[すば]らしいアイデアです",
     "translation": "That's a wonderful idea.",
     "wordBank": [
@@ -2007,7 +2007,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ギターを弾くことができます",
-    "kana": "ぎたーをひくことができます",
+    "kana": "ギターをひくことができます",
     "furigana": "ギターを弾[ひ]くことができます",
     "translation": "I can play the guitar.",
     "wordBank": [
@@ -2040,7 +2040,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "毎週ジョギングをしています",
-    "kana": "まいしゅうじょぎんぐをしています",
+    "kana": "まいしゅうジョギングをしています",
     "furigana": "毎週[まいしゅう]ジョギングをしています",
     "translation": "I go jogging every week.",
     "wordBank": [
@@ -2195,7 +2195,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ゲームに負けました",
-    "kana": "げーむにまけました",
+    "kana": "ゲームにまけました",
     "furigana": "ゲームに負[ま]けました",
     "translation": "I lost the game.",
     "wordBank": [
@@ -2222,7 +2222,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ヨガを習いたいです",
-    "kana": "よがをならいたいです",
+    "kana": "ヨガをならいたいです",
     "furigana": "ヨガを習[なら]いたいです",
     "translation": "I want to learn yoga.",
     "wordBank": [
@@ -2236,7 +2236,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "キャンプに行ったことがあります",
-    "kana": "きゃんぷにいったことがあります",
+    "kana": "キャンプにいったことがあります",
     "furigana": "キャンプに行[い]ったことがあります",
     "translation": "I have been camping before.",
     "wordBank": [
@@ -2266,7 +2266,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ダンスを踊るのが上手です",
-    "kana": "だんすをおどるのがじょうずです",
+    "kana": "ダンスをおどるのがじょうずです",
     "furigana": "ダンスを踊[おど]るのが上手[じょうず]です",
     "translation": "I'm good at dancing.",
     "wordBank": [
@@ -2655,7 +2655,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "リビングにソファがあります",
-    "kana": "りびんぐにそふぁがあります",
+    "kana": "リビングにソファがあります",
     "furigana": "リビングにソファがあります",
     "translation": "There is a sofa in the living room.",
     "wordBank": [
@@ -2684,7 +2684,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "キッチンは狭いですが綺麗です",
-    "kana": "きっちんはせまいですがきれいです",
+    "kana": "キッチンはせまいですがきれいです",
     "furigana": "キッチンは狭[せま]いですが綺麗[きれい]です",
     "translation": "The kitchen is small but clean.",
     "wordBank": [
@@ -2760,7 +2760,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "カーテンを閉めます",
-    "kana": "かーてんをしめます",
+    "kana": "カーテンをしめます",
     "furigana": "カーテンを閉[し]めます",
     "translation": "I close the curtains.",
     "wordBank": [
@@ -2802,7 +2802,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "電子レンジで温めます",
-    "kana": "でんしれんじであたためます",
+    "kana": "でんしレンジであたためます",
     "furigana": "電子[でんし]レンジで温[あたた]めます",
     "translation": "I heat it in the microwave.",
     "wordBank": [
@@ -2842,7 +2842,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ゴミを出してください",
-    "kana": "ごみをだしてください",
+    "kana": "ゴミをだしてください",
     "furigana": "ゴミを出[だ]してください",
     "translation": "Please take out the trash.",
     "wordBank": [
@@ -2856,7 +2856,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ベランダに洗濯物を干します",
-    "kana": "べらんだにせんたくものをほします",
+    "kana": "ベランダにせんたくものをほします",
     "furigana": "ベランダに洗濯物[せんたくもの]を干[ほ]します",
     "translation": "I hang the laundry on the balcony.",
     "wordBank": [
@@ -2911,7 +2911,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "エアコンをつけっぱなしにしないでください",
-    "kana": "えあこんをつけっぱなしにしないでください",
+    "kana": "エアコンをつけっぱなしにしないでください",
     "furigana": "エアコンをつけっぱなしにしないでください",
     "translation": "Please don't leave the AC on.",
     "wordBank": [
@@ -2982,7 +2982,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "メールを送りました",
-    "kana": "めーるをおくりました",
+    "kana": "メールをおくりました",
     "furigana": "メールを送[おく]りました",
     "translation": "I sent an email.",
     "wordBank": [
@@ -3009,7 +3009,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "コピー機が故障しました",
-    "kana": "こぴーきがこしょうしました",
+    "kana": "コピーきがこしょうしました",
     "furigana": "コピー機[き]が故障[こしょう]しました",
     "translation": "The copier broke down.",
     "wordBank": [
@@ -3115,7 +3115,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ノートを取っています",
-    "kana": "のーとをとっています",
+    "kana": "ノートをとっています",
     "furigana": "ノートを取[と]っています",
     "translation": "I am taking notes.",
     "wordBank": [
@@ -3169,7 +3169,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "ペンを貸してもらえますか",
-    "kana": "ぺんをかしてもらえますか",
+    "kana": "ペンをかしてもらえますか",
     "furigana": "ペンを貸[か]してもらえますか",
     "translation": "Could you lend me a pen?",
     "wordBank": [
@@ -3243,7 +3243,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "彼はまるでプロのように歌います",
-    "kana": "かれはまるでぷろのようにうたいます",
+    "kana": "かれはまるでプロのようにうたいます",
     "furigana": "彼[かれ]はまるでプロのように歌[うた]います",
     "translation": "He sings just like a pro.",
     "wordBank": [
@@ -3416,7 +3416,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "健康のためにはバランスが大切です",
-    "kana": "けんこうのためにはばらんすがたいせつです",
+    "kana": "けんこうのためにはバランスがたいせつです",
     "furigana": "健康[けんこう]のためにはバランスが大切[たいせつ]です",
     "translation": "For health, balance is important.",
     "wordBank": [

@@ -56,7 +56,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このままでは、プロジェクトが失敗するおそれがあります",
-    "kana": "このままでは、ぷろじぇくとがしっぱいするおそれがあります",
+    "kana": "このままでは、プロジェクトがしっぱいするおそれがあります",
     "furigana": "このままでは、プロジェクトが失敗[しっぱい]するおそれがあります",
     "translation": "If things continue like this, there is a risk that the project will fail.",
     "wordBank": [
@@ -166,7 +166,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このレストランは値段が高いわりに、美味しくないです",
-    "kana": "このれすとらんはねだんがたかいわりに、おいしくないです",
+    "kana": "このレストランはねだんがたかいわりに、おいしくないです",
     "furigana": "このレストランは値段[ねだん]が高[たか]いわりに、美味[おい]しくないです",
     "translation": "This restaurant is not delicious considering how expensive it is.",
     "wordBank": [
@@ -298,7 +298,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "予約しておいたおかげで、待たずにレストランに入れました",
-    "kana": "よやくしておいたおかげで、またずにれすとらんにはいれました",
+    "kana": "よやくしておいたおかげで、またずにレストランにはいれました",
     "furigana": "予約[よやく]しておいたおかげで、待[ま]たずにレストランに入[はい]れました",
     "translation": "Thanks to making a reservation, we could enter the restaurant without waiting.",
     "wordBank": [
@@ -331,7 +331,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このプロジェクトを成功させるためには、チームワークが欠かせません",
-    "kana": "このぷろじぇくとをせいこうさせるためには、ちーむわーくがかかせません",
+    "kana": "このプロジェクトをせいこうさせるためには、チームワークがかかせません",
     "furigana": "このプロジェクトを成功[せいこう]させるためには、チームワークが欠[か]かせません",
     "translation": "In order to make this project successful, teamwork is indispensable.",
     "wordBank": [
@@ -411,7 +411,7 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "雨が降ろうが降るまいが、イベントは予定通り行われます",
-    "kana": "あめがふろうがふるまいが、いべんとはよていどおりおこなわれます",
+    "kana": "あめがふろうがふるまいが、イベントはよていどおりおこなわれます",
     "furigana": "雨[あめ]が降[ふ]ろうが降[ふ]るまいが、イベントは予定[よてい]通[どお]り行[おこな]われます",
     "translation": "Whether it rains or not, the event will be held as scheduled.",
     "wordBank": [

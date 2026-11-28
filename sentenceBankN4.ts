@@ -131,7 +131,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このレストランは安いし、美味しいです",
-    "kana": "このれすとらんはやすいし、おいしいです",
+    "kana": "このレストランはやすいし、おいしいです",
     "furigana": "このレストランは安[やす]いし、美味[おい]しいです",
     "translation": "This restaurant is cheap and delicious.",
     "wordBank": [
@@ -281,7 +281,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "母は私にセーターを送ってくれました",
-    "kana": "はははわたしにせーたーをおくってくれました",
+    "kana": "はははわたしにセーターをおくってくれました",
     "furigana": "母[はは]は私[わたし]にセーターを送[おく]ってくれました",
     "translation": "My mother sent me a sweater.",
     "wordBank": [
@@ -395,7 +395,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "この店のケーキはとても人気があります",
-    "kana": "このみせのけーきはとてもにんきがあります",
+    "kana": "このみせのケーキはとてもにんきがあります",
     "furigana": "この店[みせ]のケーキはとても人気[にんき]があります",
     "translation": "This shop's cake is very popular.",
     "wordBank": [
@@ -475,7 +475,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "田中さんは来週アメリカへ出張します",
-    "kana": "たなかさんはらいしゅうあめりかへしゅっちょうします",
+    "kana": "たなかさんはらいしゅうアメリカへしゅっちょうします",
     "furigana": "田中[たなか]さんは来週[らいしゅう]アメリカへ出張[しゅっちょう]します",
     "translation": "Mr. Tanaka will go on a business trip to America next week.",
     "wordBank": [
@@ -654,7 +654,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "駅の前に新しいパン屋ができました",
-    "kana": "えきのまえにあたらしいぱんやができました",
+    "kana": "えきのまえにあたらしいパンやができました",
     "furigana": "駅[えき]の前[まえ]に新[あたら]しいパン屋[や]ができました",
     "translation": "A new bakery opened in front of the station.",
     "wordBank": [
@@ -735,7 +735,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "来週の日曜日にパーティーを開きます",
-    "kana": "らいしゅうのにちようびにぱーてぃーをひらきます",
+    "kana": "らいしゅうのにちようびにパーティーをひらきます",
     "furigana": "来週[らいしゅう]の日曜日[にちようび]にパーティーを開[ひら]きます",
     "translation": "I will hold a party next Sunday.",
     "wordBank": [
@@ -752,7 +752,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "彼女はピアノを弾くことができます",
-    "kana": "かのじょはぴあのをひくことができます",
+    "kana": "かのじょはピアノをひくことができます",
     "furigana": "彼女[かのじょ]はピアノを弾[ひ]くことができます",
     "translation": "She can play the piano.",
     "wordBank": [
@@ -787,7 +787,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このカメラは使い方が簡単です",
-    "kana": "このかめらはつかいかたがかんたんです",
+    "kana": "このカメラはつかいかたがかんたんです",
     "furigana": "このカメラは使[つか]い方[かた]が簡単[かんたん]です",
     "translation": "This camera is easy to use.",
     "wordBank": [

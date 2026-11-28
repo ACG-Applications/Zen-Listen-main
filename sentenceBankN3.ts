@@ -59,7 +59,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "この店のラーメンは美味しいという評判です",
-    "kana": "このみせのらーめんはおいしいというひょうばんです",
+    "kana": "このみせのラーメンはおいしいというひょうばんです",
     "furigana": "この店[みせ]のラーメンは美味[おい]しいという評判[ひょうばん]です",
     "translation": "This shop's ramen has a reputation for being delicious.",
     "wordBank": [
@@ -658,7 +658,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "掃除が面倒なら、ロボットにやらせたらどうですか",
-    "kana": "そうじがめんどうなら、ろぼっとにやらせたらどうですか",
+    "kana": "そうじがめんどうなら、ロボットにやらせたらどうですか",
     "furigana": "掃除[そうじ]が面倒[めんどう]なら、ロボットにやらせたらどうですか",
     "translation": "If cleaning is a hassle, why don't you have a robot do it?",
     "wordBank": [
@@ -714,7 +714,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "先輩に相談したら、いいアドバイスをもらいました",
-    "kana": "せんぱいにそうだんしたら、いいあどばいすをもらいました",
+    "kana": "せんぱいにそうだんしたら、いいアドバイスをもらいました",
     "furigana": "先輩[せんぱい]に相談[そうだん]したら、いいアドバイスをもらいました",
     "translation": "When I consulted my senior, I got good advice.",
     "wordBank": [
@@ -823,7 +823,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "このカメラは軽くて持ちやすいです",
-    "kana": "このかめらはかるくてもちやすいです",
+    "kana": "このカメラはかるくてもちやすいです",
     "furigana": "このカメラは軽[かる]くて持[も]ちやすいです",
     "translation": "This camera is light and easy to carry.",
     "wordBank": [
