@@ -5,11 +5,17 @@ import { AUTOMATIC, voiceLabel, type VoiceLike } from "./services/voices";
 import {
   MISS_GAP,
   SET_SIZES,
-  buildStudySet,
+  createStudySet,
   deckAfterAnswer,
+  deckForSet,
   insertWithGap,
+  isSetComplete,
   loadSetSize,
+  loadStudySet,
   saveSetSize,
+  saveStudySet,
+  setMasteredCount,
+  type StudySet,
 } from "./services/study";
 import { countMastered } from "./services/progress";
 import { useVoice } from "./hooks/useVoice";
@@ -215,35 +221,48 @@ const SetSizePicker = ({
   </div>
 );
 
-/** Mastered / total for the current level: a rail on desktop, text on phones. */
+/** Set progress as a rail on desktop, with the level total as plain counters. */
 const ProgressRail = ({
   level,
+  setMastered,
+  setTotal,
+  solves,
   mastered,
   total,
 }: {
   level: JLPTLevel;
+  setMastered: number;
+  setTotal: number;
+  solves: number;
   mastered: number;
   total: number;
 }) => {
-  if (total === 0) return null;
-  const pct = Math.round((mastered / total) * 100);
+  if (setTotal === 0) return null;
+  const pct = Math.round((setMastered / setTotal) * 100);
+  const summary = `${setMastered} of ${setTotal} in this set, ${solves} solves, ${mastered} of ${total} ${level} mastered`;
   return (
     <div
-      className="fixed left-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex"
-      title={`${mastered} of ${total} ${level} sentences mastered`}
-      aria-label={`${mastered} of ${total} ${level} sentences mastered`}
+      className="fixed left-3 top-1/2 z-20 hidden w-16 -translate-y-1/2 flex-col items-center gap-2 lg:flex"
+      title={summary}
+      aria-label={summary}
     >
       <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-muted">
         {level}
       </span>
-      <div className="relative h-44 w-1.5 overflow-hidden rounded-full bg-line-2 dark:bg-white/10">
+      <div className="relative h-40 w-1.5 overflow-hidden rounded-full bg-line-2 dark:bg-white/10">
         <div
           className="absolute inset-x-0 bottom-0 rounded-full bg-green-500/80 transition-[height] duration-700 dark:bg-green-400/70"
           style={{ height: `${pct}%` }}
         />
       </div>
-      <span className="whitespace-nowrap text-[10px] font-semibold tabular-nums text-gray-500 dark:text-muted">
-        {mastered}/{total}
+      <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.1em] tabular-nums text-gray-500 dark:text-muted">
+        {setMastered}/{setTotal} set
+      </span>
+      <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
+        {solves} solves
+      </span>
+      <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
+        {mastered}/{total} mastered
       </span>
     </div>
   );
@@ -372,7 +391,10 @@ const WordBlock = ({
 };
 
 const App: React.FC = () => {
-  const [level, setLevel] = useState<JLPTLevel>("N5");
+  // A stored set also tells us which level and size to reopen on.
+  const [initialSet] = useState<StudySet | null>(() => loadStudySet());
+
+  const [level, setLevel] = useState<JLPTLevel>(initialSet?.level ?? "N5");
   const [sentence, setSentence] = useState<JapaneseSentence | null>(null);
 
   const [showFurigana, setShowFurigana] = useState(true);
@@ -396,8 +418,13 @@ const App: React.FC = () => {
     level: JLPTLevel;
     sentences: JapaneseSentence[];
   } | null>(null);
-  const [setSize, setSetSize] = useState<number>(loadSetSize);
+  const [setSize, setSetSize] = useState<number>(
+    initialSet?.size ?? loadSetSize,
+  );
   const [isRevealed, setIsRevealed] = useState(false);
+  const [setRecord, setSetRecord] = useState<StudySet | null>(initialSet);
+  const setRecordRef = useRef<StudySet | null>(initialSet);
+  const [setComplete, setSetComplete] = useState(false);
 
   const [recording, setRecording] = useState<EphemeralRecordings>({});
   const [isSequencePlaying, setIsSequencePlaying] = useState(false);
@@ -517,8 +544,19 @@ const App: React.FC = () => {
     return loaded;
   }, []);
 
+  /** The set is both React state (for the rail) and a persisted record. */
+  const applySetRecord = useCallback((next: StudySet | null) => {
+    setRecordRef.current = next;
+    setSetRecord(next);
+    saveStudySet(next);
+  }, []);
+
   const initSession = useCallback(
-    async (targetLevel: JLPTLevel = level, size: number = setSize) => {
+    async (
+      targetLevel: JLPTLevel = level,
+      size: number = setSize,
+      forceNewSet = false,
+    ) => {
       window.speechSynthesis.cancel();
 
       setAppState(AppState.LOADING);
@@ -534,51 +572,95 @@ const App: React.FC = () => {
       try {
         const fullBank = await getBank(targetLevel);
         setBank({ level: targetLevel, sentences: fullBank });
+        const map = getProgressMap();
 
-        let deck = deckRef.current;
+        if (forceNewSet) applySetRecord(null);
 
-        // An empty deck means the set is finished (or the level/size changed):
-        // build the next set from everything not yet mastered.
-        if (deck.length === 0) {
-          deck = buildStudySet(fullBank, getProgressMap(), targetLevel, size);
-          // Whole level mastered — keep practising by reviewing all of it again.
-          if (deck.length === 0) deck = fullBank;
+        // Resume the stored set when it still applies; otherwise deal a new one.
+        // This is what makes a reload continue the same batch instead of re-dealing.
+        let set = setRecordRef.current;
+        if (!set || set.level !== targetLevel || set.size !== size) {
+          set = createStudySet(fullBank, map, targetLevel, size);
+          applySetRecord(set);
+          deckRef.current = [];
+        }
+
+        if (set.keys.length === 0) {
+          // Whole level mastered: keep practising by reviewing everything again.
+          deckRef.current = fullBank;
+          setSetComplete(false);
+        } else if (isSetComplete(set, map, targetLevel)) {
+          deckRef.current = [];
+          setSetComplete(true);
+          setSentence(null);
+          setAppState(AppState.IDLE);
+          return;
+        } else {
+          setSetComplete(false);
+          if (deckRef.current.length === 0) {
+            deckRef.current = deckForSet(fullBank, set, map, targetLevel);
+          }
+          if (deckRef.current.length === 0) {
+            // Set no longer resolvable (a sentence's text was edited?): re-deal.
+            const fresh = createStudySet(fullBank, map, targetLevel, size);
+            applySetRecord(fresh);
+            deckRef.current = fresh.keys.length
+              ? deckForSet(fullBank, fresh, map, targetLevel)
+              : fullBank;
+          }
         }
 
         // Pop the first sentence off the deck
-        const newSentence = deck[0];
-        deckRef.current = deck.slice(1);
+        const newSentence = deckRef.current[0];
+        if (!newSentence) {
+          setAppState(AppState.IDLE);
+          return;
+        }
+        deckRef.current = deckRef.current.slice(1);
 
         setSentence(newSentence);
-        const shuffledBank = shuffle(newSentence.wordBank || []);
-        initialBankRef.current = [...shuffledBank];
-        setAvailableWords(shuffledBank);
+        const shuffledWords = shuffle(newSentence.wordBank || []);
+        initialBankRef.current = [...shuffledWords];
+        setAvailableWords(shuffledWords);
         setAppState(AppState.LISTENING);
       } catch (error) {
         console.error("Initialization error", error);
         setAppState(AppState.IDLE);
       }
     },
-    [level, setSize, getBank, getProgressMap],
+    [level, setSize, getBank, getProgressMap, applySetRecord],
   );
+
+  /** Counts one answer against the current set's solve total. */
+  const bumpSetSolves = useCallback(() => {
+    const current = setRecordRef.current;
+    if (!current) return;
+    applySetRecord({ ...current, solves: current.solves + 1 });
+  }, [applySetRecord]);
 
   const handleReset = () => {
     deckRef.current = [];
-    initSession();
+    initSession(level, setSize, true);
+  };
+
+  const handleNewSet = () => {
+    setSetComplete(false);
+    deckRef.current = [];
+    initSession(level, setSize, true);
   };
 
   const handleLevelChange = (newLevel: JLPTLevel) => {
     if (newLevel === level) return;
     setLevel(newLevel);
     deckRef.current = []; // a new level starts a new set
-    initSession(newLevel);
+    initSession(newLevel, setSize, true);
   };
 
   const handleSetSizeChange = (size: number) => {
     setSetSize(size);
     saveSetSize(size);
     deckRef.current = []; // a new set size starts a new set
-    initSession(level, size);
+    initSession(level, size, true);
   };
 
   const handleResetProgress = () => {
@@ -591,7 +673,8 @@ const App: React.FC = () => {
     }
     resetProgress();
     deckRef.current = [];
-    initSession();
+    applySetRecord(null);
+    initSession(level, setSize, true);
   };
 
   const playAudio = useCallback(async () => {
@@ -623,6 +706,7 @@ const App: React.FC = () => {
       // the deck, otherwise it is re-queued a few places later.
       const streak = recordProgress(level, sentence.kanji, "correct");
       deckRef.current = deckAfterAnswer(deckRef.current, sentence, streak);
+      bumpSetSolves();
 
       setIsCorrect(true);
       setAppState(AppState.FINISHED);
@@ -650,6 +734,7 @@ const App: React.FC = () => {
     if (!sentence || isCorrect || isRevealed) return;
     recordProgress(level, sentence.kanji, "miss");
     deckRef.current = insertWithGap(deckRef.current, sentence, MISS_GAP);
+    bumpSetSolves();
     setIsRevealed(true);
     setShowTranslation(true);
     speak(sentence.kanji, isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE);
@@ -741,6 +826,19 @@ const App: React.FC = () => {
   );
   const levelComplete = counts.total > 0 && counts.mastered === counts.total;
 
+  // Progress of the batch being worked through right now.
+  const setCounts = useMemo(() => {
+    if (!setRecord) return { mastered: 0, total: 0, solves: 0 };
+    return {
+      mastered: setMasteredCount(setRecord, progressMap, level),
+      total: setRecord.keys.length,
+      solves: setRecord.solves,
+    };
+  }, [setRecord, progressMap, level]);
+  const setPercent = setCounts.total
+    ? Math.round((setCounts.mastered / setCounts.total) * 100)
+    : 0;
+
   const handleRecordBefore = async () => {
     if (recorder.isRecording) {
       const url = await recorder.stop();
@@ -809,6 +907,9 @@ const App: React.FC = () => {
     <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700">
       <ProgressRail
         level={level}
+        setMastered={setCounts.mastered}
+        setTotal={setCounts.total}
+        solves={setCounts.solves}
         mastered={counts.mastered}
         total={counts.total}
       />
@@ -959,12 +1060,16 @@ const App: React.FC = () => {
                 <p>
                   A sentence is <strong>mastered</strong> after three correct
                   recalls, spaced apart rather than back to back. The rail on the
-                  left shows how many of the level you have mastered; on a phone
-                  it sits under the title.
+                  left shows progress through the current set, how many solves it
+                  has taken, and the mastered count for the level; on a phone those
+                  numbers sit under the title.
                 </p>
                 <p className="mt-2">
                   <strong>Set</strong> limits how many sentences you work through
-                  at once — 10 leaves you about 30 solves to clear a set.{" "}
+                  at once — 10 leaves you about 30 solves to clear a set. A set
+                  runs until every sentence in it is mastered;{" "}
+                  <strong>New set</strong> deals a fresh batch and keeps the
+                  streaks you had already earned.{" "}
                   <strong>Show answer</strong> reveals the sentence, which counts
                   as a miss and starts its streak again.
                 </p>
@@ -1101,6 +1206,15 @@ const App: React.FC = () => {
             </div>
             <VoicePicker voice={voice} />
             <SetSizePicker value={setSize} onChange={handleSetSizeChange} />
+            <button
+              onClick={() => {
+                setIsMenuOpen(false);
+                handleNewSet();
+              }}
+              className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink"
+            >
+              New set
+            </button>
           </div>
         )}
 
@@ -1137,8 +1251,14 @@ const App: React.FC = () => {
           <VoicePicker voice={voice} />
         </div>
 
-        <div className="hidden items-center justify-end md:flex">
+        <div className="hidden items-center justify-end space-x-4 md:flex">
           <SetSizePicker value={setSize} onChange={handleSetSizeChange} />
+          <button
+            onClick={handleNewSet}
+            className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink"
+          >
+            New set
+          </button>
         </div>
       </div>
 
@@ -1150,19 +1270,52 @@ const App: React.FC = () => {
         </header>
 
         {counts.total > 0 && (
-          <div className="text-center space-y-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-muted lg:hidden">
-              {counts.mastered} / {counts.total} mastered
+          <div className="w-full max-w-xs lg:hidden">
+            <div className="flex items-baseline justify-between text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-500 dark:text-muted">
+              <span className="tabular-nums">
+                {setCounts.mastered}/{setCounts.total} set
+              </span>
+              <span className="tabular-nums">{setCounts.solves} solves</span>
+            </div>
+            <div className="mt-1 h-0.5 w-full overflow-hidden rounded-full bg-line-2 dark:bg-white/10">
+              <div
+                className="h-full rounded-full bg-green-500/80 transition-[width] duration-700 dark:bg-green-400/70"
+                style={{ width: `${setPercent}%` }}
+              />
+            </div>
+            <p className="mt-1 text-center text-[10px] tabular-nums text-gray-500 dark:text-muted">
+              {counts.mastered}/{counts.total} mastered · {level}
             </p>
-            {levelComplete && (
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-green-600 dark:text-green-400">
-                All {level} sentences mastered — reviewing again
-              </p>
-            )}
           </div>
         )}
 
-        <div className="flex flex-col items-center space-y-6">
+        {levelComplete && (
+          <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-green-600 dark:text-green-400">
+            Level mastered — reviewing again
+          </p>
+        )}
+
+        {setComplete && (
+          <div className="flex flex-col items-center space-y-4 text-center">
+            <p className="text-2xl font-light tracking-[0.1em] text-black dark:text-ink">
+              Set complete
+            </p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] tabular-nums text-gray-500 dark:text-muted">
+              {setCounts.mastered}/{setCounts.total} mastered ·{" "}
+              {setCounts.solves} solves
+            </p>
+            <button
+              onClick={handleNewSet}
+              className="px-10 py-4 bg-black text-white rounded-full text-xs font-semibold hover:bg-gray-800 transition-all hover:px-12 active:scale-95 tracking-[0.4em] uppercase shadow-lg shadow-black/5 dark:bg-ink dark:text-page"
+            >
+              New set
+            </button>
+          </div>
+        )}
+
+        <div
+          className={`flex-col items-center space-y-6 ${setComplete ? "hidden" : "flex"}`}
+        >
           <button
             onClick={playAudio}
             disabled={
@@ -1255,7 +1408,7 @@ const App: React.FC = () => {
           )}
         </div>
 
-        {!isViewingHistory && (
+        {!isViewingHistory && !setComplete && (
           <div className="w-full space-y-8">
             <div className="relative flex flex-col items-center min-h-[100px] justify-center border-b border-line pb-4 pt-4">
               <div className="flex flex-wrap justify-center gap-3 items-center">

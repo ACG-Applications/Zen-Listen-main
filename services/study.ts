@@ -34,6 +34,100 @@ const GAP_SECOND = 8;
 export const MISS_GAP = 2;
 
 /**
+ * The batch of sentences currently being worked through. Stored so a reload
+ * resumes the same batch instead of dealing a new one every time.
+ */
+export interface StudySet {
+  level: JLPTLevel;
+  /** Size chosen when the set was dealt (may be larger than keys.length). */
+  size: number;
+  /** Sentences in the set, by text. */
+  keys: string[];
+  /** Answers recorded since the set was dealt, correct or revealed. */
+  solves: number;
+}
+
+const SET_KEY = "zen-listen:set:v1";
+const LEVELS: readonly JLPTLevel[] = ["N5", "N4", "N3", "N2", "N1"];
+
+/** Deals a new set from everything not yet mastered. */
+export function createStudySet(
+  bank: readonly JapaneseSentence[],
+  map: ProgressMap,
+  level: JLPTLevel,
+  size: number,
+): StudySet {
+  return {
+    level,
+    size,
+    keys: buildStudySet(bank, map, level, size).map((sentence) => sentence.kanji),
+    solves: 0,
+  };
+}
+
+/** The set's sentences that still need work, in the order they were dealt. */
+export function deckForSet(
+  bank: readonly JapaneseSentence[],
+  set: StudySet,
+  map: ProgressMap,
+  level: JLPTLevel,
+): JapaneseSentence[] {
+  const byText = new Map(bank.map((sentence) => [sentence.kanji, sentence]));
+  const deck: JapaneseSentence[] = [];
+  for (const key of set.keys) {
+    const sentence = byText.get(key);
+    if (sentence && !isMastered(map, level, key)) deck.push(sentence);
+  }
+  return deck;
+}
+
+export function setMasteredCount(
+  set: StudySet,
+  map: ProgressMap,
+  level: JLPTLevel,
+): number {
+  return set.keys.filter((key) => isMastered(map, level, key)).length;
+}
+
+export function isSetComplete(
+  set: StudySet,
+  map: ProgressMap,
+  level: JLPTLevel,
+): boolean {
+  return set.keys.length > 0 && setMasteredCount(set, map, level) === set.keys.length;
+}
+
+export function loadStudySet(): StudySet | null {
+  try {
+    const raw = localStorage.getItem(SET_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StudySet> | null;
+    if (!parsed || typeof parsed !== "object") return null;
+    if (!LEVELS.includes(parsed.level as JLPTLevel)) return null;
+    if (!Array.isArray(parsed.keys) || parsed.keys.some((k) => typeof k !== "string")) {
+      return null;
+    }
+    return {
+      level: parsed.level as JLPTLevel,
+      size: typeof parsed.size === "number" ? parsed.size : parsed.keys.length,
+      keys: parsed.keys as string[],
+      solves: typeof parsed.solves === "number" ? parsed.solves : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveStudySet(set: StudySet | null): void {
+  try {
+    if (set) localStorage.setItem(SET_KEY, JSON.stringify(set));
+    else localStorage.removeItem(SET_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
  * Sentences to work on next: everything not yet mastered, capped at `size`.
  * `bank` is expected to be shuffled already, so the slice is a random sample.
  */
