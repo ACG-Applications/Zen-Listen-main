@@ -710,6 +710,214 @@
         "causative"
       ],
       "minSentences": 4
+    },
+    {
+      "id": "p54",
+      "number": 54,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "わけではない",
+      "meaning": "it is not that",
+      "structure": "[V / Adj] わけではない",
+      "particles": [
+        "reason"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p55",
+      "number": 55,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "というより",
+      "meaning": "rather than",
+      "structure": "[N] というより",
+      "particles": [
+        "say"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p56",
+      "number": 56,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "に違いない",
+      "meaning": "must be",
+      "structure": "[V / N] に違いない",
+      "particles": [
+        "difference"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p57",
+      "number": 57,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "にすぎない",
+      "meaning": "nothing more than",
+      "structure": "[N] にすぎない",
+      "particles": [
+        "pass"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p58",
+      "number": 58,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "ざるを得ない",
+      "meaning": "cannot help but",
+      "structure": "[V-ない stem] ざるを得ない",
+      "particles": [
+        "obtain"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p59",
+      "number": 59,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "かねる",
+      "meaning": "find it hard to",
+      "structure": "[V-stem] かねる",
+      "particles": [
+        "cannot"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p60",
+      "number": 60,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "がちだ",
+      "meaning": "tend to",
+      "structure": "[V-stem / N] がちだ",
+      "particles": [
+        "tendency"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p61",
+      "number": 61,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "っぽい",
+      "meaning": "-ish / like",
+      "structure": "[N / Adj] っぽい",
+      "particles": [
+        "seems"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p62",
+      "number": 62,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "気味",
+      "meaning": "slight tendency",
+      "structure": "[V-stem / N] 気味",
+      "particles": [
+        "feel"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p63",
+      "number": 63,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "うちに",
+      "meaning": "while / before it changes",
+      "structure": "[V / Adj] うちに",
+      "particles": [
+        "inside"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p64",
+      "number": 64,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "たびに",
+      "meaning": "every time",
+      "structure": "[V] たびに",
+      "particles": [
+        "time"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p65",
+      "number": 65,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "に対して",
+      "meaning": "towards / in contrast to",
+      "structure": "[N] に対して",
+      "particles": [
+        "towards"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p66",
+      "number": 66,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "によって",
+      "meaning": "by / depending on",
+      "structure": "[N] によって",
+      "particles": [
+        "by"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p67",
+      "number": 67,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "ものの",
+      "meaning": "although",
+      "structure": "[V / Adj] ものの",
+      "particles": [
+        "thing"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p68",
+      "number": 68,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "からこそ",
+      "meaning": "precisely because",
+      "structure": "[V / Adj] からこそ",
+      "particles": [
+        "from"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p69",
+      "number": 69,
+      "level": "N2",
+      "category": "n2-extension",
+      "name": "つつある",
+      "meaning": "is in the process of",
+      "structure": "[V-stem] つつある",
+      "particles": [
+        "continue"
+      ],
+      "minSentences": 4
     }
   ]
 }
