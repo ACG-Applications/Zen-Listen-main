@@ -1227,6 +1227,17 @@ const App: React.FC = () => {
                     recorded in the file and deals a fresh batch.
                   </li>
                 </ul>
+                <p className="mt-2">
+                  <strong>
+                    The file holds progress, not your current batch.
+                  </strong>{" "}
+                  Loading never restores the set you were part-way through; a
+                  fresh batch is dealt from the merged streaks, at the size of
+                  your Set setting. Nothing is lost by that — an unfinished
+                  sentence keeps its streak and reappears in a later batch. So
+                  loading a file you have just saved changes nothing, which is
+                  the quickest way to confirm it worked.
+                </p>
                 <p className="mt-2 text-xs text-gray-500 dark:text-muted">
                   A file that isn't a Zen Listen backup is refused with a reason
                   rather than half-applied.
