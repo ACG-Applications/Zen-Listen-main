@@ -171,42 +171,62 @@ export function sentenceDefects(sentence, where) {
 const PUNCTUATION = /[、。！？「」『』（）…・〜\s]/g;
 
 /**
- * Can the sentence be assembled from these chunks, in any order?
- *
- * This is the question the app itself asks when you build a sentence, so a false
+ * Can the sentence be assembled from exactly this multiset of chunks, in any
+ * order? This is the question the app asks when you build a sentence, so a false
  * answer here means the exercise is unsolvable. It backtracks rather than taking
  * the first match: です at で + す is otherwise eaten by the chunk で.
  */
-function tiles(sentence, chunks) {
-  const bare = sentence.replace(PUNCTUATION, "");
-  const usable = [...new Set(chunks.map((chunk) => chunk.replace(PUNCTUATION, "")).filter(Boolean))];
+function canAssemble(bare, chunks) {
   const memo = new Map();
-  const cover = (position) => {
+  const cover = (position, used) => {
     if (position === bare.length) return true;
-    if (memo.has(position)) return memo.get(position);
+    const key = `${position}:${used.map((flag) => (flag ? 1 : 0)).join("")}`;
+    if (memo.has(key)) return memo.get(key);
     let reachable = false;
-    for (const chunk of usable) {
-      if (bare.startsWith(chunk, position) && cover(position + chunk.length)) {
+    for (let i = 0; i < chunks.length; i += 1) {
+      if (used[i] || !bare.startsWith(chunks[i], position)) continue;
+      const next = used.slice();
+      next[i] = true;
+      if (cover(position + chunks[i].length, next)) {
         reachable = true;
         break;
       }
     }
-    memo.set(position, reachable);
+    memo.set(key, reachable);
     return reachable;
   };
-  return cover(0);
+  return cover(0, chunks.map(() => false));
+}
+
+function bareChunks(sentence) {
+  return (sentence.wordBank || [])
+    .map((word) => String(word.ja || "").replace(PUNCTUATION, ""))
+    .filter(Boolean);
+}
+
+/** Can the sentence be assembled from the chunks at all? */
+function tiles(sentence, chunks) {
+  return canAssemble(sentence.replace(PUNCTUATION, ""), chunks.map((chunk) => chunk.replace(PUNCTUATION, "")));
 }
 
 /**
- * Chunks that are not part of the sentence: the plausible wrong answers. The banks
- * settled on two per sentence, which is enough to make choosing a real decision.
+ * Chunks the sentence does not need: the plausible wrong answers.
+ *
+ * "Not needed" means the sentence still assembles without it - which is the only
+ * test that matches what the learner experiences. A substring test gets this
+ * wrong both ways: 車 is a decoy even though it sits inside 自転車, and a duplicate
+ * を is a decoy even though を is in the sentence.
  */
 export function countDistractors(sentence) {
-  const kanji = String(sentence.kanji || "");
-  return (sentence.wordBank || []).filter(
-    (word) => word.ja && !kanji.includes(word.ja),
-  ).length;
+  const bare = String(sentence.kanji || "").replace(PUNCTUATION, "");
+  const chunks = bareChunks(sentence);
+  let count = 0;
+  for (let i = 0; i < chunks.length; i += 1) {
+    if (canAssemble(bare, chunks.filter((_, index) => index !== i))) count += 1;
+  }
+  return count;
 }
+
 
 /** Worst (hardest) vocabulary level in a sentence, with the word that earned it. */
 export function worstWordLevel(sentence, levelOf) {
