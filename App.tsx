@@ -31,6 +31,7 @@ import {
   wordSpeech,
   type SpeechScript,
 } from "./services/speech";
+import patternData from "./data/patterns.json";
 import { useVoice } from "./hooks/useVoice";
 import { useProgress } from "./hooks/useProgress";
 import { useRecorder } from "./hooks/useRecorder";
@@ -48,6 +49,12 @@ const PATTERN_FILTER =
   typeof window === "undefined"
     ? null
     : new URLSearchParams(window.location.search).get("pattern");
+
+/** The level a filtered pattern belongs to, so ?pattern=p12 opens N4 by itself. */
+const PATTERN_LEVEL: JLPTLevel | null = PATTERN_FILTER
+  ? ((patternData.patterns.find((pattern) => pattern.id === PATTERN_FILTER)
+      ?.level as JLPTLevel) ?? null)
+  : null;
 
 const JLPT_LEVELS: JLPTLevel[] = ["N5", "N4", "N3", "N2", "N1"];
 
@@ -486,7 +493,9 @@ const App: React.FC = () => {
   // A stored set also tells us which level and size to reopen on.
   const [initialSet] = useState<StudySet | null>(() => loadStudySet());
 
-  const [level, setLevel] = useState<JLPTLevel>(initialSet?.level ?? "N5");
+  const [level, setLevel] = useState<JLPTLevel>(
+    PATTERN_LEVEL ?? initialSet?.level ?? "N5",
+  );
   const [sentence, setSentence] = useState<JapaneseSentence | null>(null);
 
   const [showFurigana, setShowFurigana] = useState(true);
