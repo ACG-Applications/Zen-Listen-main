@@ -3840,5 +3840,328 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "低い", "furigana": "低[ひく]い", "en": "low" },
       { "ja": "つまらない", "furigana": "つまらない", "en": "boring" }
     ]
+  },
+  {
+    "kanji": "私は音楽が好きです",
+    "kana": "わたしはおんがくがすきです",
+    "furigana": "私[わたし]は音楽[おんがく]が好[す]きです",
+    "translation": "I like music.",
+    "pattern": "p4",
+    "wordBank": [
+      { "ja": "私", "furigana": "私[わたし]", "en": "I" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "音楽", "furigana": "音楽[おんがく]", "en": "music" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "好き", "furigana": "好[す]き", "en": "like" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "嫌い", "furigana": "嫌[きら]い", "en": "dislike" },
+      { "ja": "映画", "furigana": "映画[えいが]", "en": "film" }
+    ]
+  },
+  {
+    "kanji": "弟はスポーツが好きです",
+    "kana": "おとうとはスポーツがすきです",
+    "furigana": "弟[おとうと]はスポーツが好[す]きです",
+    "translation": "My little brother likes sport.",
+    "pattern": "p4",
+    "wordBank": [
+      { "ja": "弟", "furigana": "弟[おとうと]", "en": "little brother" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "スポーツ", "furigana": "スポーツ", "en": "sport" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "好き", "furigana": "好[す]き", "en": "like" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "嫌い", "furigana": "嫌[きら]い", "en": "dislike" },
+      { "ja": "音楽", "furigana": "音楽[おんがく]", "en": "music" }
+    ]
+  },
+  {
+    "kanji": "私はピアノができます",
+    "kana": "わたしはピアノができます",
+    "furigana": "私[わたし]はピアノができます",
+    "translation": "I can play the piano.",
+    "pattern": "p5",
+    "wordBank": [
+      { "ja": "私", "furigana": "私[わたし]", "en": "I" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "ピアノ", "furigana": "ピアノ", "en": "piano" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "できます", "furigana": "できます", "en": "can do" },
+      { "ja": "できません", "furigana": "できません", "en": "cannot do" },
+      { "ja": "好き", "furigana": "好[す]き", "en": "like" }
+    ]
+  },
+  {
+    "kanji": "弟はサッカーができます",
+    "kana": "おとうとはサッカーができます",
+    "furigana": "弟[おとうと]はサッカーができます",
+    "translation": "My little brother can play football.",
+    "pattern": "p5",
+    "wordBank": [
+      { "ja": "弟", "furigana": "弟[おとうと]", "en": "little brother" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "サッカー", "furigana": "サッカー", "en": "football" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "できます", "furigana": "できます", "en": "can do" },
+      { "ja": "できません", "furigana": "できません", "en": "cannot do" },
+      { "ja": "大好き", "furigana": "大好[だいす]き", "en": "love" }
+    ]
+  },
+  {
+    "kanji": "先生は英語ができます",
+    "kana": "せんせいはえいごができます",
+    "furigana": "先生[せんせい]は英語[えいご]ができます",
+    "translation": "The teacher can speak English.",
+    "pattern": "p5",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "英語", "furigana": "英語[えいご]", "en": "English" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "できます", "furigana": "できます", "en": "can do" },
+      { "ja": "できません", "furigana": "できません", "en": "cannot do" },
+      { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" }
+    ]
+  },
+  {
+    "kanji": "図書館で勉強をします",
+    "kana": "としょかんでべんきょうをします",
+    "furigana": "図書館[としょかん]で勉強[べんきょう]をします",
+    "translation": "I study at the library.",
+    "pattern": "p7",
+    "wordBank": [
+      { "ja": "図書館", "furigana": "図書館[としょかん]", "en": "library" },
+      { "ja": "で", "furigana": "で", "en": "at" },
+      { "ja": "勉強", "furigana": "勉強[べんきょう]", "en": "study" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "します", "furigana": "します", "en": "do" },
+      { "ja": "行きます", "furigana": "行[い]きます", "en": "go" },
+      { "ja": "読みます", "furigana": "読[よ]みます", "en": "read" }
+    ]
+  },
+  {
+    "kanji": "学校でテニスをします",
+    "kana": "がっこうでテニスをします",
+    "furigana": "学校[がっこう]でテニスをします",
+    "translation": "I play tennis at school.",
+    "pattern": "p7",
+    "wordBank": [
+      { "ja": "学校", "furigana": "学校[がっこう]", "en": "school" },
+      { "ja": "で", "furigana": "で", "en": "at" },
+      { "ja": "テニス", "furigana": "テニス", "en": "tennis" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "します", "furigana": "します", "en": "do" },
+      { "ja": "行きます", "furigana": "行[い]きます", "en": "go" },
+      { "ja": "休みます", "furigana": "休[やす]みます", "en": "rest" }
+    ]
+  },
+  {
+    "kanji": "先生に花をあげます",
+    "kana": "せんせいにはなをあげます",
+    "furigana": "先生[せんせい]に花[はな]をあげます",
+    "translation": "I give flowers to the teacher.",
+    "pattern": "p8",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "花", "furigana": "花[はな]", "en": "flower" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "あげます", "furigana": "あげます", "en": "give" },
+      { "ja": "もらいます", "furigana": "もらいます", "en": "receive" },
+      { "ja": "くれます", "furigana": "くれます", "en": "give me" }
+    ]
+  },
+  {
+    "kanji": "母にプレゼントをあげます",
+    "kana": "ははにプレゼントをあげます",
+    "furigana": "母[はは]にプレゼントをあげます",
+    "translation": "I give my mother a present.",
+    "pattern": "p8",
+    "wordBank": [
+      { "ja": "母", "furigana": "母[はは]", "en": "mother" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "プレゼント", "furigana": "プレゼント", "en": "present" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "あげます", "furigana": "あげます", "en": "give" },
+      { "ja": "もらいます", "furigana": "もらいます", "en": "receive" },
+      { "ja": "買います", "furigana": "買[か]います", "en": "buy" }
+    ]
+  },
+  {
+    "kanji": "弟に本をあげます",
+    "kana": "おとうとにほんをあげます",
+    "furigana": "弟[おとうと]に本[ほん]をあげます",
+    "translation": "I give my little brother a book.",
+    "pattern": "p8",
+    "wordBank": [
+      { "ja": "弟", "furigana": "弟[おとうと]", "en": "little brother" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "本", "furigana": "本[ほん]", "en": "book" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "あげます", "furigana": "あげます", "en": "give" },
+      { "ja": "借ります", "furigana": "借[か]ります", "en": "borrow" },
+      { "ja": "くれます", "furigana": "くれます", "en": "give me" }
+    ]
+  },
+  {
+    "kanji": "妹に人形をあげます",
+    "kana": "いもうとににんぎょうをあげます",
+    "furigana": "妹[いもうと]に人形[にんぎょう]をあげます",
+    "translation": "I give my little sister a doll.",
+    "pattern": "p8",
+    "wordBank": [
+      { "ja": "妹", "furigana": "妹[いもうと]", "en": "little sister" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "人形", "furigana": "人形[にんぎょう]", "en": "doll" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "あげます", "furigana": "あげます", "en": "give" },
+      { "ja": "もらいます", "furigana": "もらいます", "en": "receive" },
+      { "ja": "売ります", "furigana": "売[う]ります", "en": "sell" }
+    ]
+  },
+  {
+    "kanji": "私は新しい車が欲しいです",
+    "kana": "わたしはあたらしいくるまがほしいです",
+    "furigana": "私[わたし]は新[あたら]しい車[くるま]が欲[ほ]しいです",
+    "translation": "I want a new car.",
+    "pattern": "p9",
+    "wordBank": [
+      { "ja": "私", "furigana": "私[わたし]", "en": "I" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "新しい", "furigana": "新[あたら]しい", "en": "new" },
+      { "ja": "車", "furigana": "車[くるま]", "en": "car" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "欲しい", "furigana": "欲[ほ]しい", "en": "want" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "買います", "furigana": "買[か]います", "en": "buy" },
+      { "ja": "売ります", "furigana": "売[う]ります", "en": "sell" }
+    ]
+  },
+  {
+    "kanji": "私はもっと時間が欲しいです",
+    "kana": "わたしはもっとじかんがほしいです",
+    "furigana": "私[わたし]はもっと時間[じかん]が欲[ほ]しいです",
+    "translation": "I want more time.",
+    "pattern": "p9",
+    "wordBank": [
+      { "ja": "私", "furigana": "私[わたし]", "en": "I" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "もっと", "furigana": "もっと", "en": "more" },
+      { "ja": "時間", "furigana": "時間[じかん]", "en": "time" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "欲しい", "furigana": "欲[ほ]しい", "en": "want" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "お金", "furigana": "お金[かね]", "en": "money" },
+      { "ja": "休み", "furigana": "休[やす]み", "en": "rest" }
+    ]
+  },
+  {
+    "kanji": "私は新しいパソコンが欲しいです",
+    "kana": "わたしはあたらしいパソコンがほしいです",
+    "furigana": "私[わたし]は新[あたら]しいパソコンが欲[ほ]しいです",
+    "translation": "I want a new computer.",
+    "pattern": "p9",
+    "wordBank": [
+      { "ja": "私", "furigana": "私[わたし]", "en": "I" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "新しい", "furigana": "新[あたら]しい", "en": "new" },
+      { "ja": "パソコン", "furigana": "パソコン", "en": "computer" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "欲しい", "furigana": "欲[ほ]しい", "en": "want" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "使います", "furigana": "使[つか]います", "en": "use" },
+      { "ja": "買います", "furigana": "買[か]います", "en": "buy" }
+    ]
+  },
+  {
+    "kanji": "妹は赤いかばんが欲しいです",
+    "kana": "いもうとはあかいかばんがほしいです",
+    "furigana": "妹[いもうと]は赤[あか]いかばんが欲[ほ]しいです",
+    "translation": "My little sister wants a red bag.",
+    "pattern": "p9",
+    "wordBank": [
+      { "ja": "妹", "furigana": "妹[いもうと]", "en": "little sister" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "赤い", "furigana": "赤[あか]い", "en": "red" },
+      { "ja": "かばん", "furigana": "かばん", "en": "bag" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "欲しい", "furigana": "欲[ほ]しい", "en": "want" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "青い", "furigana": "青[あお]い", "en": "blue" },
+      { "ja": "靴", "furigana": "靴[くつ]", "en": "shoes" }
+    ]
+  },
+  {
+    "kanji": "いっしょに帰りましょう",
+    "kana": "いっしょにかえりましょう",
+    "furigana": "いっしょに帰[かえ]りましょう",
+    "translation": "Let's go home together.",
+    "pattern": "p23",
+    "wordBank": [
+      { "ja": "いっしょに", "furigana": "いっしょに", "en": "together" },
+      { "ja": "帰りましょう", "furigana": "帰[かえ]りましょう", "en": "let's go home" },
+      { "ja": "行きましょう", "furigana": "行[い]きましょう", "en": "let's go" },
+      { "ja": "待ちましょう", "furigana": "待[ま]ちましょう", "en": "let's wait" }
+    ]
+  },
+  {
+    "kanji": "ここで待ちましょう",
+    "kana": "ここでまちましょう",
+    "furigana": "ここで待[ま]ちましょう",
+    "translation": "Let's wait here.",
+    "pattern": "p23",
+    "wordBank": [
+      { "ja": "ここ", "furigana": "ここ", "en": "here" },
+      { "ja": "で", "furigana": "で", "en": "at" },
+      { "ja": "待ちましょう", "furigana": "待[ま]ちましょう", "en": "let's wait" },
+      { "ja": "帰りましょう", "furigana": "帰[かえ]りましょう", "en": "let's go home" },
+      { "ja": "行きましょう", "furigana": "行[い]きましょう", "en": "let's go" }
+    ]
+  },
+  {
+    "kanji": "昼ご飯を食べましょう",
+    "kana": "ひるごはんをたべましょう",
+    "furigana": "昼[ひる]ご飯[はん]を食[た]べましょう",
+    "translation": "Let's have lunch.",
+    "pattern": "p23",
+    "wordBank": [
+      { "ja": "昼", "furigana": "昼[ひる]", "en": "noon" },
+      { "ja": "ご飯", "furigana": "ご飯[はん]", "en": "meal" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "食べましょう", "furigana": "食[た]べましょう", "en": "let's eat" },
+      { "ja": "飲みましょう", "furigana": "飲[の]みましょう", "en": "let's drink" },
+      { "ja": "休みましょう", "furigana": "休[やす]みましょう", "en": "let's rest" }
+    ]
+  },
+  {
+    "kanji": "いっしょに昼ご飯を食べませんか",
+    "kana": "いっしょにひるごはんをたべませんか",
+    "furigana": "いっしょに昼[ひる]ご飯[はん]を食[た]べませんか",
+    "translation": "Won't you have lunch with me?",
+    "pattern": "p24",
+    "wordBank": [
+      { "ja": "いっしょに", "furigana": "いっしょに", "en": "together" },
+      { "ja": "昼", "furigana": "昼[ひる]", "en": "noon" },
+      { "ja": "ご飯", "furigana": "ご飯[はん]", "en": "meal" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "食べませんか", "furigana": "食[た]べませんか", "en": "won't you eat" },
+      { "ja": "飲みませんか", "furigana": "飲[の]みませんか", "en": "won't you drink" },
+      { "ja": "行きませんか", "furigana": "行[い]きませんか", "en": "won't you go" }
+    ]
+  },
+  {
+    "kanji": "いっしょに映画を見ませんか",
+    "kana": "いっしょにえいがをみませんか",
+    "furigana": "いっしょに映画[えいが]を見[み]ませんか",
+    "translation": "Won't you see a film with me?",
+    "pattern": "p24",
+    "wordBank": [
+      { "ja": "いっしょに", "furigana": "いっしょに", "en": "together" },
+      { "ja": "映画", "furigana": "映画[えいが]", "en": "film" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "見ませんか", "furigana": "見[み]ませんか", "en": "won't you see" },
+      { "ja": "見ましょう", "furigana": "見[み]ましょう", "en": "let's see" },
+      { "ja": "行きませんか", "furigana": "行[い]きませんか", "en": "won't you go" }
+    ]
   }
 ];

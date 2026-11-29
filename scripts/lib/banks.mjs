@@ -110,7 +110,9 @@ export function loadVocabIndex() {
       // the shortest extra kana wins (食べる, not 食べ物).
       const tier = candidate.expression === run ? 0 : KANA_SUFFIX.test(rest) ? 1 : 3;
       if (tier === 3) continue;
-      const score = tier * 1000 + rest.length * 10 - shared;
+      // Agreement on the reading matters most (新[あたら] is 新しい, not 新た),
+      // then the shorter remainder.
+      const score = tier * 1000 - shared * 100 + rest.length;
       if (!best || score < best.score) best = { score, level: candidate.level };
     }
     return best?.level;
