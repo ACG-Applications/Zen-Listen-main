@@ -80,23 +80,55 @@ export function loadProgress(): ProgressMap {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object") return {};
-    const out: ProgressMap = {};
-    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
-      if (!value || typeof value !== "object") continue;
-      const entry = value as Partial<SentenceProgress>;
-      if (typeof entry.streak !== "number") continue;
-      out[key] = {
-        streak: Math.max(0, Math.min(entry.streak, MASTERY_STREAK)),
-        misses: typeof entry.misses === "number" ? entry.misses : 0,
-        seen: typeof entry.seen === "number" ? entry.seen : 0,
-      };
-    }
-    return out;
+    return parseProgress(JSON.parse(raw));
   } catch {
     return {};
   }
+}
+
+/** Validates untrusted data (storage or an imported file) into a ProgressMap. */
+export function parseProgress(value: unknown): ProgressMap {
+  if (!value || typeof value !== "object") return {};
+  const out: ProgressMap = {};
+  for (const [key, value2] of Object.entries(value as Record<string, unknown>)) {
+    if (!value2 || typeof value2 !== "object") continue;
+    const entry = value2 as Partial<SentenceProgress>;
+    if (typeof entry.streak !== "number" || !Number.isFinite(entry.streak)) continue;
+    out[key] = {
+      streak: Math.max(0, Math.min(Math.round(entry.streak), MASTERY_STREAK)),
+      misses:
+        typeof entry.misses === "number" && entry.misses > 0
+          ? Math.round(entry.misses)
+          : 0,
+      seen:
+        typeof entry.seen === "number" && entry.seen > 0
+          ? Math.round(entry.seen)
+          : 0,
+    };
+  }
+  return out;
+}
+
+/**
+ * Union of two progress maps, taking the better value for each sentence, so
+ * importing an older export can never destroy newer progress.
+ */
+export function mergeProgress(
+  current: ProgressMap,
+  incoming: ProgressMap,
+): ProgressMap {
+  const out: ProgressMap = { ...current };
+  for (const [key, entry] of Object.entries(incoming)) {
+    const existing = out[key];
+    out[key] = existing
+      ? {
+          streak: Math.max(existing.streak, entry.streak),
+          misses: Math.max(existing.misses, entry.misses),
+          seen: Math.max(existing.seen, entry.seen),
+        }
+      : entry;
+  }
+  return out;
 }
 
 export function saveProgress(map: ProgressMap): void {

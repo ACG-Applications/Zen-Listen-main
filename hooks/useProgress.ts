@@ -4,6 +4,7 @@ import {
   applyCorrect,
   applyMiss,
   loadProgress,
+  mergeProgress,
   progressKey,
   saveProgress,
   type ProgressMap,
@@ -40,11 +41,24 @@ export function useProgress() {
   /** Stable accessor so callbacks can read the latest map without a dependency. */
   const getMap = useCallback(() => mapRef.current, []);
 
+  /**
+   * Merges an imported backup: higher streak and counts win per sentence, so an
+   * older export never overwrites newer progress. Returns how many sentences the
+   * file carried.
+   */
+  const merge = useCallback((incoming: ProgressMap): number => {
+    const next = mergeProgress(mapRef.current, incoming);
+    mapRef.current = next;
+    setMap(next);
+    saveProgress(next);
+    return Object.keys(incoming).length;
+  }, []);
+
   const reset = useCallback(() => {
     mapRef.current = {};
     setMap({});
     saveProgress({});
   }, []);
 
-  return { map, record, reset, getMap };
+  return { map, record, reset, merge, getMap };
 }

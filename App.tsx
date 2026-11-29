@@ -18,6 +18,11 @@ import {
   type StudySet,
 } from "./services/study";
 import { countMastered } from "./services/progress";
+import {
+  backupFilename,
+  buildBackup,
+  parseBackup,
+} from "./services/backup";
 import { useVoice } from "./hooks/useVoice";
 import { useProgress } from "./hooks/useProgress";
 import { useRecorder } from "./hooks/useRecorder";
@@ -229,6 +234,8 @@ const ProgressRail = ({
   solves,
   mastered,
   total,
+  onSave,
+  onLoad,
 }: {
   level: JLPTLevel;
   setMastered: number;
@@ -236,10 +243,14 @@ const ProgressRail = ({
   solves: number;
   mastered: number;
   total: number;
+  onSave: () => void;
+  onLoad: () => void;
 }) => {
   if (setTotal === 0) return null;
   const pct = Math.round((setMastered / setTotal) * 100);
   const summary = `${setMastered} of ${setTotal} in this set, ${solves} solves, ${mastered} of ${total} ${level} mastered`;
+  const action =
+    "text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink";
   return (
     <div
       className="fixed left-3 top-1/2 z-20 hidden w-16 -translate-y-1/2 flex-col items-center gap-2 lg:flex"
@@ -264,6 +275,25 @@ const ProgressRail = ({
       <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
         {mastered}/{total} mastered
       </span>
+
+      <div className="mt-1 h-px w-6 bg-line-2 dark:bg-white/15" />
+
+      <button
+        onClick={onSave}
+        title="Export progress to a file"
+        aria-label="Export progress to a file"
+        className={action}
+      >
+        Save
+      </button>
+      <button
+        onClick={onLoad}
+        title="Import progress from a file"
+        aria-label="Import progress from a file"
+        className={action}
+      >
+        Load
+      </button>
     </div>
   );
 };
@@ -425,6 +455,9 @@ const App: React.FC = () => {
   const [setRecord, setSetRecord] = useState<StudySet | null>(initialSet);
   const setRecordRef = useRef<StudySet | null>(initialSet);
   const [setComplete, setSetComplete] = useState(false);
+  /** Short-lived message under the title after Save/Load. */
+  const [transferNote, setTransferNote] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [recording, setRecording] = useState<EphemeralRecordings>({});
   const [isSequencePlaying, setIsSequencePlaying] = useState(false);
@@ -443,6 +476,7 @@ const App: React.FC = () => {
     map: progressMap,
     record: recordProgress,
     reset: resetProgress,
+    merge: mergeProgressMap,
     getMap: getProgressMap,
   } = useProgress();
   const recorder = useRecorder();
@@ -472,6 +506,13 @@ const App: React.FC = () => {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", isDark ? "#090c11" : "#f6f1e6");
   }, [theme]);
+
+  // Save/Load feedback clears itself; there is nowhere else to put a toast.
+  useEffect(() => {
+    if (!transferNote) return;
+    const timer = window.setTimeout(() => setTransferNote(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [transferNote]);
 
   // Handle Esc key for closing modal
   useEffect(() => {
@@ -675,6 +716,66 @@ const App: React.FC = () => {
     deckRef.current = [];
     applySetRecord(null);
     initSession(level, setSize, true);
+  };
+
+  /** Downloads the current progress as a small, versioned JSON file. */
+  const handleSave = () => {
+    try {
+      const backup = buildBackup({
+        progress: getProgressMap(),
+        level,
+        setSize,
+      });
+      const blob = new Blob([JSON.stringify(backup, null, 1)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = backupFilename();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setTransferNote(`Saved ${backupFilename()}`);
+    } catch {
+      setTransferNote("Could not save your progress.");
+    }
+  };
+
+  /** Merges a backup file into the current progress and restarts the session. */
+  const handleLoadFile = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    // Reset first so choosing the same file twice still fires a change event.
+    event.target.value = "";
+    if (!file) return;
+
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      setTransferNote("Could not read that file.");
+      return;
+    }
+
+    const result = parseBackup(text);
+    const loaded = result.backup;
+    if (!loaded) {
+      setTransferNote(result.error ?? "Could not load that file.");
+      return;
+    }
+
+    mergeProgressMap(loaded.progress);
+    const size = loaded.setSize;
+    setLevel(loaded.level);
+    setSetSize(size);
+    saveSetSize(size);
+    applySetRecord(null);
+    deckRef.current = [];
+    initSession(loaded.level, size, true);
+    setTransferNote(`Loaded ${loaded.sentences} sentences · ${loaded.level}`);
   };
 
   const playAudio = useCallback(async () => {
@@ -912,6 +1013,15 @@ const App: React.FC = () => {
         solves={setCounts.solves}
         mastered={counts.mastered}
         total={counts.total}
+        onSave={handleSave}
+        onLoad={() => fileInputRef.current?.click()}
+      />
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="application/json,.json"
+        className="hidden"
+        onChange={handleLoadFile}
       />
 
       {/* --- HOW TO MODAL --- */}
@@ -957,6 +1067,11 @@ const App: React.FC = () => {
                   Then, tap the word blocks below to build what you heard. Tap
                   them again to remove them. When you are correct, you'll see a
                   green tick.
+                </p>
+                <p className="mt-2">
+                  Stuck? <strong>Show answer</strong> under the word blocks
+                  reveals the sentence, speaks it and shows the translation. It
+                  counts as a miss, so the sentence comes back soon.
                 </p>
               </section>
 
@@ -1018,15 +1133,23 @@ const App: React.FC = () => {
                 <h3 className="font-bold text-black dark:text-ink mb-1">Toggles</h3>
                 <ul className="list-disc list-inside space-y-1">
                   <li>
-                    <strong>Furigana:</strong> Shows/hides readings over the
-                    completed sentence.
+                    <strong>Furigana:</strong> shows or hides the red readings
+                    over the finished sentence.
                   </li>
                   <li>
-                    <strong>Slow Audio:</strong> Slows down the model speaker
+                    <strong>Slow Audio:</strong> plays the model speaker at 0.6×
                     for listening practice.
                   </li>
                   <li>
-                    <strong>Word Audio:</strong> Speaks each word as you tap it.
+                    <strong>Word Audio:</strong> speaks each word as you tap it.
+                  </li>
+                  <li>
+                    <strong>Word Eigo:</strong> shows the English gloss in a
+                    word's tooltip.
+                  </li>
+                  <li>
+                    <strong>Word Furigana:</strong> shows the reading in a word's
+                    tooltip.
                   </li>
                   <li>
                     <strong>Voice:</strong> Chooses the Japanese voice. Automatic
@@ -1043,35 +1166,27 @@ const App: React.FC = () => {
               </section>
 
               <section>
-                <h3 className="font-bold text-black dark:text-ink mb-1">History</h3>
-                <p>
-                  Once you have solved a sentence, a{" "}
-                  <strong>Review</strong> button appears next to the green tick.
-                  Use it to step back through sentences you've already solved;
-                  while reviewing, the same spot offers{" "}
-                  <strong>Next</strong> to move forward again.
-                </p>
-              </section>
-
-              <section>
                 <h3 className="font-bold text-black dark:text-ink mb-1">
                   Progress
                 </h3>
                 <p>
                   A sentence is <strong>mastered</strong> after three correct
-                  recalls, spaced apart rather than back to back. The rail on the
-                  left shows progress through the current set, how many solves it
-                  has taken, and the mastered count for the level; on a phone those
-                  numbers sit under the title.
+                  recalls, spaced apart rather than back to back — a{" "}
+                  <strong>Show answer</strong> resets that streak. Mastered
+                  sentences leave the batch.
+                </p>
+                <p className="mt-2">
+                  The rail on the left shows progress through the{" "}
+                  <strong>current set</strong>, how many solves it has taken, and
+                  the mastered count for the level; on a phone those numbers sit
+                  under the title.
                 </p>
                 <p className="mt-2">
                   <strong>Set</strong> limits how many sentences you work through
-                  at once — 10 leaves you about 30 solves to clear a set. A set
-                  runs until every sentence in it is mastered;{" "}
-                  <strong>New set</strong> deals a fresh batch and keeps the
-                  streaks you had already earned.{" "}
-                  <strong>Show answer</strong> reveals the sentence, which counts
-                  as a miss and starts its streak again.
+                  at once — 10 is about 30 solves. A set runs until every sentence
+                  in it is mastered, then you are offered a new one.{" "}
+                  <strong>New set</strong>, next to Set, abandons the rest of the
+                  batch at any time; the streaks you have earned are kept.
                 </p>
                 <button
                   onClick={() => {
@@ -1082,6 +1197,51 @@ const App: React.FC = () => {
                 >
                   Reset all progress
                 </button>
+              </section>
+
+              <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">
+                  Saving your progress
+                </h3>
+                <p>
+                  Progress lives in <strong>this browser only</strong> — clearing
+                  site data, reinstalling, or switching browser starts you again.
+                  So the rail has <strong>Save</strong> and{" "}
+                  <strong>Load</strong> under the mastered count; on a phone they
+                  sit under the numbers below the title.
+                </p>
+                <ul className="list-disc list-inside space-y-1 mt-2">
+                  <li>
+                    <strong>Save</strong> downloads{" "}
+                    <code className="text-xs">
+                      zen-listen-progress-DATE.json
+                    </code>{" "}
+                    — a small file to keep in OneDrive, mail to yourself, or carry
+                    to another machine.
+                  </li>
+                  <li>
+                    <strong>Load</strong> reads one back and{" "}
+                    <strong>merges</strong> it: the better streak and the higher
+                    counts win per sentence, so an older backup can never wipe
+                    newer progress. It then switches to the level and set size
+                    recorded in the file and deals a fresh batch.
+                  </li>
+                </ul>
+                <p className="mt-2 text-xs text-gray-500 dark:text-muted">
+                  A file that isn't a Zen Listen backup is refused with a reason
+                  rather than half-applied.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">History</h3>
+                <p>
+                  Once you have solved a sentence, a{" "}
+                  <strong>Review</strong> button appears next to the green tick.
+                  Use it to step back through sentences you've already solved;
+                  while reviewing, the same spot offers{" "}
+                  <strong>Next</strong> to move forward again.
+                </p>
               </section>
             </div>
 
@@ -1286,12 +1446,36 @@ const App: React.FC = () => {
             <p className="mt-1 text-center text-[10px] tabular-nums text-gray-500 dark:text-muted">
               {counts.mastered}/{counts.total} mastered · {level}
             </p>
+            <div className="mt-2 flex items-center justify-center gap-5">
+              <button
+                onClick={handleSave}
+                title="Export progress to a file"
+                aria-label="Export progress to a file"
+                className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink"
+              >
+                Save
+              </button>
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                title="Import progress from a file"
+                aria-label="Import progress from a file"
+                className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink"
+              >
+                Load
+              </button>
+            </div>
           </div>
         )}
 
         {levelComplete && (
           <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-green-600 dark:text-green-400">
             Level mastered — reviewing again
+          </p>
+        )}
+
+        {transferNote && (
+          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-500 dark:text-muted">
+            {transferNote}
           </p>
         )}
 
