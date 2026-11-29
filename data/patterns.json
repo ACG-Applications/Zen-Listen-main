@@ -476,6 +476,240 @@
         "が"
       ],
       "minSentences": 4
+    },
+    {
+      "id": "p36",
+      "number": 36,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ながらも",
+      "meaning": "although",
+      "structure": "[V-stem / Adj] ながらも",
+      "particles": [
+        "even though"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p37",
+      "number": 37,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ために",
+      "meaning": "because of / for the sake of",
+      "structure": "[N] の ために / [V] ために",
+      "particles": [
+        "for"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p38",
+      "number": 38,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ようにする",
+      "meaning": "make an effort to",
+      "structure": "[V] ようにする",
+      "particles": [
+        "try to"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p39",
+      "number": 39,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ことになる",
+      "meaning": "it has been decided",
+      "structure": "[V] ことになる",
+      "particles": [
+        "end up"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p40",
+      "number": 40,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ことにする",
+      "meaning": "decide to",
+      "structure": "[V] ことにする",
+      "particles": [
+        "decide"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p41",
+      "number": 41,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ばかり",
+      "meaning": "just did / only",
+      "structure": "[V] ばかり",
+      "particles": [
+        "just"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p42",
+      "number": 42,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ところだ",
+      "meaning": "about to / in the middle of",
+      "structure": "[V] ところだ",
+      "particles": [
+        "place"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p43",
+      "number": 43,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "そうだ",
+      "meaning": "it looks like",
+      "structure": "[V-stem / Adj-stem] そうだ",
+      "particles": [
+        "seems"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p44",
+      "number": 44,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "らしい",
+      "meaning": "it seems / apparently",
+      "structure": "[V / Adj] らしい",
+      "particles": [
+        "seems"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p45",
+      "number": 45,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "みたいだ",
+      "meaning": "like / as if",
+      "structure": "[V / Adj] みたいだ",
+      "particles": [
+        "like"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p46",
+      "number": 46,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "はずがない",
+      "meaning": "it cannot be",
+      "structure": "[V] はずがない",
+      "particles": [
+        "should"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p47",
+      "number": 47,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "わけだ",
+      "meaning": "that is why / no wonder",
+      "structure": "[V] わけだ",
+      "particles": [
+        "reason"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p48",
+      "number": 48,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "おかげで",
+      "meaning": "thanks to",
+      "structure": "[N] の おかげで",
+      "particles": [
+        "thanks"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p49",
+      "number": 49,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "せいで",
+      "meaning": "because of (blame)",
+      "structure": "[N] の せいで",
+      "particles": [
+        "fault"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p50",
+      "number": 50,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "てほしい",
+      "meaning": "want someone to",
+      "structure": "[Vて] ほしい",
+      "particles": [
+        "want"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p51",
+      "number": 51,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "ていく / てくる",
+      "meaning": "change over time",
+      "structure": "[Vて] いく / くる",
+      "particles": [
+        "go / come"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p52",
+      "number": 52,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "受身",
+      "meaning": "passive",
+      "structure": "[V] れる / られる",
+      "particles": [
+        "passive"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p53",
+      "number": 53,
+      "level": "N3",
+      "category": "n3-extension",
+      "name": "使役",
+      "meaning": "causative",
+      "structure": "[V] せる / させる",
+      "particles": [
+        "causative"
+      ],
+      "minSentences": 4
     }
   ]
 }
