@@ -3311,5 +3311,65 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "話しました", "furigana": "話[はな]しました", "en": "spoke" },
       { "ja": "聞かせました", "furigana": "聞[き]かせました", "en": "made listen" }
     ]
+  },
+  {
+    "kanji": "そんなはずがない",
+    "kana": "そんなはずがない",
+    "furigana": "そんなはずがない",
+    "translation": "That cannot be.",
+    "pattern": "p46",
+    "wordBank": [
+      { "ja": "そんな", "furigana": "そんな", "en": "such" },
+      { "ja": "はず", "furigana": "はず", "en": "should" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "ない", "furigana": "ない", "en": "not" },
+      { "ja": "ある", "furigana": "ある", "en": "be" },
+      { "ja": "でしょう", "furigana": "でしょう", "en": "probably" }
+    ]
+  },
+  {
+    "kanji": "彼女のせいで遅れました",
+    "kana": "かのじょのせいでおくれました",
+    "furigana": "彼女[かのじょ]のせいで遅[おく]れました",
+    "translation": "I was late because of her.",
+    "pattern": "p49",
+    "wordBank": [
+      { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "she" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "せい", "furigana": "せい", "en": "fault" },
+      { "ja": "で", "furigana": "で", "en": "because of" },
+      { "ja": "遅れました", "furigana": "遅[おく]れました", "en": "was late" },
+      { "ja": "おかげ", "furigana": "おかげ", "en": "thanks" },
+      { "ja": "間に合いました", "furigana": "間[ま]に合[あ]いました", "en": "was in time" }
+    ]
+  },
+  {
+    "kanji": "早く返してほしいです",
+    "kana": "はやくかえしてほしいです",
+    "furigana": "早[はや]く返[かえ]してほしいです",
+    "translation": "I want you to give it back soon.",
+    "pattern": "p50",
+    "wordBank": [
+      { "ja": "早く", "furigana": "早[はや]く", "en": "soon" },
+      { "ja": "返して", "furigana": "返[かえ]して", "en": "give back" },
+      { "ja": "ほしい", "furigana": "ほしい", "en": "want" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" },
+      { "ja": "待って", "furigana": "待[ま]って", "en": "wait" }
+    ]
+  },
+  {
+    "kanji": "先生に呼ばれました",
+    "kana": "せんせいによばれました",
+    "furigana": "先生[せんせい]に呼[よ]ばれました",
+    "translation": "I was called by the teacher.",
+    "pattern": "p52",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "に", "furigana": "に", "en": "by" },
+      { "ja": "呼ばれました", "furigana": "呼[よ]ばれました", "en": "was called" },
+      { "ja": "呼びました", "furigana": "呼[よ]びました", "en": "called" },
+      { "ja": "頼まれました", "furigana": "頼[たの]まれました", "en": "was asked" }
+    ]
   }
 ];
