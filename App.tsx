@@ -8,6 +8,7 @@ import {
   createStudySet,
   deckAfterAnswer,
   deckForSet,
+  dueSentences,
   insertWithGap,
   isSetComplete,
   loadSetSize,
@@ -17,7 +18,7 @@ import {
   setMasteredCount,
   type StudySet,
 } from "./services/study";
-import { countMastered } from "./services/progress";
+import { countMastered, REVIEW_INTERVAL_DAYS } from "./services/progress";
 import {
   backupFilename,
   buildBackup,
@@ -231,24 +232,32 @@ const ProgressRail = ({
   level,
   setMastered,
   setTotal,
+  label,
   solves,
   mastered,
   total,
+  due,
+  reviewing,
   onSave,
   onLoad,
+  onReview,
 }: {
   level: JLPTLevel;
   setMastered: number;
   setTotal: number;
-  solves: number;
+  label: string;
+  solves?: number;
   mastered: number;
   total: number;
+  due: number;
+  reviewing: boolean;
   onSave: () => void;
   onLoad: () => void;
+  onReview: () => void;
 }) => {
   if (setTotal === 0) return null;
   const pct = Math.round((setMastered / setTotal) * 100);
-  const summary = `${setMastered} of ${setTotal} in this set, ${solves} solves, ${mastered} of ${total} ${level} mastered`;
+  const summary = `${setMastered} of ${setTotal} in this ${label}, ${mastered} of ${total} ${level} mastered${due > 0 ? `, ${due} due for review` : ""}`;
   const action =
     "text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink";
   return (
@@ -267,14 +276,26 @@ const ProgressRail = ({
         />
       </div>
       <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.1em] tabular-nums text-gray-500 dark:text-muted">
-        {setMastered}/{setTotal} set
+        {setMastered}/{setTotal} {label}
       </span>
-      <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
-        {solves} solves
-      </span>
+      {solves !== undefined && (
+        <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
+          {solves} solves
+        </span>
+      )}
       <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
         {mastered}/{total} mastered
       </span>
+
+      {!reviewing && due > 0 && (
+        <button
+          onClick={onReview}
+          title="Review the sentences that are due"
+          className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.15em] text-green-600 transition-colors hover:text-green-700 dark:text-green-400 dark:hover:text-green-300"
+        >
+          {due} due
+        </button>
+      )}
 
       <div className="mt-1 h-px w-6 bg-line-2 dark:bg-white/15" />
 
@@ -459,6 +480,13 @@ const App: React.FC = () => {
   const [transferNote, setTransferNote] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  // Review session: due sentences, worked through one at a time.
+  const [isReviewing, setReviewing] = useState(false);
+  const [reviewTotal, setReviewTotal] = useState(0);
+  const [reviewDone, setReviewDone] = useState(0);
+  const reviewQueueRef = useRef<JapaneseSentence[]>([]);
+  const [reviewPrompt, setReviewPrompt] = useState(false);
+
   const [recording, setRecording] = useState<EphemeralRecordings>({});
   const [isSequencePlaying, setIsSequencePlaying] = useState(false);
   const [shadowOpen, setShadowOpen] = useState<boolean>(() => {
@@ -599,6 +627,12 @@ const App: React.FC = () => {
       forceNewSet = false,
     ) => {
       window.speechSynthesis.cancel();
+
+      // Starting a study session always leaves review mode.
+      setReviewing(false);
+      reviewQueueRef.current = [];
+      setReviewTotal(0);
+      setReviewDone(0);
 
       setAppState(AppState.LOADING);
       setSelectedWords([]);
@@ -778,6 +812,94 @@ const App: React.FC = () => {
     setTransferNote(`Loaded ${loaded.sentences} sentences · ${loaded.level}`);
   };
 
+  /**
+   * Review sitting: up to one set's worth of mastered sentences whose review
+   * clock has run out. A correct answer re-arms the clock; revealing still
+   * demotes the sentence back into the normal rotation.
+   */
+  const startReview = useCallback(async () => {
+    setReviewPrompt(false);
+    // Counts as today's nudge: finishing a capped sitting should not immediately
+    // pop the prompt again for whatever is still due (the rail stays available).
+    try {
+      localStorage.setItem(
+        "zen-listen:reviewSnoozedOn",
+        new Date().toISOString().slice(0, 10),
+      );
+    } catch {
+      /* ignore */
+    }
+    const fullBank = await getBank(level);
+    const due = dueSentences(
+      fullBank,
+      getProgressMap(),
+      level,
+      Date.now(),
+      setSize,
+    );
+
+    if (due.length === 0) {
+      setTransferNote("Nothing is due for review right now.");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    reviewQueueRef.current = due.slice(1);
+    setReviewTotal(due.length);
+    setReviewDone(0);
+    setSetComplete(false);
+    setReviewing(true);
+    setHistoryIndex(null);
+    setSelectedWords([]);
+    setIsCorrect(false);
+    setIsRevealed(false);
+    setShowTranslation(false);
+    setSentence(due[0]);
+    const words = shuffle(due[0].wordBank || []);
+    initialBankRef.current = [...words];
+    setAvailableWords(words);
+    setAppState(AppState.LISTENING);
+  }, [level, setSize, getBank, getProgressMap]);
+
+  const finishReview = useCallback(() => {
+    setTransferNote(`Review complete · ${reviewTotal} sentences`);
+    reviewQueueRef.current = [];
+    deckRef.current = [];
+    initSession(level, setSize);
+  }, [initSession, level, reviewTotal, setSize]);
+
+  const nextReview = useCallback(() => {
+    const next = reviewQueueRef.current.shift();
+    if (!next) {
+      finishReview();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    setHistoryIndex(null);
+    setSelectedWords([]);
+    setIsCorrect(false);
+    setIsRevealed(false);
+    setShowTranslation(false);
+    setSentence(next);
+    const words = shuffle(next.wordBank || []);
+    initialBankRef.current = [...words];
+    setAvailableWords(words);
+    setAppState(AppState.LISTENING);
+  }, [finishReview]);
+
+  /** "Later" remembers today so the prompt does not reappear until tomorrow. */
+  const snoozeReview = useCallback(() => {
+    setReviewPrompt(false);
+    try {
+      localStorage.setItem(
+        "zen-listen:reviewSnoozedOn",
+        new Date().toISOString().slice(0, 10),
+      );
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const playAudio = useCallback(async () => {
     const activeSentence =
       historyIndex !== null ? history[historyIndex].kanji : sentence?.kanji;
@@ -806,8 +928,13 @@ const App: React.FC = () => {
       // A correct recall advances the streak; once mastered the sentence leaves
       // the deck, otherwise it is re-queued a few places later.
       const streak = recordProgress(level, sentence.kanji, "correct");
-      deckRef.current = deckAfterAnswer(deckRef.current, sentence, streak);
-      bumpSetSolves();
+      if (isReviewing) {
+        // Reviewing only re-arms the sentence's clock; it is already mastered.
+        setReviewDone((done) => done + 1);
+      } else {
+        deckRef.current = deckAfterAnswer(deckRef.current, sentence, streak);
+        bumpSetSolves();
+      }
 
       setIsCorrect(true);
       setAppState(AppState.FINISHED);
@@ -834,8 +961,13 @@ const App: React.FC = () => {
   const handleReveal = () => {
     if (!sentence || isCorrect || isRevealed) return;
     recordProgress(level, sentence.kanji, "miss");
-    deckRef.current = insertWithGap(deckRef.current, sentence, MISS_GAP);
-    bumpSetSolves();
+    if (isReviewing) {
+      // Forgetting a mastered sentence demotes it back into the normal rotation.
+      setReviewDone((done) => done + 1);
+    } else {
+      deckRef.current = insertWithGap(deckRef.current, sentence, MISS_GAP);
+      bumpSetSolves();
+    }
     setIsRevealed(true);
     setShowTranslation(true);
     speak(sentence.kanji, isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE);
@@ -936,9 +1068,29 @@ const App: React.FC = () => {
       solves: setRecord.solves,
     };
   }, [setRecord, progressMap, level]);
-  const setPercent = setCounts.total
-    ? Math.round((setCounts.mastered / setCounts.total) * 100)
-    : 0;
+  // What the rail tracks: the study batch, or the review sitting while one runs.
+  const railSetMastered = isReviewing ? reviewDone : setCounts.mastered;
+  const railSetTotal = isReviewing ? reviewTotal : setCounts.total;
+  const railSetLabel = isReviewing ? "review" : "set";
+
+  // Mastered sentences whose review clock has run out. Recomputed whenever
+  // progress changes; at a 14-day granularity it need not tick while open.
+  const dueCount = useMemo(() => {
+    if (!bank || bank.level !== level) return 0;
+    return dueSentences(bank.sentences, progressMap, level, Date.now()).length;
+  }, [bank, progressMap, level]);
+
+  // One nudge per day, and never over the top of a session in progress.
+  useEffect(() => {
+    if (isReviewing || reviewPrompt || dueCount === 0) return;
+    try {
+      const snoozedOn = localStorage.getItem("zen-listen:reviewSnoozedOn");
+      if (snoozedOn === new Date().toISOString().slice(0, 10)) return;
+    } catch {
+      /* ignore */
+    }
+    setReviewPrompt(true);
+  }, [dueCount, isReviewing, reviewPrompt]);
 
   const handleRecordBefore = async () => {
     if (recorder.isRecording) {
@@ -1008,13 +1160,17 @@ const App: React.FC = () => {
     <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700">
       <ProgressRail
         level={level}
-        setMastered={setCounts.mastered}
-        setTotal={setCounts.total}
-        solves={setCounts.solves}
+        setMastered={railSetMastered}
+        setTotal={railSetTotal}
+        label={railSetLabel}
+        solves={isReviewing ? undefined : setCounts.solves}
         mastered={counts.mastered}
         total={counts.total}
+        due={dueCount}
+        reviewing={isReviewing}
         onSave={handleSave}
         onLoad={() => fileInputRef.current?.click()}
+        onReview={startReview}
       />
       <input
         ref={fileInputRef}
@@ -1200,6 +1356,24 @@ const App: React.FC = () => {
               </section>
 
               <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">Review</h3>
+                <p>
+                  A mastered sentence comes back after{" "}
+                  <strong>{REVIEW_INTERVAL_DAYS} days</strong> without a correct
+                  recall. When any are due you get one nudge a day, plus a{" "}
+                  <strong>N due</strong> line in the rail whenever there is a
+                  backlog.
+                </p>
+                <p className="mt-2">
+                  A sitting deals at most one set's worth, so a long break does
+                  not dump the whole level on you. Answer correctly and the
+                  sentence is put away for another {REVIEW_INTERVAL_DAYS} days;
+                  reveal the answer and it stops being mastered — it returns to
+                  the normal rotation and the level count drops by one.
+                </p>
+              </section>
+
+              <section>
                 <h3 className="font-bold text-black dark:text-ink mb-1">
                   Saving your progress
                 </h3>
@@ -1266,6 +1440,41 @@ const App: React.FC = () => {
         </div>
       )}
       {/* ------------------- */}
+
+      {reviewPrompt && dueCount > 0 && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={snoozeReview}
+        >
+          <div
+            className="bg-surface rounded-2xl shadow-xl max-w-sm w-full p-6 text-center animate-in zoom-in-95 duration-200"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <p className="text-lg font-semibold text-black dark:text-ink">
+              Time for a review
+            </p>
+            <p className="mt-2 text-sm text-gray-600 dark:text-body leading-relaxed">
+              {dueCount} {dueCount === 1 ? "sentence has" : "sentences have"}{" "}
+              gone {REVIEW_INTERVAL_DAYS} days without a recall. A correct answer
+              re-arms the clock; revealing one sends it back to the study pool.
+            </p>
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <button
+                onClick={startReview}
+                className="px-6 py-3 bg-black dark:bg-ink text-white dark:text-page rounded-full text-xs font-semibold hover:bg-gray-800 dark:hover:bg-ink/80 transition-all active:scale-95 tracking-[0.2em] uppercase"
+              >
+                Review now
+              </button>
+              <button
+                onClick={snoozeReview}
+                className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 hover:text-black dark:text-muted dark:hover:text-ink transition-colors"
+              >
+                Later
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="zl-controls z-30 flex w-full flex-col items-end space-y-4 xl:fixed xl:right-12 xl:top-12 xl:w-auto xl:space-y-0 xl:gap-y-4">
         {/* --- Antonio (top right) --- */}
@@ -1436,7 +1645,11 @@ const App: React.FC = () => {
       <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 xl:pt-24">
         <header className="text-center opacity-40">
           <h1 className="text-sm font-medium tracking-[0.3em] uppercase">
-            {isViewingHistory ? "Review Mode" : "🧘 Zen Listen 🧘"}
+            {isViewingHistory
+              ? "Review Mode"
+              : isReviewing
+                ? "Review Session"
+                : "🧘 Zen Listen 🧘"}
           </h1>
         </header>
 
@@ -1444,19 +1657,31 @@ const App: React.FC = () => {
           <div className="w-full max-w-xs lg:hidden">
             <div className="flex items-baseline justify-between text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-500 dark:text-muted">
               <span className="tabular-nums">
-                {setCounts.mastered}/{setCounts.total} set
+                {railSetMastered}/{railSetTotal} {railSetLabel}
               </span>
-              <span className="tabular-nums">{setCounts.solves} solves</span>
+              <span className="tabular-nums">
+                {isReviewing ? `${dueCount} due` : `${setCounts.solves} solves`}
+              </span>
             </div>
             <div className="mt-1 h-0.5 w-full overflow-hidden rounded-full bg-line-2 dark:bg-white/10">
               <div
                 className="h-full rounded-full bg-green-500/80 transition-[width] duration-700 dark:bg-green-400/70"
-                style={{ width: `${setPercent}%` }}
+                style={{
+                  width: `${railSetTotal ? Math.round((railSetMastered / railSetTotal) * 100) : 0}%`,
+                }}
               />
             </div>
             <p className="mt-1 text-center text-[10px] tabular-nums text-gray-500 dark:text-muted">
               {counts.mastered}/{counts.total} mastered · {level}
             </p>
+            {!isReviewing && dueCount > 0 && (
+              <button
+                onClick={startReview}
+                className="mt-1 w-full text-center text-[10px] font-bold uppercase tracking-[0.15em] text-green-600 dark:text-green-400 transition-colors hover:text-green-700 dark:hover:text-green-300"
+              >
+                {dueCount} due · Review
+              </button>
+            )}
             <div className="mt-2 flex items-center justify-center gap-5">
               <button
                 onClick={handleSave}
@@ -1843,11 +2068,19 @@ const App: React.FC = () => {
             </div>
             <button
               onClick={() =>
-                isViewingHistory ? setHistoryIndex(null) : initSession()
+                isViewingHistory
+                  ? setHistoryIndex(null)
+                  : isReviewing
+                    ? nextReview()
+                    : initSession()
               }
               className="px-10 py-4 bg-black dark:bg-ink text-white dark:text-page rounded-full text-xs font-semibold hover:bg-gray-800 dark:hover:bg-ink/80 transition-all hover:px-12 active:scale-95 tracking-[0.4em] uppercase shadow-lg shadow-black/5"
             >
-              {isViewingHistory ? "Back to Current" : "Next Sentence"}
+              {isViewingHistory
+                ? "Back to Current"
+                : isReviewing
+                  ? "Next Review"
+                  : "Next Sentence"}
             </button>
 
             {!isViewingHistory && (

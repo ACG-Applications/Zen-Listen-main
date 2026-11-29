@@ -7,6 +7,7 @@ import {
   mergeProgress,
   progressKey,
   saveProgress,
+  stampMissingTimestamps,
   type ProgressMap,
 } from "../services/progress";
 
@@ -20,7 +21,13 @@ export type AnswerOutcome = "correct" | "miss";
  * sentence in the same event.
  */
 export function useProgress() {
-  const [map, setMap] = useState<ProgressMap>(loadProgress);
+  // Start the review clock for sentences mastered before timestamps existed.
+  const [map, setMap] = useState<ProgressMap>(() => {
+    const loaded = loadProgress();
+    const stamped = stampMissingTimestamps(loaded, Date.now());
+    if (stamped !== loaded) saveProgress(stamped);
+    return stamped;
+  });
   const mapRef = useRef(map);
 
   const record = useCallback(

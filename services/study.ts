@@ -1,5 +1,12 @@
 import type { JapaneseSentence, JLPTLevel } from "../types";
-import { MASTERY_STREAK, isMastered, type ProgressMap } from "./progress";
+import {
+  MASTERY_STREAK,
+  REVIEW_INTERVAL_MS,
+  isDue,
+  isMastered,
+  progressKey,
+  type ProgressMap,
+} from "./progress";
 
 /** Offered in the UI; `Infinity` is the "All" option. */
 export const SET_SIZES = [10, 20, 50, Infinity] as const;
@@ -162,6 +169,24 @@ export function insertWithGap(
   const next = deck.slice();
   next.splice(at, 0, sentence);
   return next;
+}
+
+/**
+ * Mastered sentences whose review clock has run out, in bank order (the caller
+ * passes a shuffled bank). `limit` caps one review sitting.
+ */
+export function dueSentences(
+  bank: readonly JapaneseSentence[],
+  map: ProgressMap,
+  level: JLPTLevel,
+  now: number,
+  limit = Infinity,
+  intervalMs: number = REVIEW_INTERVAL_MS,
+): JapaneseSentence[] {
+  const due = bank.filter((sentence) =>
+    isDue(map[progressKey(level, sentence.kanji)], now, intervalMs),
+  );
+  return limit === Infinity ? due : due.slice(0, limit);
 }
 
 /**

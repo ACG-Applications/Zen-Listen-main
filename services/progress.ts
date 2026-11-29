@@ -13,7 +13,13 @@ export interface SentenceProgress {
   misses: number;
   /** Times the sentence has been attempted. */
   seen: number;
+  /** Epoch ms of the last correct recall; drives the review clock. */
+  lastCorrectAt?: number;
 }
+
+/** A mastered sentence comes up for review after this long without a recall. */
+export const REVIEW_INTERVAL_DAYS = 14;
+export const REVIEW_INTERVAL_MS = REVIEW_INTERVAL_DAYS * 24 * 60 * 60 * 1000;
 
 export type ProgressMap = Record<string, SentenceProgress>;
 
@@ -42,11 +48,15 @@ export const isMastered = (
   kanji: string,
 ): boolean => streakOf(map, level, kanji) >= MASTERY_STREAK;
 
-export function applyCorrect(entry?: SentenceProgress): SentenceProgress {
+export function applyCorrect(
+  entry?: SentenceProgress,
+  now: number = Date.now(),
+): SentenceProgress {
   return {
     streak: Math.min((entry?.streak ?? 0) + 1, MASTERY_STREAK),
     misses: entry?.misses ?? 0,
     seen: (entry?.seen ?? 0) + 1,
+    lastCorrectAt: now,
   };
 }
 
@@ -56,7 +66,43 @@ export function applyMiss(entry?: SentenceProgress): SentenceProgress {
     streak: 0,
     misses: (entry?.misses ?? 0) + 1,
     seen: (entry?.seen ?? 0) + 1,
+    lastCorrectAt: entry?.lastCorrectAt,
   };
+}
+
+/**
+ * True when a mastered sentence has gone REVIEW_INTERVAL_DAYS without a correct
+ * recall. A mastered entry with no timestamp is not due: the migration stamps
+ * those, so an untimestamped one means "we have no evidence it is stale".
+ */
+export function isDue(
+  entry: SentenceProgress | undefined,
+  now: number,
+  intervalMs: number = REVIEW_INTERVAL_MS,
+): boolean {
+  if (!entry || entry.streak < MASTERY_STREAK) return false;
+  if (typeof entry.lastCorrectAt !== "number") return false;
+  return now - entry.lastCorrectAt >= intervalMs;
+}
+
+/**
+ * One-time migration for progress saved before timestamps existed: start the
+ * review clock for already-mastered sentences instead of declaring them all
+ * overdue at once. Returns the same object when there is nothing to do.
+ */
+export function stampMissingTimestamps(
+  map: ProgressMap,
+  now: number,
+): ProgressMap {
+  let changed = false;
+  const out: ProgressMap = { ...map };
+  for (const [key, entry] of Object.entries(map)) {
+    if (entry.streak >= MASTERY_STREAK && typeof entry.lastCorrectAt !== "number") {
+      out[key] = { ...entry, lastCorrectAt: now };
+      changed = true;
+    }
+  }
+  return changed ? out : map;
 }
 
 export interface LevelCounts {
@@ -94,6 +140,12 @@ export function parseProgress(value: unknown): ProgressMap {
     if (!value2 || typeof value2 !== "object") continue;
     const entry = value2 as Partial<SentenceProgress>;
     if (typeof entry.streak !== "number" || !Number.isFinite(entry.streak)) continue;
+    const lastCorrectAt =
+      typeof entry.lastCorrectAt === "number" &&
+      Number.isFinite(entry.lastCorrectAt) &&
+      entry.lastCorrectAt > 0
+        ? Math.round(entry.lastCorrectAt)
+        : undefined;
     out[key] = {
       streak: Math.max(0, Math.min(Math.round(entry.streak), MASTERY_STREAK)),
       misses:
@@ -104,6 +156,7 @@ export function parseProgress(value: unknown): ProgressMap {
         typeof entry.seen === "number" && entry.seen > 0
           ? Math.round(entry.seen)
           : 0,
+      ...(lastCorrectAt !== undefined ? { lastCorrectAt } : {}),
     };
   }
   return out;
@@ -120,13 +173,20 @@ export function mergeProgress(
   const out: ProgressMap = { ...current };
   for (const [key, entry] of Object.entries(incoming)) {
     const existing = out[key];
-    out[key] = existing
-      ? {
-          streak: Math.max(existing.streak, entry.streak),
-          misses: Math.max(existing.misses, entry.misses),
-          seen: Math.max(existing.seen, entry.seen),
-        }
-      : entry;
+    if (!existing) {
+      out[key] = entry;
+      continue;
+    }
+    const lastCorrectAt = Math.max(
+      existing.lastCorrectAt ?? 0,
+      entry.lastCorrectAt ?? 0,
+    );
+    out[key] = {
+      streak: Math.max(existing.streak, entry.streak),
+      misses: Math.max(existing.misses, entry.misses),
+      seen: Math.max(existing.seen, entry.seen),
+      ...(lastCorrectAt > 0 ? { lastCorrectAt } : {}),
+    };
   }
   return out;
 }

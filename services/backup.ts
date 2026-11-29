@@ -1,9 +1,11 @@
 import type { JLPTLevel } from "../types";
-import { parseProgress, type ProgressMap } from "./progress";
+import { parseProgress, stampMissingTimestamps, type ProgressMap } from "./progress";
 
 /** Identifies the file so a stray JSON drop is rejected with a real message. */
 export const BACKUP_FORMAT = "zen-listen-progress";
-export const BACKUP_VERSION = 1;
+/** v2 adds lastCorrectAt per sentence; v1 files are still readable. */
+export const BACKUP_VERSION = 2;
+const SUPPORTED_VERSIONS = [1, 2];
 
 const LEVELS: readonly JLPTLevel[] = ["N5", "N4", "N3", "N2", "N1"];
 
@@ -76,14 +78,19 @@ export function parseBackup(text: string): {
   if (data.format !== BACKUP_FORMAT) {
     return { backup: null, error: "That file was not exported from Zen Listen." };
   }
-  if (data.version !== BACKUP_VERSION) {
+  if (!SUPPORTED_VERSIONS.includes(data.version as number)) {
     return {
       backup: null,
-      error: `That backup is version ${String(data.version)}; this app reads version ${BACKUP_VERSION}.`,
+      error: `That backup is version ${String(data.version)}; this app reads versions ${SUPPORTED_VERSIONS.join(" and ")}.`,
     };
   }
 
-  const progress = parseProgress(data.progress);
+  // v1 files predate the review clock; start it now rather than marking every
+  // master as overdue the moment it is imported.
+  const progress = stampMissingTimestamps(
+    parseProgress(data.progress),
+    Date.now(),
+  );
   const sentences = Object.keys(progress).length;
   if (sentences === 0) {
     return { backup: null, error: "That backup contains no progress entries." };
