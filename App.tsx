@@ -1385,10 +1385,9 @@ const App: React.FC = () => {
                     offline.
                   </li>
                   <li>
-                    <strong>Speak:</strong> <em>Kana</em> sends each sentence's
-                    verified reading to the voice, so a kanji cannot be misread
-                    (Sayaka says 涼 as りょう, for instance). <em>Kanji</em> sends
-                    the original text, which some voices phrase more naturally.
+                    <strong>Speak:</strong> What is sent to the voice —{" "}
+                    <em>Kana</em> by default, or <em>Kanji</em>. See{" "}
+                    <strong>Speech</strong> below for the trade-off.
                   </li>
                   <li>
                     <strong>Dark Mode:</strong> Use the moon/sun button next to
@@ -1492,6 +1491,33 @@ const App: React.FC = () => {
                 <p className="mt-2 text-xs text-gray-500 dark:text-muted">
                   A file that isn't a Zen Listen backup is refused with a reason
                   rather than half-applied.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">Speech</h3>
+                <p>
+                  Every sentence is spoken from its verified reading, not from
+                  the kanji. A voice given 涼しかった may pick りょう over すず;
+                  the readings in the bank exist so that it cannot. The{" "}
+                  <strong>Speak</strong> choice decides what reaches the voice:
+                </p>
+                <ul className="list-disc list-inside space-y-1 mt-2">
+                  <li>
+                    <strong>Kana</strong> (default) — the sentence's own kana
+                    transcription. It covers every sound the app makes: the
+                    model audio, Slow Audio, the replay after a correct answer,
+                    word taps, and Play My Sentence.
+                  </li>
+                  <li>
+                    <strong>Kanji</strong> — the original text. Some voices
+                    phrase kanji more naturally, and kana carries no word
+                    boundaries, so if particles start sounding like “ha”
+                    instead of “wa”, switch here.
+                  </li>
+                </ul>
+                <p className="mt-2 text-xs text-gray-500 dark:text-muted">
+                  Your choice is remembered on this device.
                 </p>
               </section>
 
