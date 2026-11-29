@@ -918,6 +918,227 @@
         "continue"
       ],
       "minSentences": 4
+    },
+    {
+      "id": "p70",
+      "number": 70,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "にほかならない",
+      "meaning": "is nothing but",
+      "structure": "[N] にほかならない",
+      "particles": [
+        "nothing"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p71",
+      "number": 71,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "をめぐって",
+      "meaning": "concerning / over",
+      "structure": "[N] をめぐって",
+      "particles": [
+        "surround"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p72",
+      "number": 72,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "に伴って",
+      "meaning": "along with",
+      "structure": "[N / V] に伴って",
+      "particles": [
+        "accompany"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p73",
+      "number": 73,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "に応じて",
+      "meaning": "in accordance with",
+      "structure": "[N] に応じて",
+      "particles": [
+        "respond"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p74",
+      "number": 74,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "を問わず",
+      "meaning": "regardless of",
+      "structure": "[N] を問わず",
+      "particles": [
+        "ask"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p75",
+      "number": 75,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "に限らず",
+      "meaning": "not limited to",
+      "structure": "[N] に限らず",
+      "particles": [
+        "limit"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p76",
+      "number": 76,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "ばかりか",
+      "meaning": "not only",
+      "structure": "[N / V] ばかりか",
+      "particles": [
+        "only"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p77",
+      "number": 77,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "どころか",
+      "meaning": "far from",
+      "structure": "[N / V] どころか",
+      "particles": [
+        "instead"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p78",
+      "number": 78,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "ものだから",
+      "meaning": "because",
+      "structure": "[V / Adj] ものだから",
+      "particles": [
+        "thing"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p79",
+      "number": 79,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "ことから",
+      "meaning": "from the fact that",
+      "structure": "[V] ことから",
+      "particles": [
+        "thing"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p80",
+      "number": 80,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "とはいえ",
+      "meaning": "although",
+      "structure": "[V / Adj] とはいえ",
+      "particles": [
+        "say"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p81",
+      "number": 81,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "かねない",
+      "meaning": "might well",
+      "structure": "[V-stem] かねない",
+      "particles": [
+        "cannot"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p82",
+      "number": 82,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "ずにはいられない",
+      "meaning": "cannot help but",
+      "structure": "[V-ない stem] ずにはいられない",
+      "particles": [
+        "cannot"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p83",
+      "number": 83,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "てはじめて",
+      "meaning": "only after",
+      "structure": "[Vて] はじめて",
+      "particles": [
+        "first"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p84",
+      "number": 84,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "に至る",
+      "meaning": "lead to",
+      "structure": "[N] に至る",
+      "particles": [
+        "reach"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p85",
+      "number": 85,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "を皮切りに",
+      "meaning": "starting with",
+      "structure": "[N] を皮切りに",
+      "particles": [
+        "skin"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p86",
+      "number": 86,
+      "level": "N1",
+      "category": "n1-extension",
+      "name": "なりに",
+      "meaning": "in one's own way",
+      "structure": "[N] なりに",
+      "particles": [
+        "become"
+      ],
+      "minSentences": 4
     }
   ]
 }

@@ -155,7 +155,8 @@ if (tagged === 0) {
   console.log('  tag a sentence with e.g. "pattern": "p11" to start measuring.');
 }
 let uncovered = 0;
-for (const level of ["N5", "N4", "N3"]) {
+const LEVEL_ORDER = ["N5", "N4", "N3", "N2", "N1"];
+for (const level of LEVEL_ORDER) {
   if (onlyLevel && level !== onlyLevel) continue;
   const list = patterns.filter((pattern) => pattern.level === level);
   const short = list.filter(
@@ -171,7 +172,7 @@ for (const level of ["N5", "N4", "N3"]) {
   }
 }
 
-const noLevel = patterns.filter((pattern) => !["N5", "N4", "N3"].includes(pattern.level));
+const noLevel = patterns.filter((pattern) => !LEVEL_ORDER.includes(pattern.level));
 if (noLevel.length) {
   console.log(`  ${noLevel.length} patterns have no level assigned`);
 }
