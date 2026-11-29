@@ -1235,5 +1235,751 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "聞きます", "furigana": "聞[き]きます", "en": "ask" },
       { "ja": "話します", "furigana": "話[はな]します", "en": "speak" }
     ]
+  },
+  {
+    "kanji": "音楽を聞きながら勉強します",
+    "kana": "おんがくをききながらべんきょうします",
+    "furigana": "音楽[おんがく]を聞[き]きながら勉強[べんきょう]します",
+    "translation": "I study while listening to music.",
+    "pattern": "p17",
+    "wordBank": [
+      { "ja": "音楽", "furigana": "音楽[おんがく]", "en": "music" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "聞きながら", "furigana": "聞[き]きながら", "en": "while listening" },
+      { "ja": "勉強します", "furigana": "勉強[べんきょう]します", "en": "study" },
+      { "ja": "見ながら", "furigana": "見[み]ながら", "en": "while watching" },
+      { "ja": "飲みながら", "furigana": "飲[の]みながら", "en": "while drinking" }
+    ]
+  },
+  {
+    "kanji": "テレビを見ながらご飯を食べます",
+    "kana": "テレビをみながらごはんをたべます",
+    "furigana": "テレビを見[み]ながらご飯[はん]を食[た]べます",
+    "translation": "I eat while watching television.",
+    "pattern": "p17",
+    "wordBank": [
+      { "ja": "テレビ", "furigana": "テレビ", "en": "television" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "見ながら", "furigana": "見[み]ながら", "en": "while watching" },
+      { "ja": "ご飯", "furigana": "ご飯[はん]", "en": "meal" },
+      { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
+      { "ja": "聞きながら", "furigana": "聞[き]きながら", "en": "while listening" },
+      { "ja": "飲みます", "furigana": "飲[の]みます", "en": "drink" },
+      { "ja": "を", "furigana": "を", "en": "object marker" }
+    ]
+  },
+  {
+    "kanji": "歩きながら話しましょう",
+    "kana": "あるきながらはなしましょう",
+    "furigana": "歩[ある]きながら話[はな]しましょう",
+    "translation": "Let's talk while we walk.",
+    "pattern": "p17",
+    "wordBank": [
+      { "ja": "歩きながら", "furigana": "歩[ある]きながら", "en": "while walking" },
+      { "ja": "話しましょう", "furigana": "話[はな]しましょう", "en": "let's talk" },
+      { "ja": "走りながら", "furigana": "走[はし]りながら", "en": "while running" },
+      { "ja": "食べながら", "furigana": "食[た]べながら", "en": "while eating" }
+    ]
+  },
+  {
+    "kanji": "コーヒーを飲みながら待ちます",
+    "kana": "コーヒーをのみながらまちます",
+    "furigana": "コーヒーを飲[の]みながら待[ま]ちます",
+    "translation": "I'll wait while drinking coffee.",
+    "pattern": "p17",
+    "wordBank": [
+      { "ja": "コーヒー", "furigana": "コーヒー", "en": "coffee" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "飲みながら", "furigana": "飲[の]みながら", "en": "while drinking" },
+      { "ja": "待ちます", "furigana": "待[ま]ちます", "en": "wait" },
+      { "ja": "食べながら", "furigana": "食[た]べながら", "en": "while eating" },
+      { "ja": "読みながら", "furigana": "読[よ]みながら", "en": "while reading" }
+    ]
+  },
+  {
+    "kanji": "先生の話を聞きながらメモを取ります",
+    "kana": "せんせいのはなしをききながらメモをとります",
+    "furigana": "先生[せんせい]の話[はなし]を聞[き]きながらメモを取[と]ります",
+    "translation": "I take notes while listening to the teacher.",
+    "pattern": "p17",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "話", "furigana": "話[はなし]", "en": "talk" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "聞きながら", "furigana": "聞[き]きながら", "en": "while listening" },
+      { "ja": "メモ", "furigana": "メモ", "en": "notes" },
+      { "ja": "取ります", "furigana": "取[と]ります", "en": "take" },
+      { "ja": "書きます", "furigana": "書[か]きます", "en": "write" },
+      { "ja": "読みます", "furigana": "読[よ]みます", "en": "read" },
+      { "ja": "を", "furigana": "を", "en": "object marker" }
+    ]
+  },
+  {
+    "kanji": "来年日本へ行くつもりです",
+    "kana": "らいねんにほんへいくつもりです",
+    "furigana": "来年[らいねん]日本[にほん]へ行[い]くつもりです",
+    "translation": "I intend to go to Japan next year.",
+    "pattern": "p19",
+    "wordBank": [
+      { "ja": "来年", "furigana": "来年[らいねん]", "en": "next year" },
+      { "ja": "日本", "furigana": "日本[にほん]", "en": "Japan" },
+      { "ja": "へ", "furigana": "へ", "en": "to" },
+      { "ja": "行く", "furigana": "行[い]く", "en": "go" },
+      { "ja": "つもり", "furigana": "つもり", "en": "intention" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "帰る", "furigana": "帰[かえ]る", "en": "return" },
+      { "ja": "来る", "furigana": "来[く]る", "en": "come" }
+    ]
+  },
+  {
+    "kanji": "週末は家で休むつもりです",
+    "kana": "しゅうまつはいえでやすむつもりです",
+    "furigana": "週末[しゅうまつ]は家[いえ]で休[やす]むつもりです",
+    "translation": "I intend to rest at home this weekend.",
+    "pattern": "p19",
+    "wordBank": [
+      { "ja": "週末", "furigana": "週末[しゅうまつ]", "en": "weekend" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "家", "furigana": "家[いえ]", "en": "house" },
+      { "ja": "で", "furigana": "で", "en": "at" },
+      { "ja": "休む", "furigana": "休[やす]む", "en": "rest" },
+      { "ja": "つもり", "furigana": "つもり", "en": "intention" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "働く", "furigana": "働[はたら]く", "en": "work" },
+      { "ja": "遊ぶ", "furigana": "遊[あそ]ぶ", "en": "play" }
+    ]
+  },
+  {
+    "kanji": "日本語を勉強するつもりです",
+    "kana": "にほんごをべんきょうするつもりです",
+    "furigana": "日本語[にほんご]を勉強[べんきょう]するつもりです",
+    "translation": "I intend to study Japanese.",
+    "pattern": "p19",
+    "wordBank": [
+      { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "勉強する", "furigana": "勉強[べんきょう]する", "en": "study" },
+      { "ja": "つもり", "furigana": "つもり", "en": "intention" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "教える", "furigana": "教[おし]える", "en": "teach" },
+      { "ja": "使う", "furigana": "使[つか]う", "en": "use" }
+    ]
+  },
+  {
+    "kanji": "来月車を買うつもりです",
+    "kana": "らいげつくるまをかうつもりです",
+    "furigana": "来月[らいげつ]車[くるま]を買[か]うつもりです",
+    "translation": "I intend to buy a car next month.",
+    "pattern": "p19",
+    "wordBank": [
+      { "ja": "来月", "furigana": "来月[らいげつ]", "en": "next month" },
+      { "ja": "車", "furigana": "車[くるま]", "en": "car" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "買う", "furigana": "買[か]う", "en": "buy" },
+      { "ja": "つもり", "furigana": "つもり", "en": "intention" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "売る", "furigana": "売[う]る", "en": "sell" },
+      { "ja": "借りる", "furigana": "借[か]りる", "en": "borrow" }
+    ]
+  },
+  {
+    "kanji": "毎日運動するつもりです",
+    "kana": "まいにちうんどうするつもりです",
+    "furigana": "毎日[まいにち]運動[うんどう]するつもりです",
+    "translation": "I intend to exercise every day.",
+    "pattern": "p19",
+    "wordBank": [
+      { "ja": "毎日", "furigana": "毎日[まいにち]", "en": "every day" },
+      { "ja": "運動する", "furigana": "運動[うんどう]する", "en": "exercise" },
+      { "ja": "つもり", "furigana": "つもり", "en": "intention" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "休む", "furigana": "休[やす]む", "en": "rest" },
+      { "ja": "食べる", "furigana": "食[た]べる", "en": "eat" }
+    ]
+  },
+  {
+    "kanji": "食事の前に手を洗います",
+    "kana": "しょくじのまえにてをあらいます",
+    "furigana": "食事[しょくじ]の前[まえ]に手[て]を洗[あら]います",
+    "translation": "I wash my hands before meals.",
+    "pattern": "p20",
+    "wordBank": [
+      { "ja": "食事", "furigana": "食事[しょくじ]", "en": "meal" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "前に", "furigana": "前[まえ]に", "en": "before" },
+      { "ja": "手", "furigana": "手[て]", "en": "hand" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "洗います", "furigana": "洗[あら]います", "en": "wash" },
+      { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
+      { "ja": "後で", "furigana": "後[あと]で", "en": "afterwards" }
+    ]
+  },
+  {
+    "kanji": "出かける前に電話します",
+    "kana": "でかけるまえにでんわします",
+    "furigana": "出[で]かける前[まえ]に電話[でんわ]します",
+    "translation": "I telephone before going out.",
+    "pattern": "p20",
+    "wordBank": [
+      { "ja": "出かける", "furigana": "出[で]かける", "en": "go out" },
+      { "ja": "前に", "furigana": "前[まえ]に", "en": "before" },
+      { "ja": "電話します", "furigana": "電話[でんわ]します", "en": "telephone" },
+      { "ja": "帰って", "furigana": "帰[かえ]って", "en": "go home" },
+      { "ja": "会います", "furigana": "会[あ]います", "en": "meet" }
+    ]
+  },
+  {
+    "kanji": "買う前に考えます",
+    "kana": "かうまえにかんがえます",
+    "furigana": "買[か]う前[まえ]に考[かんが]えます",
+    "translation": "I think before buying.",
+    "pattern": "p20",
+    "wordBank": [
+      { "ja": "買う", "furigana": "買[か]う", "en": "buy" },
+      { "ja": "前に", "furigana": "前[まえ]に", "en": "before" },
+      { "ja": "考えます", "furigana": "考[かんが]えます", "en": "think" },
+      { "ja": "売る", "furigana": "売[う]る", "en": "sell" },
+      { "ja": "決めます", "furigana": "決[き]めます", "en": "decide" }
+    ]
+  },
+  {
+    "kanji": "家を出る前にドアを閉めます",
+    "kana": "いえをでるまえにドアをしめます",
+    "furigana": "家[いえ]を出[で]る前[まえ]にドアを閉[し]めます",
+    "translation": "I close the door before leaving the house.",
+    "pattern": "p20",
+    "wordBank": [
+      { "ja": "家", "furigana": "家[いえ]", "en": "house" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "出る", "furigana": "出[で]る", "en": "leave" },
+      { "ja": "前に", "furigana": "前[まえ]に", "en": "before" },
+      { "ja": "ドア", "furigana": "ドア", "en": "door" },
+      { "ja": "閉めます", "furigana": "閉[し]めます", "en": "close" },
+      { "ja": "開けます", "furigana": "開[あ]けます", "en": "open" },
+      { "ja": "入ります", "furigana": "入[はい]ります", "en": "enter" },
+      { "ja": "を", "furigana": "を", "en": "object marker" }
+    ]
+  },
+  {
+    "kanji": "旅行の前に地図を買います",
+    "kana": "りょこうのまえにちずをかいます",
+    "furigana": "旅行[りょこう]の前[まえ]に地図[ちず]を買[か]います",
+    "translation": "I buy a map before the trip.",
+    "pattern": "p20",
+    "wordBank": [
+      { "ja": "旅行", "furigana": "旅行[りょこう]", "en": "trip" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "前に", "furigana": "前[まえ]に", "en": "before" },
+      { "ja": "地図", "furigana": "地図[ちず]", "en": "map" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "買います", "furigana": "買[か]います", "en": "buy" },
+      { "ja": "売ります", "furigana": "売[う]ります", "en": "sell" },
+      { "ja": "持ちます", "furigana": "持[も]ちます", "en": "carry" }
+    ]
+  },
+  {
+    "kanji": "日本で働きたいと思います",
+    "kana": "にほんではたらきたいとおもいます",
+    "furigana": "日本[にほん]で働[はたら]きたいと思[おも]います",
+    "translation": "I think I'd like to work in Japan.",
+    "pattern": "p21",
+    "wordBank": [
+      { "ja": "日本", "furigana": "日本[にほん]", "en": "Japan" },
+      { "ja": "で", "furigana": "で", "en": "in" },
+      { "ja": "働きたい", "furigana": "働[はたら]きたい", "en": "want to work" },
+      { "ja": "と", "furigana": "と", "en": "quoting particle" },
+      { "ja": "思います", "furigana": "思[おも]います", "en": "think" },
+      { "ja": "住みたい", "furigana": "住[す]みたい", "en": "want to live" },
+      { "ja": "行きます", "furigana": "行[い]きます", "en": "go" }
+    ]
+  },
+  {
+    "kanji": "もっと日本語を勉強したいと思います",
+    "kana": "もっとにほんごをべんきょうしたいとおもいます",
+    "furigana": "もっと日本語[にほんご]を勉強[べんきょう]したいと思[おも]います",
+    "translation": "I think I want to study Japanese more.",
+    "pattern": "p21",
+    "wordBank": [
+      { "ja": "もっと", "furigana": "もっと", "en": "more" },
+      { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "勉強したい", "furigana": "勉強[べんきょう]したい", "en": "want to study" },
+      { "ja": "と", "furigana": "と", "en": "quoting particle" },
+      { "ja": "思います", "furigana": "思[おも]います", "en": "think" },
+      { "ja": "教えたい", "furigana": "教[おし]えたい", "en": "want to teach" },
+      { "ja": "話します", "furigana": "話[はな]します", "en": "speak" }
+    ]
+  },
+  {
+    "kanji": "早く家に帰りたいと思います",
+    "kana": "はやくいえにかえりたいとおもいます",
+    "furigana": "早[はや]く家[いえ]に帰[かえ]りたいと思[おも]います",
+    "translation": "I think I want to go home soon.",
+    "pattern": "p21",
+    "wordBank": [
+      { "ja": "早く", "furigana": "早[はや]く", "en": "early" },
+      { "ja": "家", "furigana": "家[いえ]", "en": "house" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "帰りたい", "furigana": "帰[かえ]りたい", "en": "want to go home" },
+      { "ja": "と", "furigana": "と", "en": "quoting particle" },
+      { "ja": "思います", "furigana": "思[おも]います", "en": "think" },
+      { "ja": "行きたい", "furigana": "行[い]きたい", "en": "want to go" },
+      { "ja": "来たい", "furigana": "来[き]たい", "en": "want to come" }
+    ]
+  },
+  {
+    "kanji": "少し休みたいと思います",
+    "kana": "すこしやすみたいとおもいます",
+    "furigana": "少[すこ]し休[やす]みたいと思[おも]います",
+    "translation": "I think I want to rest a little.",
+    "pattern": "p21",
+    "wordBank": [
+      { "ja": "少し", "furigana": "少[すこ]し", "en": "a little" },
+      { "ja": "休みたい", "furigana": "休[やす]みたい", "en": "want to rest" },
+      { "ja": "と", "furigana": "と", "en": "quoting particle" },
+      { "ja": "思います", "furigana": "思[おも]います", "en": "think" },
+      { "ja": "働きたい", "furigana": "働[はたら]きたい", "en": "want to work" },
+      { "ja": "食べたい", "furigana": "食[た]べたい", "en": "want to eat" }
+    ]
+  },
+  {
+    "kanji": "新しい車を買いたいと思います",
+    "kana": "あたらしいくるまをかいたいとおもいます",
+    "furigana": "新[あたら]しい車[くるま]を買[か]いたいと思[おも]います",
+    "translation": "I think I want to buy a new car.",
+    "pattern": "p21",
+    "wordBank": [
+      { "ja": "新しい", "furigana": "新[あたら]しい", "en": "new" },
+      { "ja": "車", "furigana": "車[くるま]", "en": "car" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "買いたい", "furigana": "買[か]いたい", "en": "want to buy" },
+      { "ja": "と", "furigana": "と", "en": "quoting particle" },
+      { "ja": "思います", "furigana": "思[おも]います", "en": "think" },
+      { "ja": "売りたい", "furigana": "売[う]りたい", "en": "want to sell" },
+      { "ja": "使いたい", "furigana": "使[つか]いたい", "en": "want to use" }
+    ]
+  },
+  {
+    "kanji": "友達に本を貸してあげました",
+    "kana": "ともだちにほんをかしてあげました",
+    "furigana": "友達[ともだち]に本[ほん]を貸[か]してあげました",
+    "translation": "I lent my friend a book.",
+    "pattern": "p25",
+    "wordBank": [
+      { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "本", "furigana": "本[ほん]", "en": "book" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "貸して", "furigana": "貸[か]して", "en": "lend" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" },
+      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" }
+    ]
+  },
+  {
+    "kanji": "母に花を買ってあげました",
+    "kana": "ははにはなをかってあげました",
+    "furigana": "母[はは]に花[はな]を買[か]ってあげました",
+    "translation": "I bought flowers for my mother.",
+    "pattern": "p25",
+    "wordBank": [
+      { "ja": "母", "furigana": "母[はは]", "en": "mother" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "花", "furigana": "花[はな]", "en": "flower" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "買って", "furigana": "買[か]って", "en": "buy" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" },
+      { "ja": "作って", "furigana": "作[つく]って", "en": "make" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" }
+    ]
+  },
+  {
+    "kanji": "子供に靴を洗ってあげました",
+    "kana": "こどもにくつをあらってあげました",
+    "furigana": "子供[こども]に靴[くつ]を洗[あら]ってあげました",
+    "translation": "I washed my child's shoes for him.",
+    "pattern": "p25",
+    "wordBank": [
+      { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "靴", "furigana": "靴[くつ]", "en": "shoes" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "洗って", "furigana": "洗[あら]って", "en": "wash" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" },
+      { "ja": "作って", "furigana": "作[つく]って", "en": "make" },
+      { "ja": "あげます", "furigana": "あげます", "en": "do (for someone)" }
+    ]
+  },
+  {
+    "kanji": "友達に日本語を教えてあげました",
+    "kana": "ともだちににほんごをおしえてあげました",
+    "furigana": "友達[ともだち]に日本語[にほんご]を教[おし]えてあげました",
+    "translation": "I taught my friend some Japanese.",
+    "pattern": "p25",
+    "wordBank": [
+      { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "教えて", "furigana": "教[おし]えて", "en": "teach" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" },
+      { "ja": "習って", "furigana": "習[なら]って", "en": "learn" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" }
+    ]
+  },
+  {
+    "kanji": "駅まで送ってあげましょうか",
+    "kana": "えきまでおくってあげましょうか",
+    "furigana": "駅[えき]まで送[おく]ってあげましょうか",
+    "translation": "Shall I take you to the station?",
+    "pattern": "p25",
+    "wordBank": [
+      { "ja": "駅", "furigana": "駅[えき]", "en": "station" },
+      { "ja": "まで", "furigana": "まで", "en": "as far as" },
+      { "ja": "送って", "furigana": "送[おく]って", "en": "see off" },
+      { "ja": "あげましょうか", "furigana": "あげましょうか", "en": "shall I do (for you)" },
+      { "ja": "待って", "furigana": "待[ま]って", "en": "wait" },
+      { "ja": "もらいましょうか", "furigana": "もらいましょうか", "en": "shall I receive" }
+    ]
+  },
+  {
+    "kanji": "友達が本を貸してくれました",
+    "kana": "ともだちがほんをかしてくれました",
+    "furigana": "友達[ともだち]が本[ほん]を貸[か]してくれました",
+    "translation": "My friend lent me a book.",
+    "pattern": "p26",
+    "wordBank": [
+      { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "本", "furigana": "本[ほん]", "en": "book" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "貸して", "furigana": "貸[か]して", "en": "lend" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" },
+      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" }
+    ]
+  },
+  {
+    "kanji": "母が朝ご飯を作ってくれました",
+    "kana": "ははがあさごはんをつくってくれました",
+    "furigana": "母[はは]が朝[あさ]ご飯[はん]を作[つく]ってくれました",
+    "translation": "My mother made breakfast for me.",
+    "pattern": "p26",
+    "wordBank": [
+      { "ja": "母", "furigana": "母[はは]", "en": "mother" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "朝", "furigana": "朝[あさ]", "en": "morning" },
+      { "ja": "ご飯", "furigana": "ご飯[はん]", "en": "meal" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "作って", "furigana": "作[つく]って", "en": "make" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" },
+      { "ja": "買って", "furigana": "買[か]って", "en": "buy" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" }
+    ]
+  },
+  {
+    "kanji": "先生が日本語を教えてくれました",
+    "kana": "せんせいがにほんごをおしえてくれました",
+    "furigana": "先生[せんせい]が日本語[にほんご]を教[おし]えてくれました",
+    "translation": "The teacher taught me Japanese.",
+    "pattern": "p26",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "教えて", "furigana": "教[おし]えて", "en": "teach" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" },
+      { "ja": "習って", "furigana": "習[なら]って", "en": "learn" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" }
+    ]
+  },
+  {
+    "kanji": "友達が駅まで送ってくれました",
+    "kana": "ともだちがえきまでおくってくれました",
+    "furigana": "友達[ともだち]が駅[えき]まで送[おく]ってくれました",
+    "translation": "My friend took me to the station.",
+    "pattern": "p26",
+    "wordBank": [
+      { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "駅", "furigana": "駅[えき]", "en": "station" },
+      { "ja": "まで", "furigana": "まで", "en": "as far as" },
+      { "ja": "送って", "furigana": "送[おく]って", "en": "see off" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" },
+      { "ja": "待って", "furigana": "待[ま]って", "en": "wait" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" }
+    ]
+  },
+  {
+    "kanji": "誰が手伝ってくれましたか",
+    "kana": "だれがてつだってくれましたか",
+    "furigana": "誰[だれ]が手伝[てつだ]ってくれましたか",
+    "translation": "Who helped you?",
+    "pattern": "p26",
+    "wordBank": [
+      { "ja": "誰", "furigana": "誰[だれ]", "en": "who" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "手伝って", "furigana": "手伝[てつだ]って", "en": "help" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" },
+      { "ja": "か", "furigana": "か", "en": "question marker" },
+      { "ja": "教えて", "furigana": "教[おし]えて", "en": "teach" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" }
+    ]
+  },
+  {
+    "kanji": "友達に本を貸してもらいました",
+    "kana": "ともだちにほんをかしてもらいました",
+    "furigana": "友達[ともだち]に本[ほん]を貸[か]してもらいました",
+    "translation": "I had my friend lend me a book.",
+    "pattern": "p27",
+    "wordBank": [
+      { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
+      { "ja": "に", "furigana": "に", "en": "from" },
+      { "ja": "本", "furigana": "本[ほん]", "en": "book" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "貸して", "furigana": "貸[か]して", "en": "lend" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" }
+    ]
+  },
+  {
+    "kanji": "先生に日本語を教えてもらいました",
+    "kana": "せんせいににほんごをおしえてもらいました",
+    "furigana": "先生[せんせい]に日本語[にほんご]を教[おし]えてもらいました",
+    "translation": "I had the teacher teach me Japanese.",
+    "pattern": "p27",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "に", "furigana": "に", "en": "from" },
+      { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "教えて", "furigana": "教[おし]えて", "en": "teach" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" },
+      { "ja": "習って", "furigana": "習[なら]って", "en": "learn" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" }
+    ]
+  },
+  {
+    "kanji": "母に朝ご飯を作ってもらいました",
+    "kana": "ははにあさごはんをつくってもらいました",
+    "furigana": "母[はは]に朝[あさ]ご飯[はん]を作[つく]ってもらいました",
+    "translation": "I had my mother make breakfast for me.",
+    "pattern": "p27",
+    "wordBank": [
+      { "ja": "母", "furigana": "母[はは]", "en": "mother" },
+      { "ja": "に", "furigana": "に", "en": "from" },
+      { "ja": "朝", "furigana": "朝[あさ]", "en": "morning" },
+      { "ja": "ご飯", "furigana": "ご飯[はん]", "en": "meal" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "作って", "furigana": "作[つく]って", "en": "make" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" },
+      { "ja": "買って", "furigana": "買[か]って", "en": "buy" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" }
+    ]
+  },
+  {
+    "kanji": "友達に駅まで送ってもらいました",
+    "kana": "ともだちにえきまでおくってもらいました",
+    "furigana": "友達[ともだち]に駅[えき]まで送[おく]ってもらいました",
+    "translation": "My friend took me to the station.",
+    "pattern": "p27",
+    "wordBank": [
+      { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
+      { "ja": "に", "furigana": "に", "en": "from" },
+      { "ja": "駅", "furigana": "駅[えき]", "en": "station" },
+      { "ja": "まで", "furigana": "まで", "en": "as far as" },
+      { "ja": "送って", "furigana": "送[おく]って", "en": "see off" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" },
+      { "ja": "待って", "furigana": "待[ま]って", "en": "wait" },
+      { "ja": "あげました", "furigana": "あげました", "en": "did (for someone)" }
+    ]
+  },
+  {
+    "kanji": "誰に手伝ってもらいましたか",
+    "kana": "だれにてつだってもらいましたか",
+    "furigana": "誰[だれ]に手伝[てつだ]ってもらいましたか",
+    "translation": "Who did you have help you?",
+    "pattern": "p27",
+    "wordBank": [
+      { "ja": "誰", "furigana": "誰[だれ]", "en": "who" },
+      { "ja": "に", "furigana": "に", "en": "from" },
+      { "ja": "手伝って", "furigana": "手伝[てつだ]って", "en": "help" },
+      { "ja": "もらいました", "furigana": "もらいました", "en": "received" },
+      { "ja": "か", "furigana": "か", "en": "question marker" },
+      { "ja": "教えて", "furigana": "教[おし]えて", "en": "teach" },
+      { "ja": "くれました", "furigana": "くれました", "en": "did (for me)" }
+    ]
+  },
+  {
+    "kanji": "明日は雨かもしれない",
+    "kana": "あしたはあめかもしれない",
+    "furigana": "明日[あした]は雨[あめ]かもしれない",
+    "translation": "It might rain tomorrow.",
+    "pattern": "p28",
+    "wordBank": [
+      { "ja": "明日", "furigana": "明日[あした]", "en": "tomorrow" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
+      { "ja": "かもしれない", "furigana": "かもしれない", "en": "might be" },
+      { "ja": "雪", "furigana": "雪[ゆき]", "en": "snow" },
+      { "ja": "でしょう", "furigana": "でしょう", "en": "probably" }
+    ]
+  },
+  {
+    "kanji": "田中さんはもう帰ったかもしれない",
+    "kana": "たなかさんはもうかえったかもしれない",
+    "furigana": "田中[たなか]さんはもう帰[かえ]ったかもしれない",
+    "translation": "Mr Tanaka might have gone home already.",
+    "pattern": "p28",
+    "wordBank": [
+      { "ja": "田中", "furigana": "田中[たなか]", "en": "Tanaka" },
+      { "ja": "さん", "furigana": "さん", "en": "Mr./Ms." },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "もう", "furigana": "もう", "en": "already" },
+      { "ja": "帰った", "furigana": "帰[かえ]った", "en": "went home" },
+      { "ja": "かもしれない", "furigana": "かもしれない", "en": "might" },
+      { "ja": "来た", "furigana": "来[き]た", "en": "came" },
+      { "ja": "行った", "furigana": "行[い]った", "en": "went" }
+    ]
+  },
+  {
+    "kanji": "この料理は辛いかもしれない",
+    "kana": "このりょうりはからいかもしれない",
+    "furigana": "この料理[りょうり]は辛[から]いかもしれない",
+    "translation": "This dish might be spicy.",
+    "pattern": "p28",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "料理", "furigana": "料理[りょうり]", "en": "dish" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "辛い", "furigana": "辛[から]い", "en": "spicy" },
+      { "ja": "かもしれない", "furigana": "かもしれない", "en": "might be" },
+      { "ja": "甘い", "furigana": "甘[あま]い", "en": "sweet" },
+      { "ja": "美味しい", "furigana": "美味[おい]しい", "en": "delicious" }
+    ]
+  },
+  {
+    "kanji": "明日は忙しいかもしれない",
+    "kana": "あしたはいそがしいかもしれない",
+    "furigana": "明日[あした]は忙[いそが]しいかもしれない",
+    "translation": "I might be busy tomorrow.",
+    "pattern": "p28",
+    "wordBank": [
+      { "ja": "明日", "furigana": "明日[あした]", "en": "tomorrow" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "忙しい", "furigana": "忙[いそが]しい", "en": "busy" },
+      { "ja": "かもしれない", "furigana": "かもしれない", "en": "might be" },
+      { "ja": "暇", "furigana": "暇[ひま]", "en": "free" },
+      { "ja": "大丈夫", "furigana": "大丈夫[だいじょうぶ]", "en": "all right" }
+    ]
+  },
+  {
+    "kanji": "その話は本当かもしれない",
+    "kana": "そのはなしはほんとうかもしれない",
+    "furigana": "その話[はなし]は本当[ほんとう]かもしれない",
+    "translation": "That story might be true.",
+    "pattern": "p28",
+    "wordBank": [
+      { "ja": "その", "furigana": "その", "en": "that" },
+      { "ja": "話", "furigana": "話[はなし]", "en": "story" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "本当", "furigana": "本当[ほんとう]", "en": "true" },
+      { "ja": "かもしれない", "furigana": "かもしれない", "en": "might be" },
+      { "ja": "嘘", "furigana": "嘘[うそ]", "en": "lie" },
+      { "ja": "違う", "furigana": "違[ちが]う", "en": "differ" }
+    ]
+  },
+  {
+    "kanji": "田中さんはもう着いたはずです",
+    "kana": "たなかさんはもうついたはずです",
+    "furigana": "田中[たなか]さんはもう着[つ]いたはずです",
+    "translation": "Mr Tanaka should have arrived already.",
+    "pattern": "p29",
+    "wordBank": [
+      { "ja": "田中", "furigana": "田中[たなか]", "en": "Tanaka" },
+      { "ja": "さん", "furigana": "さん", "en": "Mr./Ms." },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "もう", "furigana": "もう", "en": "already" },
+      { "ja": "着いた", "furigana": "着[つ]いた", "en": "arrived" },
+      { "ja": "はず", "furigana": "はず", "en": "should" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "出発した", "furigana": "出発[しゅっぱつ]した", "en": "departed" },
+      { "ja": "来た", "furigana": "来[き]た", "en": "came" }
+    ]
+  },
+  {
+    "kanji": "明日は晴れるはずです",
+    "kana": "あしたははれるはずです",
+    "furigana": "明日[あした]は晴[は]れるはずです",
+    "translation": "It should clear up tomorrow.",
+    "pattern": "p29",
+    "wordBank": [
+      { "ja": "明日", "furigana": "明日[あした]", "en": "tomorrow" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "晴れる", "furigana": "晴[は]れる", "en": "clear up" },
+      { "ja": "はず", "furigana": "はず", "en": "should" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
+      { "ja": "降る", "furigana": "降[ふ]る", "en": "fall" }
+    ]
+  },
+  {
+    "kanji": "先生はもう知っているはずです",
+    "kana": "せんせいはもうしっているはずです",
+    "furigana": "先生[せんせい]はもう知[し]っているはずです",
+    "translation": "The teacher should know already.",
+    "pattern": "p29",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "もう", "furigana": "もう", "en": "already" },
+      { "ja": "知って", "furigana": "知[し]って", "en": "know" },
+      { "ja": "いる", "furigana": "いる", "en": "be" },
+      { "ja": "はず", "furigana": "はず", "en": "should" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "heard" },
+      { "ja": "言った", "furigana": "言[い]った", "en": "said" }
+    ]
+  },
+  {
+    "kanji": "電車は八時に来るはずです",
+    "kana": "でんしゃははちじにくるはずです",
+    "furigana": "電車[でんしゃ]は八時[はちじ]に来[く]るはずです",
+    "translation": "The train should come at eight.",
+    "pattern": "p29",
+    "wordBank": [
+      { "ja": "電車", "furigana": "電車[でんしゃ]", "en": "train" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "八時", "furigana": "八時[はちじ]", "en": "eight o'clock" },
+      { "ja": "に", "furigana": "に", "en": "at" },
+      { "ja": "来る", "furigana": "来[く]る", "en": "come" },
+      { "ja": "はず", "furigana": "はず", "en": "should" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "出る", "furigana": "出[で]る", "en": "leave" },
+      { "ja": "遅れる", "furigana": "遅[おく]れる", "en": "be late" }
+    ]
+  },
+  {
+    "kanji": "この店は日曜日は休みのはずです",
+    "kana": "このみせはにちようびはやすみのはずです",
+    "furigana": "この店[みせ]は日曜日[にちようび]は休[やす]みのはずです",
+    "translation": "This shop should be closed on Sundays.",
+    "pattern": "p29",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "店", "furigana": "店[みせ]", "en": "shop" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "日曜日", "furigana": "日曜日[にちようび]", "en": "Sunday" },
+      { "ja": "休み", "furigana": "休[やす]み", "en": "closed" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "はず", "furigana": "はず", "en": "should" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "開いて", "furigana": "開[あ]いて", "en": "open" },
+      { "ja": "営業", "furigana": "営業[えいぎょう]", "en": "business" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" }
+    ]
   }
 ];
