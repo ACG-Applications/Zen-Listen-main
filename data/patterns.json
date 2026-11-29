@@ -1,0 +1,481 @@
+{
+  "source": "Japanese Sentence Structure self-study app (MIT) - pattern list only; level and minSentences are this project's judgements",
+  "patterns": [
+    {
+      "id": "p1",
+      "number": 1,
+      "level": "N5",
+      "category": "core",
+      "name": "X は Y です / だ",
+      "meaning": "X is Y",
+      "structure": "[Topic] は [Noun/Adj] です",
+      "particles": [
+        "は"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p2",
+      "number": 2,
+      "level": "N5",
+      "category": "core",
+      "name": "X は Y を [V]ます / [V]る",
+      "meaning": "X does [verb] to Y",
+      "structure": "[Topic] は [Object] を [Verb]",
+      "particles": [
+        "は",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p3",
+      "number": 3,
+      "level": "N5",
+      "category": "core",
+      "name": "[場所] に [もの] が あります / います",
+      "meaning": "Y exists at X / There is Y at X",
+      "structure": "[Location] に [Thing] が あります/います",
+      "particles": [
+        "の",
+        "に",
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p4",
+      "number": 4,
+      "level": "N5",
+      "category": "core",
+      "name": "X は Y が 好きです / だ",
+      "meaning": "X likes Y",
+      "structure": "[Topic] は [Thing] が 好きです",
+      "particles": [
+        "は",
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p5",
+      "number": 5,
+      "level": "N5",
+      "category": "core",
+      "name": "X は Y が できます / できる",
+      "meaning": "X can do Y / X is able to do Y",
+      "structure": "[Topic] は [Ability] が できます",
+      "particles": [
+        "は",
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p6",
+      "number": 6,
+      "level": "N5",
+      "category": "core",
+      "name": "[場所] へ / に 行きます / 来ます",
+      "meaning": "Go to X / Come to X",
+      "structure": "[Place] へ/に 行きます/来ます",
+      "particles": [
+        "へ",
+        "の",
+        "に"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p7",
+      "number": 7,
+      "level": "N5",
+      "category": "core",
+      "name": "[場所/手段] で [動作] を します / する",
+      "meaning": "Do Y at X / Do Y by means of X",
+      "structure": "[Place/Means] で [Action] を します",
+      "particles": [
+        "で",
+        "を",
+        "へ"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p8",
+      "number": 8,
+      "level": "N5",
+      "category": "core",
+      "name": "[Giver] は [Receiver] に [Thing] を あげます / あげる",
+      "meaning": "Give Z to Y",
+      "structure": "[Giver] は [Receiver] に [Thing] を あげます",
+      "particles": [
+        "は",
+        "に",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p9",
+      "number": 9,
+      "level": "N5",
+      "category": "core",
+      "name": "X は Y が 欲しいです / 欲しい",
+      "meaning": "X wants Y",
+      "structure": "[Topic] は [Thing] が 欲しいです",
+      "particles": [
+        "は",
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p10",
+      "number": 10,
+      "level": "N5",
+      "category": "core",
+      "name": "[Statement] + か",
+      "meaning": "Question?",
+      "structure": "[Statement] + か",
+      "particles": [
+        "か"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p11",
+      "number": 11,
+      "level": "N5",
+      "category": "requests",
+      "name": "[Vて] ください",
+      "meaning": "Please do [verb]",
+      "structure": "[Verb て-form] + ください",
+      "particles": [],
+      "minSentences": 4
+    },
+    {
+      "id": "p12",
+      "number": 12,
+      "level": "N4",
+      "category": "requests",
+      "name": "[Vて] も いいです",
+      "meaning": "May I/you do [verb]? / It's okay to [verb]",
+      "structure": "[Verb て-form] + も いいです",
+      "particles": [
+        "に",
+        "も",
+        "か"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p13",
+      "number": 13,
+      "level": "N4",
+      "category": "requests",
+      "name": "[Vて] は いけません",
+      "meaning": "Must not do [verb]",
+      "structure": "[Verb て-form] + は いけません",
+      "particles": [
+        "に",
+        "を",
+        "は"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p14",
+      "number": 14,
+      "level": "N4",
+      "category": "requests",
+      "name": "[Vた] ことが あります",
+      "meaning": "Have done [verb] before",
+      "structure": "[Verb た-form] + ことが あります",
+      "particles": [
+        "に",
+        "が",
+        "を",
+        "か"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p15",
+      "number": 15,
+      "level": "N4",
+      "category": "requests",
+      "name": "[Vた] ほうが いい",
+      "meaning": "You'd better do [verb]",
+      "structure": "[Verb た-form] + ほうが いい",
+      "particles": [
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p16",
+      "number": 16,
+      "level": "N4",
+      "category": "time_sequence",
+      "name": "[Vて] から [V]",
+      "meaning": "After doing [A], do [B]",
+      "structure": "[Verb A て-form] + から + [Verb B]",
+      "particles": [
+        "から",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p17",
+      "number": 17,
+      "level": "N4",
+      "category": "time_sequence",
+      "name": "[V] ながら [V]",
+      "meaning": "While doing [A], do [B]",
+      "structure": "[Verb A ます-stem] + ながら + [Verb B]",
+      "particles": [
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p18",
+      "number": 18,
+      "level": "N3",
+      "category": "time_sequence",
+      "name": "[Vて] しまう",
+      "meaning": "Do completely / Do regretfully",
+      "structure": "[Verb て-form] + しまう",
+      "particles": [
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p19",
+      "number": 19,
+      "level": "N4",
+      "category": "time_sequence",
+      "name": "[V] つもり です",
+      "meaning": "I intend to do [verb]",
+      "structure": "[Verb dictionary form] + つもり です",
+      "particles": [
+        "に",
+        "は"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p20",
+      "number": 20,
+      "level": "N4",
+      "category": "time_sequence",
+      "name": "[V] 前に",
+      "meaning": "Before doing [verb]",
+      "structure": "[Verb dictionary form] + 前に",
+      "particles": [
+        "に",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p21",
+      "number": 21,
+      "level": "N4",
+      "category": "desire",
+      "name": "[Vたい] と 思う",
+      "meaning": "I think I want to [verb]",
+      "structure": "[Verb たい-form] + と 思う",
+      "particles": [
+        "と",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p22",
+      "number": 22,
+      "level": "N3",
+      "category": "desire",
+      "name": "[Vた] ら どう？",
+      "meaning": "How about doing [verb]?",
+      "structure": "[Verb た-form] + ら どう？",
+      "particles": [],
+      "minSentences": 4
+    },
+    {
+      "id": "p23",
+      "number": 23,
+      "level": "N5",
+      "category": "desire",
+      "name": "[V] ましょう",
+      "meaning": "Let's do [verb]",
+      "structure": "[Verb ます-stem] + ましょう",
+      "particles": [],
+      "minSentences": 4
+    },
+    {
+      "id": "p24",
+      "number": 24,
+      "level": "N5",
+      "category": "desire",
+      "name": "[V] ませんか",
+      "meaning": "Won't you do [verb]?",
+      "structure": "[Verb ます-stem] + ませんか",
+      "particles": [
+        "か",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p25",
+      "number": 25,
+      "level": "N4",
+      "category": "giving",
+      "name": "[Vて] あげる",
+      "meaning": "Do [verb] for someone",
+      "structure": "[Verb て-form] + あげる",
+      "particles": [
+        "に",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p26",
+      "number": 26,
+      "level": "N4",
+      "category": "giving",
+      "name": "[Vて] くれる",
+      "meaning": "Do [verb] for me",
+      "structure": "[Verb て-form] + くれる",
+      "particles": [
+        "が",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p27",
+      "number": 27,
+      "level": "N4",
+      "category": "giving",
+      "name": "[Vて] もらう",
+      "meaning": "Receive [verb] from someone",
+      "structure": "[Verb て-form] + もらう",
+      "particles": [
+        "に",
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p28",
+      "number": 28,
+      "level": "N4",
+      "category": "advanced",
+      "name": "[V] かもしれない",
+      "meaning": "Maybe [verb] / It might [verb]",
+      "structure": "[Verb plain form] + かもしれない",
+      "particles": [
+        "は",
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p29",
+      "number": 29,
+      "level": "N4",
+      "category": "advanced",
+      "name": "[V] はず です",
+      "meaning": "It should [verb] / It is expected to [verb]",
+      "structure": "[Verb plain form] + はず です",
+      "particles": [
+        "は",
+        "に"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p30",
+      "number": 30,
+      "level": "N3",
+      "category": "advanced",
+      "name": "[V] ように",
+      "meaning": "So that [verb] / In order to [verb]",
+      "structure": "[Verb dictionary form] + ように",
+      "particles": [
+        "が",
+        "に"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p31",
+      "number": 31,
+      "level": "N3",
+      "category": "advanced",
+      "name": "[V] すぎる",
+      "meaning": "Too much [verb] / Overdo [verb]",
+      "structure": "[Verb ます-stem] + すぎる",
+      "particles": [],
+      "minSentences": 4
+    },
+    {
+      "id": "p32",
+      "number": 32,
+      "level": "N3",
+      "category": "advanced",
+      "name": "[Vて] おく",
+      "meaning": "Do in advance",
+      "structure": "[Verb て-form] + おく",
+      "particles": [
+        "を"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p33",
+      "number": 33,
+      "level": "N3",
+      "category": "advanced",
+      "name": "[Vて] ある",
+      "meaning": "Has been done (state)",
+      "structure": "[Verb て-form] + ある",
+      "particles": [
+        "が"
+      ],
+      "minSentences": 4
+    },
+    {
+      "id": "p34",
+      "number": 34,
+      "level": "N3",
+      "category": "advanced",
+      "name": "[V] ば (conditional)",
+      "meaning": "If [verb]",
+      "structure": "[Verb ば-form]",
+      "particles": [],
+      "minSentences": 4
+    },
+    {
+      "id": "p35",
+      "number": 35,
+      "level": "N3",
+      "category": "advanced",
+      "name": "[V] なら (conditional)",
+      "meaning": "If [verb] (topic conditional)",
+      "structure": "[Verb plain form] + なら",
+      "particles": [
+        "も",
+        "が"
+      ],
+      "minSentences": 4
+    }
+  ]
+}

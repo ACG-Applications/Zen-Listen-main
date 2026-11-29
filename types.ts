@@ -18,12 +18,17 @@ export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
  *
  * `kana`      Flat transcription of the whole sentence: kanji replaced by their
  *             readings, katakana kept as katakana (コーヒー stays コーヒー, not
- *             こーひー), long-vowel marks preserved. Nothing in the UI reads it
- *             yet; it is kept correct so a typing or reading mode can use it.
+ *             こーひー), long-vowel marks preserved. This is what the speech engine
+ *             is given (Speak: Kana), so it is the single source of pronunciation;
+ *             `npm run check:banks` asserts it still matches the furigana.
  *
  * `wordBank`  The chunks a learner taps to rebuild `kanji`, each following the same
  *             `furigana` rules. Chunks whose `ja` appears in `kanji` are correct
  *             answers, the rest are distractors.
+ *
+ * `pattern`   Optional id from `data/patterns.json` (p1…p35), tagging which of the
+ *             35 sentence patterns this sentence practises. The pattern coverage
+ *             report reads it; a sentence without one is simply untagged.
  */
 
 export interface WordChunk {
@@ -44,6 +49,8 @@ export interface JapaneseSentence {
   furigana: string;
   translation: string;
   wordBank: WordChunk[];
+  /** Optional pattern id (p1…p35) from data/patterns.json. */
+  pattern?: string;
   audioBase64?: string; // Optional: stores the saved Gemini audio
 }
 

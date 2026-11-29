@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:banks": "node scripts/check-banks.mjs",
+    "check:draft": "node scripts/check-draft.mjs",
+    "build:kanji-levels": "node scripts/build-kanji-levels.mjs"
   },
   "dependencies": {
     "react": "^19.2.3",
