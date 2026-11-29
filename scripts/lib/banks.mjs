@@ -233,6 +233,11 @@ export function worstWordLevel(sentence, levelOf) {
   let worst = null;
   for (const segment of parseFurigana(String(sentence.furigana || ""))) {
     if (!segment.reading) continue;
+    // A single kanji with a single kana reading is almost always a verb stem
+    // (来[き] in 来て, from 来る = くる), which no dictionary form can match: the
+    // lists would otherwise offer 来たる (きたる, N1) for it. The kanji check
+    // still covers these.
+    if (segment.text.length === 1 && segment.reading.length === 1) continue;
     const level = levelOf(segment.text, segment.reading);
     if (level === undefined) continue;
     if (!worst || level < worst.level) worst = { level, text: segment.text };
