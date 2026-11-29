@@ -197,6 +197,17 @@ function tiles(sentence, chunks) {
   return cover(0);
 }
 
+/**
+ * Chunks that are not part of the sentence: the plausible wrong answers. The banks
+ * settled on two per sentence, which is enough to make choosing a real decision.
+ */
+export function countDistractors(sentence) {
+  const kanji = String(sentence.kanji || "");
+  return (sentence.wordBank || []).filter(
+    (word) => word.ja && !kanji.includes(word.ja),
+  ).length;
+}
+
 /** Worst (hardest) vocabulary level in a sentence, with the word that earned it. */
 export function worstWordLevel(sentence, levelOf) {
   let worst = null;

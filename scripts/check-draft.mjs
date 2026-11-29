@@ -14,6 +14,7 @@ import {
   loadKanjiLevels,
   loadPatterns,
   loadVocabIndex,
+  countDistractors,
   sentenceDefects,
   worstKanjiLevel,
   worstWordLevel,
@@ -42,6 +43,11 @@ drafts.forEach((draft, index) => {
   if (!LEVELS[level]) problems.push(`${where}: level must be N5..N1 (got "${draft.level}")`);
 
   problems.push(...sentenceDefects(draft, where));
+
+  const distractors = countDistractors(draft);
+  if (distractors < 2) {
+    problems.push(`${where}: ${distractors} distractor(s) - the banks use 2`);
+  }
 
   if (draft.pattern) {
     const pattern = patterns.get(draft.pattern);

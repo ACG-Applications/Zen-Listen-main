@@ -17,6 +17,7 @@ import {
   loadBank,
   loadKanjiLevels,
   loadPatterns,
+  countDistractors,
   loadVocabIndex,
   sentenceDefects,
   worstKanjiLevel,
@@ -49,6 +50,7 @@ for (const { level, file } of BANKS) {
     vocabOneUp: 0,
     vocabTwoUp: 0,
     vocabOffenders: new Map(),
+    thinDistractors: 0,
     kanjiWithin: 0,
     kanjiUp: 0,
     kanjiOffenders: new Map(),
@@ -72,6 +74,8 @@ for (const { level, file } of BANKS) {
         patternCounts.set(pattern.id, (patternCounts.get(pattern.id) || 0) + 1);
       }
     }
+
+    if (countDistractors(sentence) < 2) stats.thinDistractors += 1;
 
     const worst = worstWordLevel(sentence, levelOfWord);
     if (worst) {
@@ -122,6 +126,14 @@ for (const stats of perBank) {
   );
   const offenders = top(stats.vocabOffenders);
   if (offenders) console.log(`      ${offenders}`);
+}
+
+console.log("\nDISTRACTORS");
+for (const stats of perBank) {
+  if (onlyLevel && stats.level !== onlyLevel) continue;
+  console.log(
+    `  ${stats.level}: ${stats.total - stats.thinDistractors}/${stats.total} sentences offer two or more distractors`,
+  );
 }
 
 console.log("\nKANJI LEVEL (JLPT kanji list)");

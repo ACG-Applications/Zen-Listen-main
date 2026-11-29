@@ -816,7 +816,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "いい", "furigana": "いい", "en": "okay" },
       { "ja": "です", "furigana": "です", "en": "is" },
       { "ja": "か", "furigana": "か", "en": "question particle" },
-      { "ja": "出て", "furigana": "出[で]て", "en": "leave" }
+      { "ja": "出て", "furigana": "出[で]て", "en": "leave" },
+      { "ja": "使って", "furigana": "使[つか]って", "en": "use" }
     ]
   },
   {
@@ -834,7 +835,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "いい", "furigana": "いい", "en": "okay" },
       { "ja": "です", "furigana": "です", "en": "is" },
       { "ja": "か", "furigana": "か", "en": "question particle" },
-      { "ja": "返して", "furigana": "返[かえ]して", "en": "return (something)" }
+      { "ja": "返して", "furigana": "返[かえ]して", "en": "return (something)" },
+      { "ja": "読んで", "furigana": "読[よ]んで", "en": "read" }
     ]
   },
   {
@@ -851,7 +853,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "いい", "furigana": "いい", "en": "okay" },
       { "ja": "です", "furigana": "です", "en": "is" },
       { "ja": "か", "furigana": "か", "en": "question particle" },
-      { "ja": "閉めて", "furigana": "閉[し]めて", "en": "close" }
+      { "ja": "閉めて", "furigana": "閉[し]めて", "en": "close" },
+      { "ja": "入って", "furigana": "入[はい]って", "en": "enter" }
     ]
   },
   {
@@ -868,7 +871,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "いい", "furigana": "いい", "en": "okay" },
       { "ja": "です", "furigana": "です", "en": "is" },
       { "ja": "か", "furigana": "か", "en": "question particle" },
-      { "ja": "読んで", "furigana": "読[よ]んで", "en": "read" }
+      { "ja": "読んで", "furigana": "読[よ]んで", "en": "read" },
+      { "ja": "取って", "furigana": "取[と]って", "en": "take" }
     ]
   },
   {
@@ -885,7 +889,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "いい", "furigana": "いい", "en": "okay" },
       { "ja": "です", "furigana": "です", "en": "is" },
       { "ja": "か", "furigana": "か", "en": "question particle" },
-      { "ja": "帰って", "furigana": "帰[かえ]って", "en": "go home" }
+      { "ja": "帰って", "furigana": "帰[かえ]って", "en": "go home" },
+      { "ja": "休んで", "furigana": "休[やす]んで", "en": "rest" }
     ]
   },
   {
@@ -900,7 +905,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "いけません", "furigana": "いけません", "en": "must not" },
-      { "ja": "飲んで", "furigana": "飲[の]んで", "en": "drink" }
+      { "ja": "飲んで", "furigana": "飲[の]んで", "en": "drink" },
+      { "ja": "話して", "furigana": "話[はな]して", "en": "talk" }
     ]
   },
   {
@@ -916,7 +922,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "飲んで", "furigana": "飲[の]んで", "en": "drink" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "いけません", "furigana": "いけません", "en": "must not" },
-      { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" }
+      { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" },
+      { "ja": "使って", "furigana": "使[つか]って", "en": "use" }
     ]
   },
   {
@@ -931,7 +938,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "走って", "furigana": "走[はし]って", "en": "run" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "いけません", "furigana": "いけません", "en": "must not" },
-      { "ja": "歩いて", "furigana": "歩[ある]いて", "en": "walk" }
+      { "ja": "歩いて", "furigana": "歩[ある]いて", "en": "walk" },
+      { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" }
     ]
   },
   {
@@ -947,7 +955,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "押して", "furigana": "押[お]して", "en": "press" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "いけません", "furigana": "いけません", "en": "must not" },
-      { "ja": "回して", "furigana": "回[まわ]して", "en": "turn" }
+      { "ja": "回して", "furigana": "回[まわ]して", "en": "turn" },
+      { "ja": "触って", "furigana": "触[さわ]って", "en": "touch" }
     ]
   },
   {
@@ -964,7 +973,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "使って", "furigana": "使[つか]って", "en": "use" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "いけません", "furigana": "いけません", "en": "must not" },
-      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" }
+      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" },
+      { "ja": "売って", "furigana": "売[う]って", "en": "sell" }
     ]
   },
   {
@@ -980,7 +990,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "あります", "furigana": "あります", "en": "there is" },
-      { "ja": "来た", "furigana": "来[き]た", "en": "came" }
+      { "ja": "来た", "furigana": "来[き]た", "en": "came" },
+      { "ja": "帰った", "furigana": "帰[かえ]った", "en": "returned" }
     ]
   },
   {
@@ -997,7 +1008,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "あります", "furigana": "あります", "en": "there is" },
-      { "ja": "作った", "furigana": "作[つく]った", "en": "made" }
+      { "ja": "作った", "furigana": "作[つく]った", "en": "made" },
+      { "ja": "買った", "furigana": "買[か]った", "en": "bought" }
     ]
   },
   {
@@ -1014,7 +1026,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "あります", "furigana": "あります", "en": "there is" },
-      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "heard" }
+      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "heard" },
+      { "ja": "読んだ", "furigana": "読[よ]んだ", "en": "read" }
     ]
   },
   {
@@ -1030,7 +1043,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "ありません", "furigana": "ありません", "en": "there is not" },
-      { "ja": "行った", "furigana": "行[い]った", "en": "went" }
+      { "ja": "行った", "furigana": "行[い]った", "en": "went" },
+      { "ja": "遅れた", "furigana": "遅[おく]れた", "en": "was late" }
     ]
   },
   {
@@ -1047,7 +1061,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "あります", "furigana": "あります", "en": "there is" },
-      { "ja": "読んだ", "furigana": "読[よ]んだ", "en": "read" }
+      { "ja": "読んだ", "furigana": "読[よ]んだ", "en": "read" },
+      { "ja": "話した", "furigana": "話[はな]した", "en": "told" }
     ]
   },
   {
@@ -1064,7 +1079,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "いい", "furigana": "いい", "en": "good" },
       { "ja": "です", "furigana": "です", "en": "is" },
-      { "ja": "食べた", "furigana": "食[た]べた", "en": "ate" }
+      { "ja": "食べた", "furigana": "食[た]べた", "en": "ate" },
+      { "ja": "買った", "furigana": "買[か]った", "en": "bought" }
     ]
   },
   {
@@ -1082,7 +1098,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "いい", "furigana": "いい", "en": "good" },
       { "ja": "です", "furigana": "です", "en": "is" },
-      { "ja": "行った", "furigana": "行[い]った", "en": "went" }
+      { "ja": "行った", "furigana": "行[い]った", "en": "went" },
+      { "ja": "休んだ", "furigana": "休[やす]んだ", "en": "rested" }
     ]
   },
   {
@@ -1099,7 +1116,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "いい", "furigana": "いい", "en": "good" },
       { "ja": "です", "furigana": "です", "en": "is" },
-      { "ja": "帰った", "furigana": "帰[かえ]った", "en": "went home" }
+      { "ja": "帰った", "furigana": "帰[かえ]った", "en": "went home" },
+      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "asked" }
     ]
   },
   {
@@ -1116,7 +1134,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "いい", "furigana": "いい", "en": "good" },
       { "ja": "です", "furigana": "です", "en": "is" },
-      { "ja": "話した", "furigana": "話[はな]した", "en": "talked" }
+      { "ja": "話した", "furigana": "話[はな]した", "en": "talked" },
+      { "ja": "電話した", "furigana": "電話[でんわ]した", "en": "telephoned" }
     ]
   },
   {
@@ -1134,7 +1153,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "いい", "furigana": "いい", "en": "good" },
       { "ja": "です", "furigana": "です", "en": "is" },
-      { "ja": "書いた", "furigana": "書[か]いた", "en": "wrote" }
+      { "ja": "書いた", "furigana": "書[か]いた", "en": "wrote" },
+      { "ja": "買った", "furigana": "買[か]った", "en": "bought" }
     ]
   },
   {
@@ -1149,7 +1169,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "洗って", "furigana": "洗[あら]って", "en": "wash" },
       { "ja": "から", "furigana": "から", "en": "after" },
       { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
-      { "ja": "飲みます", "furigana": "飲[の]みます", "en": "drink" }
+      { "ja": "飲みます", "furigana": "飲[の]みます", "en": "drink" },
+      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" }
     ]
   },
   {
@@ -1164,7 +1185,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "終わって", "furigana": "終[お]わって", "en": "finish" },
       { "ja": "から", "furigana": "から", "en": "after" },
       { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" },
-      { "ja": "始まって", "furigana": "始[はじ]まって", "en": "begin" }
+      { "ja": "始まって", "furigana": "始[はじ]まって", "en": "begin" },
+      { "ja": "休んで", "furigana": "休[やす]んで", "en": "rest" }
     ]
   },
   {
@@ -1179,7 +1201,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" },
       { "ja": "から", "furigana": "から", "en": "after" },
       { "ja": "出かけます", "furigana": "出[で]かけます", "en": "go out" },
-      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" }
+      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" },
+      { "ja": "洗って", "furigana": "洗[あら]って", "en": "wash" }
     ]
   },
   {
@@ -1194,7 +1217,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "帰って", "furigana": "帰[かえ]って", "en": "go home" },
       { "ja": "から", "furigana": "から", "en": "after" },
       { "ja": "勉強します", "furigana": "勉強[べんきょう]します", "en": "study" },
-      { "ja": "仕事", "furigana": "仕事[しごと]", "en": "work" }
+      { "ja": "仕事", "furigana": "仕事[しごと]", "en": "work" },
+      { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" }
     ]
   },
   {
@@ -1208,7 +1232,8 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "考えて", "furigana": "考[かんが]えて", "en": "think" },
       { "ja": "から", "furigana": "から", "en": "after" },
       { "ja": "答えます", "furigana": "答[こた]えます", "en": "answer" },
-      { "ja": "聞きます", "furigana": "聞[き]きます", "en": "ask" }
+      { "ja": "聞きます", "furigana": "聞[き]きます", "en": "ask" },
+      { "ja": "話します", "furigana": "話[はな]します", "en": "speak" }
     ]
   }
 ];
