@@ -1291,5 +1291,427 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "大人", "furigana": "大人[おとな]", "en": "adult" },
       { "ja": "忘れて", "furigana": "忘[わす]れて", "en": "forget" }
     ]
+  },
+  {
+    "kanji": "そんなことをしたらけがをしかねない",
+    "kana": "そんなことをしたらけがをしかねない",
+    "furigana": "そんなことをしたらけがをしかねない",
+    "translation": "Doing that might well cause an injury.",
+    "pattern": "p81",
+    "wordBank": [
+      { "ja": "そんな", "furigana": "そんな", "en": "such" },
+      { "ja": "こと", "furigana": "こと", "en": "thing" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "したら", "furigana": "したら", "en": "if you do" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "けが", "furigana": "けが", "en": "injury" },
+      { "ja": "しかねない", "furigana": "しかねない", "en": "might well" },
+      { "ja": "しない", "furigana": "しない", "en": "will not" },
+      { "ja": "する", "furigana": "する", "en": "do" }
+    ]
+  },
+  {
+    "kanji": "この雨では洪水になりかねない",
+    "kana": "このあめではこうずいになりかねない",
+    "furigana": "この雨[あめ]では洪水[こうずい]になりかねない",
+    "translation": "With this rain there could well be a flood.",
+    "pattern": "p81",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
+      { "ja": "では", "furigana": "では", "en": "with" },
+      { "ja": "洪水", "furigana": "洪水[こうずい]", "en": "flood" },
+      { "ja": "に", "furigana": "に", "en": "into" },
+      { "ja": "なりかねない", "furigana": "なりかねない", "en": "might well become" },
+      { "ja": "なりません", "furigana": "なりません", "en": "will not become" },
+      { "ja": "地震", "furigana": "地震[じしん]", "en": "earthquake" }
+    ]
+  },
+  {
+    "kanji": "急げば事故を起こしかねない",
+    "kana": "いそげばじこをおこしかねない",
+    "furigana": "急[いそ]げば事故[じこ]を起[お]こしかねない",
+    "translation": "Rushing might well cause an accident.",
+    "pattern": "p81",
+    "wordBank": [
+      { "ja": "急げば", "furigana": "急[いそ]げば", "en": "if you rush" },
+      { "ja": "事故", "furigana": "事故[じこ]", "en": "accident" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "起こし", "furigana": "起[お]こし", "en": "cause" },
+      { "ja": "かねない", "furigana": "かねない", "en": "might well" },
+      { "ja": "起こさない", "furigana": "起[お]こさない", "en": "will not cause" },
+      { "ja": "遅れれば", "furigana": "遅[おく]れれば", "en": "if you are late" }
+    ]
+  },
+  {
+    "kanji": "この問題は大きくなりかねない",
+    "kana": "このもんだいはおおきくなりかねない",
+    "furigana": "この問題[もんだい]は大[おお]きくなりかねない",
+    "translation": "This problem could well grow.",
+    "pattern": "p81",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "問題", "furigana": "問題[もんだい]", "en": "problem" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "大きく", "furigana": "大[おお]きく", "en": "big" },
+      { "ja": "なりかねない", "furigana": "なりかねない", "en": "might well become" },
+      { "ja": "なりません", "furigana": "なりません", "en": "will not become" },
+      { "ja": "小さく", "furigana": "小[ちい]さく", "en": "small" }
+    ]
+  },
+  {
+    "kanji": "彼の話を聞いて笑わずにはいられなかった",
+    "kana": "かれのはなしをきいてわらわずにはいられなかった",
+    "furigana": "彼[かれ]の話[はなし]を聞[き]いて笑[わら]わずにはいられなかった",
+    "translation": "I could not help laughing at his story.",
+    "pattern": "p82",
+    "wordBank": [
+      { "ja": "彼", "furigana": "彼[かれ]", "en": "his" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "話", "furigana": "話[はなし]", "en": "story" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "聞いて", "furigana": "聞[き]いて", "en": "hear" },
+      { "ja": "笑わずには", "furigana": "笑[わら]わずには", "en": "without laughing" },
+      { "ja": "いられなかった", "furigana": "いられなかった", "en": "could not help" },
+      { "ja": "泣かずには", "furigana": "泣[な]かずには", "en": "without crying" },
+      { "ja": "感動せずには", "furigana": "感動[かんどう]せずには", "en": "without being moved" }
+    ]
+  },
+  {
+    "kanji": "この歌を聞くと泣かずにはいられない",
+    "kana": "このうたをきくとなかずにはいられない",
+    "furigana": "この歌[うた]を聞[き]くと泣[な]かずにはいられない",
+    "translation": "I cannot help crying when I hear this song.",
+    "pattern": "p82",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "歌", "furigana": "歌[うた]", "en": "song" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "聞く", "furigana": "聞[き]く", "en": "hear" },
+      { "ja": "と", "furigana": "と", "en": "when" },
+      { "ja": "泣かずには", "furigana": "泣[な]かずには", "en": "without crying" },
+      { "ja": "いられない", "furigana": "いられない", "en": "cannot help" },
+      { "ja": "笑わずには", "furigana": "笑[わら]わずには", "en": "without laughing" },
+      { "ja": "感動せずには", "furigana": "感動[かんどう]せずには", "en": "without being moved" }
+    ]
+  },
+  {
+    "kanji": "彼女の努力には感心せずにはいられない",
+    "kana": "かのじょのどりょくにはかんしんせずにはいられない",
+    "furigana": "彼女[かのじょ]の努力[どりょく]には感心[かんしん]せずにはいられない",
+    "translation": "I cannot help admiring her effort.",
+    "pattern": "p82",
+    "wordBank": [
+      { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "her" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "努力", "furigana": "努力[どりょく]", "en": "effort" },
+      { "ja": "に", "furigana": "に", "en": "at" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "感心せずには", "furigana": "感心[かんしん]せずには", "en": "without admiring" },
+      { "ja": "いられない", "furigana": "いられない", "en": "cannot help" },
+      { "ja": "感動せずには", "furigana": "感動[かんどう]せずには", "en": "without being moved" },
+      { "ja": "笑わずには", "furigana": "笑[わら]わずには", "en": "without laughing" }
+    ]
+  },
+  {
+    "kanji": "心配せずにはいられない",
+    "kana": "しんぱいせずにはいられない",
+    "furigana": "心配[しんぱい]せずにはいられない",
+    "translation": "I cannot help worrying.",
+    "pattern": "p82",
+    "wordBank": [
+      { "ja": "心配", "furigana": "心配[しんぱい]", "en": "worry" },
+      { "ja": "せずには", "furigana": "せずには", "en": "without doing" },
+      { "ja": "いられない", "furigana": "いられない", "en": "cannot help" },
+      { "ja": "安心", "furigana": "安心[あんしん]", "en": "relief" },
+      { "ja": "します", "furigana": "します", "en": "do" }
+    ]
+  },
+  {
+    "kanji": "病気になってはじめて健康の大切さがわかった",
+    "kana": "びょうきになってはじめてけんこうのたいせつさがわかった",
+    "furigana": "病気[びょうき]になってはじめて健康[けんこう]の大切[たいせつ]さがわかった",
+    "translation": "Only after falling ill did I understand how important health is.",
+    "pattern": "p83",
+    "wordBank": [
+      { "ja": "病気", "furigana": "病気[びょうき]", "en": "illness" },
+      { "ja": "に", "furigana": "に", "en": "into" },
+      { "ja": "なって", "furigana": "なって", "en": "become" },
+      { "ja": "はじめて", "furigana": "はじめて", "en": "only after" },
+      { "ja": "健康", "furigana": "健康[けんこう]", "en": "health" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "大切さ", "furigana": "大切[たいせつ]さ", "en": "importance" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "わかった", "furigana": "わかった", "en": "understood" },
+      { "ja": "忘れた", "furigana": "忘[わす]れた", "en": "forgot" },
+      { "ja": "見なかった", "furigana": "見[み]なかった", "en": "did not see" }
+    ]
+  },
+  {
+    "kanji": "親になってはじめて親の気持ちがわかった",
+    "kana": "おやになってはじめておやのきもちがわかった",
+    "furigana": "親[おや]になってはじめて親[おや]の気持[きも]ちがわかった",
+    "translation": "Only after becoming a parent did I understand my parents' feelings.",
+    "pattern": "p83",
+    "wordBank": [
+      { "ja": "親", "furigana": "親[おや]", "en": "parent" },
+      { "ja": "に", "furigana": "に", "en": "into" },
+      { "ja": "なって", "furigana": "なって", "en": "become" },
+      { "ja": "はじめて", "furigana": "はじめて", "en": "only after" },
+      { "ja": "親", "furigana": "親[おや]", "en": "parent" },
+      { "ja": "気持ち", "furigana": "気持[きも]ち", "en": "feeling" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "わかった", "furigana": "わかった", "en": "understood" },
+      { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
+      { "ja": "忘れた", "furigana": "忘[わす]れた", "en": "forgot" },
+      { "ja": "見なかった", "furigana": "見[み]なかった", "en": "did not see" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+    ]
+  },
+  {
+    "kanji": "失敗してはじめてわかった",
+    "kana": "しっぱいしてはじめてわかった",
+    "furigana": "失敗[しっぱい]してはじめてわかった",
+    "translation": "I only understood after failing.",
+    "pattern": "p83",
+    "wordBank": [
+      { "ja": "失敗", "furigana": "失敗[しっぱい]", "en": "failure" },
+      { "ja": "して", "furigana": "して", "en": "do" },
+      { "ja": "はじめて", "furigana": "はじめて", "en": "only after" },
+      { "ja": "わかった", "furigana": "わかった", "en": "understood" },
+      { "ja": "成功", "furigana": "成功[せいこう]", "en": "success" },
+      { "ja": "忘れた", "furigana": "忘[わす]れた", "en": "forgot" }
+    ]
+  },
+  {
+    "kanji": "日本に来てはじめて雪を見た",
+    "kana": "にほんにきてはじめてゆきをみた",
+    "furigana": "日本[にほん]に来[き]てはじめて雪[ゆき]を見[み]た",
+    "translation": "I saw snow for the first time after coming to Japan.",
+    "pattern": "p83",
+    "wordBank": [
+      { "ja": "日本", "furigana": "日本[にほん]", "en": "Japan" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "来て", "furigana": "来[き]て", "en": "come" },
+      { "ja": "はじめて", "furigana": "はじめて", "en": "for the first time" },
+      { "ja": "雪", "furigana": "雪[ゆき]", "en": "snow" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "見た", "furigana": "見[み]た", "en": "saw" },
+      { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
+      { "ja": "見なかった", "furigana": "見[み]なかった", "en": "did not see" }
+    ]
+  },
+  {
+    "kanji": "話し合いは結論に至らなかった",
+    "kana": "はなしあいはけつろんにいたらなかった",
+    "furigana": "話[はな]し合[あ]いは結論[けつろん]に至[いた]らなかった",
+    "translation": "The discussion did not reach a conclusion.",
+    "pattern": "p84",
+    "wordBank": [
+      { "ja": "話し合い", "furigana": "話[はな]し合[あ]い", "en": "discussion" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "結論", "furigana": "結論[けつろん]", "en": "conclusion" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "至らなかった", "furigana": "至[いた]らなかった", "en": "did not reach" },
+      { "ja": "至った", "furigana": "至[いた]った", "en": "reached" },
+      { "ja": "決まった", "furigana": "決[き]まった", "en": "was decided" }
+    ]
+  },
+  {
+    "kanji": "長い議論の末、合意に至った",
+    "kana": "ながいぎろんのすえ、ごういにいたった",
+    "furigana": "長[なが]い議論[ぎろん]の末[すえ]、合意[ごうい]に至[いた]った",
+    "translation": "After a long debate, we reached agreement.",
+    "pattern": "p84",
+    "wordBank": [
+      { "ja": "長い", "furigana": "長[なが]い", "en": "long" },
+      { "ja": "議論", "furigana": "議論[ぎろん]", "en": "debate" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "末", "furigana": "末[すえ]", "en": "end" },
+      { "ja": "合意", "furigana": "合意[ごうい]", "en": "agreement" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "至った", "furigana": "至[いた]った", "en": "reached" },
+      { "ja": "至らなかった", "furigana": "至[いた]らなかった", "en": "did not reach" },
+      { "ja": "始まった", "furigana": "始[はじ]まった", "en": "started" }
+    ]
+  },
+  {
+    "kanji": "この道は駅に至る",
+    "kana": "このみちはえきにいたる",
+    "furigana": "この道[みち]は駅[えき]に至[いた]る",
+    "translation": "This road leads to the station.",
+    "pattern": "p84",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "道", "furigana": "道[みち]", "en": "road" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "駅", "furigana": "駅[えき]", "en": "station" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "至る", "furigana": "至[いた]る", "en": "lead to" },
+      { "ja": "至らない", "furigana": "至[いた]らない", "en": "does not lead to" },
+      { "ja": "曲がる", "furigana": "曲[ま]がる", "en": "turn" }
+    ]
+  },
+  {
+    "kanji": "小さな誤解が大きな問題に至った",
+    "kana": "ちいさなごかいがおおきなもんだいにいたった",
+    "furigana": "小[ちい]さな誤解[ごかい]が大[おお]きな問題[もんだい]に至[いた]った",
+    "translation": "A small misunderstanding led to a big problem.",
+    "pattern": "p84",
+    "wordBank": [
+      { "ja": "小さな", "furigana": "小[ちい]さな", "en": "small" },
+      { "ja": "誤解", "furigana": "誤解[ごかい]", "en": "misunderstanding" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "大きな", "furigana": "大[おお]きな", "en": "big" },
+      { "ja": "問題", "furigana": "問題[もんだい]", "en": "problem" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "至った", "furigana": "至[いた]った", "en": "reached" },
+      { "ja": "至らなかった", "furigana": "至[いた]らなかった", "en": "did not reach" },
+      { "ja": "終わった", "furigana": "終[お]わった", "en": "ended" }
+    ]
+  },
+  {
+    "kanji": "東京を皮切りに全国で公演します",
+    "kana": "とうきょうをかわきりにぜんこくでこうえんします",
+    "furigana": "東京[とうきょう]を皮切[かわき]りに全国[ぜんこく]で公演[こうえん]します",
+    "translation": "We perform nationwide, starting with Tokyo.",
+    "pattern": "p85",
+    "wordBank": [
+      { "ja": "東京", "furigana": "東京[とうきょう]", "en": "Tokyo" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "皮切り", "furigana": "皮切[かわき]り", "en": "starting point" },
+      { "ja": "に", "furigana": "に", "en": "with" },
+      { "ja": "全国", "furigana": "全国[ぜんこく]", "en": "nationwide" },
+      { "ja": "で", "furigana": "で", "en": "in" },
+      { "ja": "公演", "furigana": "公演[こうえん]", "en": "performance" },
+      { "ja": "します", "furigana": "します", "en": "do" },
+      { "ja": "終わり", "furigana": "終[お]わり", "en": "end" },
+      { "ja": "始まった", "furigana": "始[はじ]まった", "en": "started" }
+    ]
+  },
+  {
+    "kanji": "彼の小説を皮切りに多くの作品が生まれた",
+    "kana": "かれのしょうせつをかわきりにおおくのさくひんがうまれた",
+    "furigana": "彼[かれ]の小説[しょうせつ]を皮切[かわき]りに多[おお]くの作品[さくひん]が生[う]まれた",
+    "translation": "Many works were born, starting with his novel.",
+    "pattern": "p85",
+    "wordBank": [
+      { "ja": "彼", "furigana": "彼[かれ]", "en": "his" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "小説", "furigana": "小説[しょうせつ]", "en": "novel" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "皮切り", "furigana": "皮切[かわき]り", "en": "starting point" },
+      { "ja": "に", "furigana": "に", "en": "with" },
+      { "ja": "多くの", "furigana": "多[おお]くの", "en": "many" },
+      { "ja": "作品", "furigana": "作品[さくひん]", "en": "work" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "生まれた", "furigana": "生[う]まれた", "en": "were born" },
+      { "ja": "終わった", "furigana": "終[お]わった", "en": "ended" },
+      { "ja": "終わり", "furigana": "終[お]わり", "en": "end" }
+    ]
+  },
+  {
+    "kanji": "春のセールを皮切りに値下げが広がった",
+    "kana": "はるのセールをかわきりにねさげがひろがった",
+    "furigana": "春[はる]のセールを皮切[かわき]りに値下[ねさ]げが広[ひろ]がった",
+    "translation": "Price cuts spread, starting with the spring sale.",
+    "pattern": "p85",
+    "wordBank": [
+      { "ja": "春", "furigana": "春[はる]", "en": "spring" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "セール", "furigana": "セール", "en": "sale" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "皮切り", "furigana": "皮切[かわき]り", "en": "starting point" },
+      { "ja": "に", "furigana": "に", "en": "with" },
+      { "ja": "値下げ", "furigana": "値下[ねさ]げ", "en": "price cut" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "広がった", "furigana": "広[ひろ]がった", "en": "spread" },
+      { "ja": "始まった", "furigana": "始[はじ]まった", "en": "started" },
+      { "ja": "終わり", "furigana": "終[お]わり", "en": "end" }
+    ]
+  },
+  {
+    "kanji": "この店を皮切りにチェーンが増えた",
+    "kana": "このみせをかわきりにチェーンがふえた",
+    "furigana": "この店[みせ]を皮切[かわき]りにチェーンが増[ふ]えた",
+    "translation": "The chain grew, starting with this shop.",
+    "pattern": "p85",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "店", "furigana": "店[みせ]", "en": "shop" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "皮切り", "furigana": "皮切[かわき]り", "en": "starting point" },
+      { "ja": "に", "furigana": "に", "en": "with" },
+      { "ja": "チェーン", "furigana": "チェーン", "en": "chain" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "増えた", "furigana": "増[ふ]えた", "en": "increased" },
+      { "ja": "減った", "furigana": "減[へ]った", "en": "decreased" },
+      { "ja": "終わり", "furigana": "終[お]わり", "en": "end" }
+    ]
+  },
+  {
+    "kanji": "私なりに考えました",
+    "kana": "わたしなりにかんがえました",
+    "furigana": "私[わたし]なりに考[かんが]えました",
+    "translation": "I thought about it in my own way.",
+    "pattern": "p86",
+    "wordBank": [
+      { "ja": "私", "furigana": "私[わたし]", "en": "I" },
+      { "ja": "なり", "furigana": "なり", "en": "in one's own way" },
+      { "ja": "に", "furigana": "に", "en": "in" },
+      { "ja": "考えました", "furigana": "考[かんが]えました", "en": "thought" },
+      { "ja": "決めました", "furigana": "決[き]めました", "en": "decided" },
+      { "ja": "忘れました", "furigana": "忘[わす]れました", "en": "forgot" }
+    ]
+  },
+  {
+    "kanji": "子供なりに理解しています",
+    "kana": "こどもなりにりかいしています",
+    "furigana": "子供[こども]なりに理解[りかい]しています",
+    "translation": "The child understands in his own way.",
+    "pattern": "p86",
+    "wordBank": [
+      { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
+      { "ja": "なり", "furigana": "なり", "en": "in one's own way" },
+      { "ja": "に", "furigana": "に", "en": "in" },
+      { "ja": "理解", "furigana": "理解[りかい]", "en": "understanding" },
+      { "ja": "して", "furigana": "して", "en": "do" },
+      { "ja": "います", "furigana": "います", "en": "be" },
+      { "ja": "大人", "furigana": "大人[おとな]", "en": "adult" },
+      { "ja": "忘れて", "furigana": "忘[わす]れて", "en": "forget" }
+    ]
+  },
+  {
+    "kanji": "素人なりに努力しました",
+    "kana": "しろうとなりにどりょくしました",
+    "furigana": "素人[しろうと]なりに努力[どりょく]しました",
+    "translation": "I made an effort in my own amateur way.",
+    "pattern": "p86",
+    "wordBank": [
+      { "ja": "素人", "furigana": "素人[しろうと]", "en": "amateur" },
+      { "ja": "なり", "furigana": "なり", "en": "in one's own way" },
+      { "ja": "に", "furigana": "に", "en": "in" },
+      { "ja": "努力", "furigana": "努力[どりょく]", "en": "effort" },
+      { "ja": "しました", "furigana": "しました", "en": "did" },
+      { "ja": "やめました", "furigana": "やめました", "en": "stopped" },
+      { "ja": "専門家", "furigana": "専門家[せんもんか]", "en": "expert" }
+    ]
+  },
+  {
+    "kanji": "彼なりに一生懸命やっています",
+    "kana": "かれなりにいっしょうけんめいやっています",
+    "furigana": "彼[かれ]なりに一生懸命[いっしょうけんめい]やっています",
+    "translation": "He is doing his best in his own way.",
+    "pattern": "p86",
+    "wordBank": [
+      { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
+      { "ja": "なり", "furigana": "なり", "en": "in his own way" },
+      { "ja": "に", "furigana": "に", "en": "in" },
+      { "ja": "一生懸命", "furigana": "一生懸命[いっしょうけんめい]", "en": "with all one's might" },
+      { "ja": "やって", "furigana": "やって", "en": "do" },
+      { "ja": "います", "furigana": "います", "en": "be" },
+      { "ja": "休んで", "furigana": "休[やす]んで", "en": "rest" },
+      { "ja": "やめて", "furigana": "やめて", "en": "stop" }
+    ]
   }
 ];
