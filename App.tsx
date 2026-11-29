@@ -39,6 +39,16 @@ import { JapaneseSentence, AppState, JLPTLevel, WordChunk } from "./types";
 const SLOW_AUDIO_RATE = 0.6;
 const NORMAL_AUDIO_RATE = 1.0;
 
+/**
+ * `?pattern=p12` restricts the session to that pattern's sentences. It exists so a
+ * new batch can be reviewed without playing a whole level; the pattern field is
+ * otherwise invisible in the UI.
+ */
+const PATTERN_FILTER =
+  typeof window === "undefined"
+    ? null
+    : new URLSearchParams(window.location.search).get("pattern");
+
 const JLPT_LEVELS: JLPTLevel[] = ["N5", "N4", "N3", "N2", "N1"];
 
 interface EphemeralRecordings {
@@ -679,7 +689,13 @@ const App: React.FC = () => {
 
       try {
         const fullBank = await getBank(targetLevel);
-        setBank({ level: targetLevel, sentences: fullBank });
+        // QA affordance: ?pattern=p12 deals only that pattern's sentences, which is
+        // how a batch of new content can be reviewed without playing a whole level.
+        const filtered = PATTERN_FILTER
+          ? fullBank.filter((s) => s.pattern === PATTERN_FILTER)
+          : fullBank;
+        const bankForSession = filtered.length > 0 ? filtered : fullBank;
+        setBank({ level: targetLevel, sentences: bankForSession });
         const map = getProgressMap();
 
         if (forceNewSet) applySetRecord(null);
@@ -688,14 +704,14 @@ const App: React.FC = () => {
         // This is what makes a reload continue the same batch instead of re-dealing.
         let set = setRecordRef.current;
         if (!set || set.level !== targetLevel || set.size !== size) {
-          set = createStudySet(fullBank, map, targetLevel, size);
+          set = createStudySet(bankForSession, map, targetLevel, size);
           applySetRecord(set);
           deckRef.current = [];
         }
 
         if (set.keys.length === 0) {
           // Whole level mastered: keep practising by reviewing everything again.
-          deckRef.current = fullBank;
+          deckRef.current = bankForSession;
           setSetComplete(false);
         } else if (isSetComplete(set, map, targetLevel)) {
           deckRef.current = [];
@@ -706,15 +722,15 @@ const App: React.FC = () => {
         } else {
           setSetComplete(false);
           if (deckRef.current.length === 0) {
-            deckRef.current = deckForSet(fullBank, set, map, targetLevel);
+            deckRef.current = deckForSet(bankForSession, set, map, targetLevel);
           }
           if (deckRef.current.length === 0) {
             // Set no longer resolvable (a sentence's text was edited?): re-deal.
-            const fresh = createStudySet(fullBank, map, targetLevel, size);
+            const fresh = createStudySet(bankForSession, map, targetLevel, size);
             applySetRecord(fresh);
             deckRef.current = fresh.keys.length
-              ? deckForSet(fullBank, fresh, map, targetLevel)
-              : fullBank;
+              ? deckForSet(bankForSession, fresh, map, targetLevel)
+              : bankForSession;
           }
         }
 
@@ -1714,6 +1730,17 @@ const App: React.FC = () => {
                 ? "Review Session"
                 : "🧘 Zen Listen 🧘"}
           </h1>
+          {PATTERN_FILTER && (
+            <button
+              onClick={() => {
+                window.location.search = "";
+              }}
+              title="Clear the pattern filter"
+              className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink"
+            >
+              pattern {PATTERN_FILTER} · {bank?.sentences.length ?? 0} sentences · clear
+            </button>
+          )}
         </header>
 
         {counts.total > 0 && (
