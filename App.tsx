@@ -24,6 +24,13 @@ import {
   buildBackup,
   parseBackup,
 } from "./services/backup";
+import {
+  loadSpeechScript,
+  saveSpeechScript,
+  sentenceSpeech,
+  wordSpeech,
+  type SpeechScript,
+} from "./services/speech";
 import { useVoice } from "./hooks/useVoice";
 import { useProgress } from "./hooks/useProgress";
 import { useRecorder } from "./hooks/useRecorder";
@@ -223,6 +230,30 @@ const SetSizePicker = ({
           {size === Infinity ? "All" : size}
         </option>
       ))}
+    </select>
+  </div>
+);
+
+const SpeechPicker = ({
+  value,
+  onChange,
+}: {
+  value: SpeechScript;
+  onChange: (script: SpeechScript) => void;
+}) => (
+  <div className="flex items-center space-x-3">
+    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-muted">
+      Speak
+    </span>
+    <select
+      value={value}
+      onChange={(event) => onChange(event.target.value as SpeechScript)}
+      aria-label="What is sent to the voice"
+      title="Kana sends the verified reading, so kanji cannot be misread; Kanji sends the original text"
+      className="max-w-[9rem] cursor-pointer truncate border-b border-line-2 bg-transparent pb-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-500 transition-colors hover:text-black focus:outline-none dark:text-muted dark:hover:text-ink"
+    >
+      <option value="kana">Kana</option>
+      <option value="kanji">Kanji</option>
     </select>
   </div>
 );
@@ -472,6 +503,8 @@ const App: React.FC = () => {
   const [setSize, setSetSize] = useState<number>(
     initialSet?.size ?? loadSetSize,
   );
+  const [speechScript, setSpeechScript] =
+    useState<SpeechScript>(loadSpeechScript);
   const [isRevealed, setIsRevealed] = useState(false);
   const [setRecord, setSetRecord] = useState<StudySet | null>(initialSet);
   const setRecordRef = useRef<StudySet | null>(initialSet);
@@ -738,6 +771,11 @@ const App: React.FC = () => {
     initSession(level, size, true);
   };
 
+  const handleSpeechScriptChange = (script: SpeechScript) => {
+    setSpeechScript(script);
+    saveSpeechScript(script);
+  };
+
   const handleResetProgress = () => {
     if (
       !window.confirm(
@@ -902,15 +940,20 @@ const App: React.FC = () => {
 
   const playAudio = useCallback(async () => {
     const activeSentence =
-      historyIndex !== null ? history[historyIndex].kanji : sentence?.kanji;
+      historyIndex !== null ? history[historyIndex] : sentence;
     if (activeSentence) {
-      speak(activeSentence, isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE);
+      speak(
+        sentenceSpeech(activeSentence, speechScript),
+        isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE,
+      );
     }
-  }, [history, historyIndex, sentence, isSlowAudio, speak]);
+  }, [history, historyIndex, sentence, isSlowAudio, speak, speechScript]);
 
   const playMySentence = () => {
     if (selectedWords.length === 0) return;
-    const mySentence = selectedWords.map((w) => w.ja).join("");
+    const mySentence = selectedWords
+      .map((w) => wordSpeech(w, speechScript))
+      .join("");
     speak(mySentence, isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE);
   };
 
@@ -945,7 +988,7 @@ const App: React.FC = () => {
       setTimeout(
         () =>
           speak(
-            sentence.kanji,
+            sentenceSpeech(sentence, speechScript),
             isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE,
           ),
         400,
@@ -970,7 +1013,10 @@ const App: React.FC = () => {
     }
     setIsRevealed(true);
     setShowTranslation(true);
-    speak(sentence.kanji, isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE);
+    speak(
+      sentenceSpeech(sentence, speechScript),
+      isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE,
+    );
   };
 
   const handleWordClick = (
@@ -982,12 +1028,12 @@ const App: React.FC = () => {
 
     if (isCorrect) {
       // In correct state, clicking a word just speaks it
-      speak(chunk.ja, 0.75);
+      speak(wordSpeech(chunk, speechScript), 0.75);
       return;
     }
 
     if (fromBank && enableWordAudio) {
-      speak(chunk.ja, 0.75); // Slower for single words
+      speak(wordSpeech(chunk, speechScript), 0.75); // Slower for single words
     }
 
     if (fromBank) {
@@ -998,7 +1044,7 @@ const App: React.FC = () => {
     } else {
       // Removing a word: Speak it if Word Audio is on
       if (enableWordAudio) {
-        speak(chunk.ja, 0.75);
+        speak(wordSpeech(chunk, speechScript), 0.75);
       }
       const newSelected = selectedWords.filter((_, i) => i !== index);
       setSelectedWords(newSelected);
@@ -1124,7 +1170,7 @@ const App: React.FC = () => {
 
     // 1. Play Model
     speak(
-      displayedSentence!.kanji,
+      sentenceSpeech(displayedSentence!, speechScript),
       isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE,
     );
 
@@ -1312,6 +1358,12 @@ const App: React.FC = () => {
                     uses the browser default; online voices (marked “· online”)
                     fall back to a local voice such as Sayaka when you are
                     offline.
+                  </li>
+                  <li>
+                    <strong>Speak:</strong> <em>Kana</em> sends each sentence's
+                    verified reading to the voice, so a kanji cannot be misread
+                    (Sayaka says 涼 as りょう, for instance). <em>Kanji</em> sends
+                    the original text, which some voices phrase more naturally.
                   </li>
                   <li>
                     <strong>Dark Mode:</strong> Use the moon/sun button next to
@@ -1585,6 +1637,10 @@ const App: React.FC = () => {
               </button>
             </div>
             <VoicePicker voice={voice} />
+            <SpeechPicker
+              value={speechScript}
+              onChange={handleSpeechScriptChange}
+            />
             <SetSizePicker value={setSize} onChange={handleSetSizeChange} />
             <button
               onClick={() => {
@@ -1629,6 +1685,13 @@ const App: React.FC = () => {
         {/* Voice choice: set once, so it stays out of the way on phones. */}
         <div className="hidden items-center justify-end md:flex">
           <VoicePicker voice={voice} />
+        </div>
+
+        <div className="hidden items-center justify-end md:flex">
+          <SpeechPicker
+            value={speechScript}
+            onChange={handleSpeechScriptChange}
+          />
         </div>
 
         <div className="hidden items-center justify-end space-x-4 md:flex">
@@ -1985,7 +2048,7 @@ const App: React.FC = () => {
 
                           <button
                             onClick={() =>
-                              enableWordAudio && speak(chunk.ja, 0.75)
+                              enableWordAudio && speak(wordSpeech(chunk, speechScript), 0.75)
                             }
                             className="px-3 py-1.5 rounded-lg bg-green-50/50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/30 text-base font-medium text-green-700 dark:text-green-300 flex items-center transition-colors hover:bg-green-100/50 dark:hover:bg-green-500/20 cursor-pointer"
                           >
@@ -2035,7 +2098,7 @@ const App: React.FC = () => {
 
                           <button
                             onClick={() =>
-                              enableWordAudio && speak(chunk.ja, 0.75)
+                              enableWordAudio && speak(wordSpeech(chunk, speechScript), 0.75)
                             }
                             className="px-3 py-1.5 rounded-lg bg-violet-50/50 dark:bg-violet-500/10 border border-dashed border-violet-300 dark:border-violet-500/40 text-base font-medium text-violet-500 dark:text-violet-300 opacity-80 flex items-center transition-colors hover:bg-violet-100/50 dark:hover:bg-violet-500/20 hover:opacity-100 cursor-pointer"
                           >
@@ -2117,7 +2180,7 @@ const App: React.FC = () => {
                       <button
                         onClick={() =>
                           speak(
-                            displayedSentence.kanji,
+                            sentenceSpeech(displayedSentence, speechScript),
                             isSlowAudio ? SLOW_AUDIO_RATE : NORMAL_AUDIO_RATE,
                           )
                         }

@@ -2364,7 +2364,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "痛い", "furigana": "痛[いた]い", "en": "painful" },
       { "ja": "です", "furigana": "です", "en": "is" },
-      { "ja": "お腹", "furigana": "お腹[おなか]", "en": "stomach" },
+      { "ja": "お腹", "furigana": "お腹[なか]", "en": "stomach" },
       { "ja": "かゆい", "furigana": "かゆい", "en": "itchy" }
     ]
   },
