@@ -801,5 +801,414 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "難しい", "furigana": "難[むずか]しい", "en": "difficult" },
       { "ja": "見方", "furigana": "見方[みかた]", "en": "how to view" }
     ]
+  },
+  {
+    "kanji": "ここに入ってもいいですか",
+    "kana": "ここにはいってもいいですか",
+    "furigana": "ここに入[はい]ってもいいですか",
+    "translation": "May I come in?",
+    "pattern": "p12",
+    "wordBank": [
+      { "ja": "ここ", "furigana": "ここ", "en": "here" },
+      { "ja": "に", "furigana": "に", "en": "into" },
+      { "ja": "入って", "furigana": "入[はい]って", "en": "enter" },
+      { "ja": "も", "furigana": "も", "en": "even" },
+      { "ja": "いい", "furigana": "いい", "en": "okay" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "か", "furigana": "か", "en": "question particle" },
+      { "ja": "出て", "furigana": "出[で]て", "en": "leave" }
+    ]
+  },
+  {
+    "kanji": "この本を借りてもいいですか",
+    "kana": "このほんをかりてもいいですか",
+    "furigana": "この本[ほん]を借[か]りてもいいですか",
+    "translation": "May I borrow this book?",
+    "pattern": "p12",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "本", "furigana": "本[ほん]", "en": "book" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" },
+      { "ja": "も", "furigana": "も", "en": "even" },
+      { "ja": "いい", "furigana": "いい", "en": "okay" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "か", "furigana": "か", "en": "question particle" },
+      { "ja": "返して", "furigana": "返[かえ]して", "en": "return (something)" }
+    ]
+  },
+  {
+    "kanji": "ドアを開けてもいいですか",
+    "kana": "ドアをあけてもいいですか",
+    "furigana": "ドアを開[あ]けてもいいですか",
+    "translation": "May I open the door?",
+    "pattern": "p12",
+    "wordBank": [
+      { "ja": "ドア", "furigana": "ドア", "en": "door" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "開けて", "furigana": "開[あ]けて", "en": "open" },
+      { "ja": "も", "furigana": "も", "en": "even" },
+      { "ja": "いい", "furigana": "いい", "en": "okay" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "か", "furigana": "か", "en": "question particle" },
+      { "ja": "閉めて", "furigana": "閉[し]めて", "en": "close" }
+    ]
+  },
+  {
+    "kanji": "写真を見てもいいですか",
+    "kana": "しゃしんをみてもいいですか",
+    "furigana": "写真[しゃしん]を見[み]てもいいですか",
+    "translation": "May I look at the photograph?",
+    "pattern": "p12",
+    "wordBank": [
+      { "ja": "写真", "furigana": "写真[しゃしん]", "en": "photograph" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "見て", "furigana": "見[み]て", "en": "look" },
+      { "ja": "も", "furigana": "も", "en": "even" },
+      { "ja": "いい", "furigana": "いい", "en": "okay" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "か", "furigana": "か", "en": "question particle" },
+      { "ja": "読んで", "furigana": "読[よ]んで", "en": "read" }
+    ]
+  },
+  {
+    "kanji": "ここで待ってもいいですか",
+    "kana": "ここでまってもいいですか",
+    "furigana": "ここで待[ま]ってもいいですか",
+    "translation": "May I wait here?",
+    "pattern": "p12",
+    "wordBank": [
+      { "ja": "ここ", "furigana": "ここ", "en": "here" },
+      { "ja": "で", "furigana": "で", "en": "at" },
+      { "ja": "待って", "furigana": "待[ま]って", "en": "wait" },
+      { "ja": "も", "furigana": "も", "en": "even" },
+      { "ja": "いい", "furigana": "いい", "en": "okay" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "か", "furigana": "か", "en": "question particle" },
+      { "ja": "帰って", "furigana": "帰[かえ]って", "en": "go home" }
+    ]
+  },
+  {
+    "kanji": "ここで食べてはいけません",
+    "kana": "ここでたべてはいけません",
+    "furigana": "ここで食[た]べてはいけません",
+    "translation": "You must not eat here.",
+    "pattern": "p13",
+    "wordBank": [
+      { "ja": "ここ", "furigana": "ここ", "en": "here" },
+      { "ja": "で", "furigana": "で", "en": "at" },
+      { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "いけません", "furigana": "いけません", "en": "must not" },
+      { "ja": "飲んで", "furigana": "飲[の]んで", "en": "drink" }
+    ]
+  },
+  {
+    "kanji": "この水を飲んではいけません",
+    "kana": "このみずをのんではいけません",
+    "furigana": "この水[みず]を飲[の]んではいけません",
+    "translation": "You must not drink this water.",
+    "pattern": "p13",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "水", "furigana": "水[みず]", "en": "water" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "飲んで", "furigana": "飲[の]んで", "en": "drink" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "いけません", "furigana": "いけません", "en": "must not" },
+      { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" }
+    ]
+  },
+  {
+    "kanji": "教室で走ってはいけません",
+    "kana": "きょうしつではしってはいけません",
+    "furigana": "教室[きょうしつ]で走[はし]ってはいけません",
+    "translation": "You must not run in the classroom.",
+    "pattern": "p13",
+    "wordBank": [
+      { "ja": "教室", "furigana": "教室[きょうしつ]", "en": "classroom" },
+      { "ja": "で", "furigana": "で", "en": "in" },
+      { "ja": "走って", "furigana": "走[はし]って", "en": "run" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "いけません", "furigana": "いけません", "en": "must not" },
+      { "ja": "歩いて", "furigana": "歩[ある]いて", "en": "walk" }
+    ]
+  },
+  {
+    "kanji": "このボタンを押してはいけません",
+    "kana": "このボタンをおしてはいけません",
+    "furigana": "このボタンを押[お]してはいけません",
+    "translation": "You must not press this button.",
+    "pattern": "p13",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "ボタン", "furigana": "ボタン", "en": "button" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "押して", "furigana": "押[お]して", "en": "press" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "いけません", "furigana": "いけません", "en": "must not" },
+      { "ja": "回して", "furigana": "回[まわ]して", "en": "turn" }
+    ]
+  },
+  {
+    "kanji": "人の物を使ってはいけません",
+    "kana": "ひとのものをつかってはいけません",
+    "furigana": "人[ひと]の物[もの]を使[つか]ってはいけません",
+    "translation": "You must not use other people's things.",
+    "pattern": "p13",
+    "wordBank": [
+      { "ja": "人", "furigana": "人[ひと]", "en": "person" },
+      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "物", "furigana": "物[もの]", "en": "thing" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "使って", "furigana": "使[つか]って", "en": "use" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "いけません", "furigana": "いけません", "en": "must not" },
+      { "ja": "借りて", "furigana": "借[か]りて", "en": "borrow" }
+    ]
+  },
+  {
+    "kanji": "日本へ行ったことがあります",
+    "kana": "にほんへいったことがあります",
+    "furigana": "日本[にほん]へ行[い]ったことがあります",
+    "translation": "I have been to Japan.",
+    "pattern": "p14",
+    "wordBank": [
+      { "ja": "日本", "furigana": "日本[にほん]", "en": "Japan" },
+      { "ja": "へ", "furigana": "へ", "en": "to" },
+      { "ja": "行った", "furigana": "行[い]った", "en": "went" },
+      { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "あります", "furigana": "あります", "en": "there is" },
+      { "ja": "来た", "furigana": "来[き]た", "en": "came" }
+    ]
+  },
+  {
+    "kanji": "この料理を食べたことがあります",
+    "kana": "このりょうりをたべたことがあります",
+    "furigana": "この料理[りょうり]を食[た]べたことがあります",
+    "translation": "I have eaten this dish.",
+    "pattern": "p14",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "料理", "furigana": "料理[りょうり]", "en": "dish" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "食べた", "furigana": "食[た]べた", "en": "ate" },
+      { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "あります", "furigana": "あります", "en": "there is" },
+      { "ja": "作った", "furigana": "作[つく]った", "en": "made" }
+    ]
+  },
+  {
+    "kanji": "この映画を見たことがあります",
+    "kana": "このえいがをみたことがあります",
+    "furigana": "この映画[えいが]を見[み]たことがあります",
+    "translation": "I have seen this film.",
+    "pattern": "p14",
+    "wordBank": [
+      { "ja": "この", "furigana": "この", "en": "this" },
+      { "ja": "映画", "furigana": "映画[えいが]", "en": "film" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "見た", "furigana": "見[み]た", "en": "saw" },
+      { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "あります", "furigana": "あります", "en": "there is" },
+      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "heard" }
+    ]
+  },
+  {
+    "kanji": "一度も休んだことがありません",
+    "kana": "いちどもやすんだことがありません",
+    "furigana": "一度[いちど]も休[やす]んだことがありません",
+    "translation": "I have never taken a day off.",
+    "pattern": "p14",
+    "wordBank": [
+      { "ja": "一度", "furigana": "一度[いちど]", "en": "once" },
+      { "ja": "も", "furigana": "も", "en": "even" },
+      { "ja": "休んだ", "furigana": "休[やす]んだ", "en": "rested" },
+      { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "ありません", "furigana": "ありません", "en": "there is not" },
+      { "ja": "行った", "furigana": "行[い]った", "en": "went" }
+    ]
+  },
+  {
+    "kanji": "その話を聞いたことがあります",
+    "kana": "そのはなしをきいたことがあります",
+    "furigana": "その話[はなし]を聞[き]いたことがあります",
+    "translation": "I have heard that story.",
+    "pattern": "p14",
+    "wordBank": [
+      { "ja": "その", "furigana": "その", "en": "that" },
+      { "ja": "話", "furigana": "話[はなし]", "en": "story" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "heard" },
+      { "ja": "こと", "furigana": "こと", "en": "thing (nominalizer)" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "あります", "furigana": "あります", "en": "there is" },
+      { "ja": "読んだ", "furigana": "読[よ]んだ", "en": "read" }
+    ]
+  },
+  {
+    "kanji": "薬を飲んだほうがいいです",
+    "kana": "くすりをのんだほうがいいです",
+    "furigana": "薬[くすり]を飲[の]んだほうがいいです",
+    "translation": "You had better take your medicine.",
+    "pattern": "p15",
+    "wordBank": [
+      { "ja": "薬", "furigana": "薬[くすり]", "en": "medicine" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "飲んだ", "furigana": "飲[の]んだ", "en": "drank" },
+      { "ja": "ほう", "furigana": "ほう", "en": "side" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "いい", "furigana": "いい", "en": "good" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "食べた", "furigana": "食[た]べた", "en": "ate" }
+    ]
+  },
+  {
+    "kanji": "今日は早く帰ったほうがいいです",
+    "kana": "きょうははやくかえったほうがいいです",
+    "furigana": "今日[きょう]は早[はや]く帰[かえ]ったほうがいいです",
+    "translation": "You had better go home early today.",
+    "pattern": "p15",
+    "wordBank": [
+      { "ja": "今日", "furigana": "今日[きょう]", "en": "today" },
+      { "ja": "は", "furigana": "は", "en": "topic marker" },
+      { "ja": "早く", "furigana": "早[はや]く", "en": "early" },
+      { "ja": "帰った", "furigana": "帰[かえ]った", "en": "went home" },
+      { "ja": "ほう", "furigana": "ほう", "en": "side" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "いい", "furigana": "いい", "en": "good" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "行った", "furigana": "行[い]った", "en": "went" }
+    ]
+  },
+  {
+    "kanji": "もう少し待ったほうがいいです",
+    "kana": "もうすこしまったほうがいいです",
+    "furigana": "もう少[すこ]し待[ま]ったほうがいいです",
+    "translation": "You had better wait a little longer.",
+    "pattern": "p15",
+    "wordBank": [
+      { "ja": "もう", "furigana": "もう", "en": "more" },
+      { "ja": "少し", "furigana": "少[すこ]し", "en": "a little" },
+      { "ja": "待った", "furigana": "待[ま]った", "en": "waited" },
+      { "ja": "ほう", "furigana": "ほう", "en": "side" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "いい", "furigana": "いい", "en": "good" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "帰った", "furigana": "帰[かえ]った", "en": "went home" }
+    ]
+  },
+  {
+    "kanji": "先生に聞いたほうがいいです",
+    "kana": "せんせいにきいたほうがいいです",
+    "furigana": "先生[せんせい]に聞[き]いたほうがいいです",
+    "translation": "You had better ask the teacher.",
+    "pattern": "p15",
+    "wordBank": [
+      { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "聞いた", "furigana": "聞[き]いた", "en": "asked" },
+      { "ja": "ほう", "furigana": "ほう", "en": "side" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "いい", "furigana": "いい", "en": "good" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "話した", "furigana": "話[はな]した", "en": "talked" }
+    ]
+  },
+  {
+    "kanji": "その本を読んだほうがいいです",
+    "kana": "そのほんをよんだほうがいいです",
+    "furigana": "その本[ほん]を読[よ]んだほうがいいです",
+    "translation": "You had better read that book.",
+    "pattern": "p15",
+    "wordBank": [
+      { "ja": "その", "furigana": "その", "en": "that" },
+      { "ja": "本", "furigana": "本[ほん]", "en": "book" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "読んだ", "furigana": "読[よ]んだ", "en": "read" },
+      { "ja": "ほう", "furigana": "ほう", "en": "side" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "いい", "furigana": "いい", "en": "good" },
+      { "ja": "です", "furigana": "です", "en": "is" },
+      { "ja": "書いた", "furigana": "書[か]いた", "en": "wrote" }
+    ]
+  },
+  {
+    "kanji": "手を洗ってから食べます",
+    "kana": "てをあらってからたべます",
+    "furigana": "手[て]を洗[あら]ってから食[た]べます",
+    "translation": "I eat after washing my hands.",
+    "pattern": "p16",
+    "wordBank": [
+      { "ja": "手", "furigana": "手[て]", "en": "hand" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "洗って", "furigana": "洗[あら]って", "en": "wash" },
+      { "ja": "から", "furigana": "から", "en": "after" },
+      { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
+      { "ja": "飲みます", "furigana": "飲[の]みます", "en": "drink" }
+    ]
+  },
+  {
+    "kanji": "仕事が終わってから帰ります",
+    "kana": "しごとがおわってからかえります",
+    "furigana": "仕事[しごと]が終[お]わってから帰[かえ]ります",
+    "translation": "I go home after work finishes.",
+    "pattern": "p16",
+    "wordBank": [
+      { "ja": "仕事", "furigana": "仕事[しごと]", "en": "work" },
+      { "ja": "が", "furigana": "が", "en": "subject marker" },
+      { "ja": "終わって", "furigana": "終[お]わって", "en": "finish" },
+      { "ja": "から", "furigana": "から", "en": "after" },
+      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" },
+      { "ja": "始まって", "furigana": "始[はじ]まって", "en": "begin" }
+    ]
+  },
+  {
+    "kanji": "ご飯を食べてから出かけます",
+    "kana": "ごはんをたべてからでかけます",
+    "furigana": "ご飯[はん]を食[た]べてから出[で]かけます",
+    "translation": "I go out after eating a meal.",
+    "pattern": "p16",
+    "wordBank": [
+      { "ja": "ご飯", "furigana": "ご飯[はん]", "en": "meal" },
+      { "ja": "を", "furigana": "を", "en": "object marker" },
+      { "ja": "食べて", "furigana": "食[た]べて", "en": "eat" },
+      { "ja": "から", "furigana": "から", "en": "after" },
+      { "ja": "出かけます", "furigana": "出[で]かけます", "en": "go out" },
+      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" }
+    ]
+  },
+  {
+    "kanji": "家に帰ってから勉強します",
+    "kana": "いえにかえってからべんきょうします",
+    "furigana": "家[いえ]に帰[かえ]ってから勉強[べんきょう]します",
+    "translation": "I study after getting home.",
+    "pattern": "p16",
+    "wordBank": [
+      { "ja": "家", "furigana": "家[いえ]", "en": "house" },
+      { "ja": "に", "furigana": "に", "en": "to" },
+      { "ja": "帰って", "furigana": "帰[かえ]って", "en": "go home" },
+      { "ja": "から", "furigana": "から", "en": "after" },
+      { "ja": "勉強します", "furigana": "勉強[べんきょう]します", "en": "study" },
+      { "ja": "仕事", "furigana": "仕事[しごと]", "en": "work" }
+    ]
+  },
+  {
+    "kanji": "よく考えてから答えます",
+    "kana": "よくかんがえてからこたえます",
+    "furigana": "よく考[かんが]えてから答[こた]えます",
+    "translation": "I answer after thinking carefully.",
+    "pattern": "p16",
+    "wordBank": [
+      { "ja": "よく", "furigana": "よく", "en": "carefully" },
+      { "ja": "考えて", "furigana": "考[かんが]えて", "en": "think" },
+      { "ja": "から", "furigana": "から", "en": "after" },
+      { "ja": "答えます", "furigana": "答[こた]えます", "en": "answer" },
+      { "ja": "聞きます", "furigana": "聞[き]きます", "en": "ask" }
+    ]
   }
 ];
