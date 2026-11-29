@@ -619,14 +619,13 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
   },
   {
     "kanji": "新しい隣人はとても親切です",
-    "kana": "あたらしいとなりびとはとてもしんせつです",
-    "furigana": "新[あたら]しい隣人[となりびと]はとても親切[しんせつ]です",
+    "kana": "あたらしいりんじんはとてもしんせつです",
+    "furigana": "新[あたら]しい隣人[りんじん]はとても親切[しんせつ]です",
     "translation": "The new neighbor is very kind.",
     "wordBank": [
       { "ja": "新しい", "furigana": "新[あたら]しい", "en": "new" },
-      { "ja": "隣", "furigana": "隣[となり]", "en": "next door" },
+      { "ja": "隣人", "furigana": "隣人[りんじん]", "en": "neighbour" },
       { "ja": "の", "furigana": "の", "en": "of / 's" },
-      { "ja": "人", "furigana": "人[ひと]", "en": "person" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "とても", "furigana": "とても", "en": "very" },
       { "ja": "親切", "furigana": "親切[しんせつ]", "en": "kind" },
