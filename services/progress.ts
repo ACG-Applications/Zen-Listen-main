@@ -13,6 +13,8 @@ export interface SentenceProgress {
   misses: number;
   /** Times the sentence has been attempted. */
   seen: number;
+  /** Correct answers given with the readings peeked at. These do not advance the streak. */
+  assisted?: number;
   /** Epoch ms of the last correct recall; drives the review clock. */
   lastCorrectAt?: number;
 }
@@ -66,7 +68,26 @@ export function applyMiss(entry?: SentenceProgress): SentenceProgress {
     streak: 0,
     misses: (entry?.misses ?? 0) + 1,
     seen: (entry?.seen ?? 0) + 1,
+    ...(entry?.assisted ? { assisted: entry.assisted } : {}),
     lastCorrectAt: entry?.lastCorrectAt,
+  };
+}
+
+/**
+ * A correct answer given with the readings visible. It re-arms the review clock
+ * and keeps the sentence in the deck, but it does not advance the streak: the
+ * recall was partly a reading exercise, so mastery has not been demonstrated.
+ */
+export function applyAssisted(
+  entry?: SentenceProgress,
+  now: number = Date.now(),
+): SentenceProgress {
+  return {
+    streak: entry?.streak ?? 0,
+    misses: entry?.misses ?? 0,
+    seen: (entry?.seen ?? 0) + 1,
+    assisted: (entry?.assisted ?? 0) + 1,
+    lastCorrectAt: now,
   };
 }
 
@@ -108,6 +129,8 @@ export function stampMissingTimestamps(
 export interface LevelCounts {
   total: number;
   mastered: number;
+  /** Sentences answered correctly at least once with the readings visible. */
+  assisted: number;
 }
 
 export function countMastered(
@@ -116,10 +139,12 @@ export function countMastered(
   level: JLPTLevel,
 ): LevelCounts {
   let mastered = 0;
+  let assisted = 0;
   for (const sentence of bank) {
     if (isMastered(map, level, sentence.kanji)) mastered += 1;
+    else if ((progressFor(map, level, sentence.kanji)?.assisted ?? 0) > 0) assisted += 1;
   }
-  return { total: bank.length, mastered };
+  return { total: bank.length, mastered, assisted };
 }
 
 export function loadProgress(): ProgressMap {
@@ -156,6 +181,9 @@ export function parseProgress(value: unknown): ProgressMap {
         typeof entry.seen === "number" && entry.seen > 0
           ? Math.round(entry.seen)
           : 0,
+      ...(typeof entry.assisted === "number" && entry.assisted > 0
+        ? { assisted: Math.round(entry.assisted) }
+        : {}),
       ...(lastCorrectAt !== undefined ? { lastCorrectAt } : {}),
     };
   }
@@ -185,6 +213,9 @@ export function mergeProgress(
       streak: Math.max(existing.streak, entry.streak),
       misses: Math.max(existing.misses, entry.misses),
       seen: Math.max(existing.seen, entry.seen),
+      ...((existing.assisted ?? 0) > 0 || (entry.assisted ?? 0) > 0
+        ? { assisted: Math.max(existing.assisted ?? 0, entry.assisted ?? 0) }
+        : {}),
       ...(lastCorrectAt > 0 ? { lastCorrectAt } : {}),
     };
   }

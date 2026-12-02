@@ -503,6 +503,15 @@ const App: React.FC = () => {
   const [enableWordAudio, setEnableWordAudio] = useState(false);
   const [showEigo, setShowEigo] = useState(false);
   const [showWordFurigana, setShowWordFurigana] = useState(false);
+  /**
+   * Readings peeked at during the current attempt. Peeking is allowed, but it is
+   * a deliberate act with a price: a correct answer given while it is on is
+   * recorded as assisted and cannot advance the streak.
+   */
+  const [peeked, setPeeked] = useState(false);
+  /** True when at least one chunk in this sentence carries a reading to peek at. */
+  const hasReadings = !!sentence &&
+    (sentence.wordBank || []).some((c) => c.furigana.includes("["));
   const [showTranslation, setShowTranslation] = useState(false);
 
   const [selectedWords, setSelectedWords] = useState<WordChunk[]>([]);
@@ -571,6 +580,11 @@ const App: React.FC = () => {
       /* ignore */
     }
   }, [shadowOpen]);
+
+  // Every new sentence starts with its readings hidden again.
+  useEffect(() => {
+    setPeeked(false);
+  }, [sentence]);
 
   // Apply the theme class, persist the choice and keep the PWA/status-bar colour
   // in sync so the browser chrome matches the page.
@@ -995,7 +1009,11 @@ const App: React.FC = () => {
     if (joinedUserWords === cleanTarget) {
       // A correct recall advances the streak; once mastered the sentence leaves
       // the deck, otherwise it is re-queued a few places later.
-      const streak = recordProgress(level, sentence.kanji, "correct");
+      const streak = recordProgress(
+        level,
+        sentence.kanji,
+        peeked ? "assisted" : "correct",
+      );
       if (isReviewing) {
         // Reviewing only re-arms the sentence's clock; it is already mastered.
         setReviewDone((done) => done + 1);
@@ -1727,7 +1745,7 @@ const App: React.FC = () => {
           />
 
           <Toggle
-            label="Word Furigana"
+            label="Allow reading peek"
             checked={showWordFurigana}
             onChange={() => setShowWordFurigana(!showWordFurigana)}
           />
@@ -1968,7 +1986,7 @@ const App: React.FC = () => {
                     key={`selected-${idx}`}
                     chunk={chunk}
                     showEigo={showEigo}
-                    showWordFurigana={showWordFurigana}
+                    showWordFurigana={showWordFurigana && peeked}
                     onClick={() => handleWordClick(chunk, idx, false)}
                     variant={isCorrect ? "correct" : "selected"}
                   />
@@ -2052,13 +2070,27 @@ const App: React.FC = () => {
                   Show answer
                 </button>
 
+                {showWordFurigana && hasReadings && !isCorrect && !isRevealed && (
+                  <button
+                    onClick={() => setPeeked((on) => !on)}
+                    className={`text-[10px] font-bold tracking-[0.2em] uppercase transition-colors ${
+                      peeked
+                        ? "text-amber-600 dark:text-amber-400"
+                        : "text-gray-500 dark:text-muted hover:text-amber-600 dark:hover:text-amber-400"
+                    }`}
+                    title="Show the readings for this sentence — the answer will then be recorded as assisted"
+                  >
+                    {peeked ? "Readings on · assisted" : "Peek at readings"}
+                  </button>
+                )}
+
                 <div className="flex flex-wrap justify-center gap-3">
                   {availableWords.map((chunk, idx) => (
                     <WordBlock
                       key={`bank-${idx}`}
                       chunk={chunk}
                       showEigo={showEigo}
-                      showWordFurigana={showWordFurigana}
+                      showWordFurigana={showWordFurigana && peeked}
                       onClick={() => handleWordClick(chunk, idx, true)}
                       variant="available"
                     />
@@ -2081,6 +2113,12 @@ const App: React.FC = () => {
                     showFurigana={showFurigana}
                   />
                 </p>
+                {isCorrect && peeked && (
+                  <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                    Readings were on — recorded as assisted, so it will come back
+                    for a clean recall.
+                  </p>
+                )}
               </div>
 
               {/* --- NEW REVIEW WORD CHUNKS SECTION --- */}

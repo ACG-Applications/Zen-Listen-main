@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import type { JLPTLevel } from "../types";
 import {
+  applyAssisted,
   applyCorrect,
   applyMiss,
   loadProgress,
@@ -11,7 +12,12 @@ import {
   type ProgressMap,
 } from "../services/progress";
 
-export type AnswerOutcome = "correct" | "miss";
+/**
+ * "assisted" is a correct answer given with the readings peeked at: it keeps
+ * the sentence in the deck and re-arms the review clock, but it cannot advance
+ * the streak, so a crutch never shows up as mastery.
+ */
+export type AnswerOutcome = "correct" | "miss" | "assisted";
 
 /**
  * Per-sentence progress, persisted in localStorage.
@@ -35,7 +41,11 @@ export function useProgress() {
       const key = progressKey(level, kanji);
       const entry = mapRef.current[key];
       const nextEntry =
-        outcome === "correct" ? applyCorrect(entry) : applyMiss(entry);
+        outcome === "correct"
+          ? applyCorrect(entry)
+          : outcome === "assisted"
+            ? applyAssisted(entry)
+            : applyMiss(entry);
       const next = { ...mapRef.current, [key]: nextEntry };
       mapRef.current = next;
       setMap(next);
