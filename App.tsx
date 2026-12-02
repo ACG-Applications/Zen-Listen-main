@@ -284,6 +284,8 @@ const ProgressRail = ({
   solves,
   mastered,
   total,
+  assisted,
+  setAssisted,
   due,
   reviewing,
   onSave,
@@ -297,6 +299,10 @@ const ProgressRail = ({
   solves?: number;
   mastered: number;
   total: number;
+  /** Level sentences answered correctly with the readings visible. */
+  assisted: number;
+  /** Assisted answers given in the set being worked through now. */
+  setAssisted: number;
   due: number;
   reviewing: boolean;
   onSave: () => void;
@@ -305,7 +311,9 @@ const ProgressRail = ({
 }) => {
   if (setTotal === 0) return null;
   const pct = Math.round((setMastered / setTotal) * 100);
-  const summary = `${setMastered} of ${setTotal} in this ${label}, ${mastered} of ${total} ${level} mastered${due > 0 ? `, ${due} due for review` : ""}`;
+  const masteredPct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+  const assistedPct = total > 0 ? Math.round(((mastered + assisted) / total) * 100) : 0;
+  const summary = `${setMastered} of ${setTotal} in this ${label}, ${mastered} of ${total} ${level} mastered${assisted > 0 ? `, ${assisted} assisted` : ""}${due > 0 ? `, ${due} due for review` : ""}`;
   const action =
     "text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-black dark:text-muted dark:hover:text-ink";
   return (
@@ -326,14 +334,46 @@ const ProgressRail = ({
       <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.1em] tabular-nums text-gray-500 dark:text-muted">
         {setMastered}/{setTotal} {label}
       </span>
+      {setAssisted > 0 && (
+        <span
+          className="whitespace-nowrap text-[10px] tabular-nums text-amber-600 dark:text-amber-400"
+          title="Correct answers in this set given with the readings visible — they do not count as mastery"
+        >
+          {setAssisted} assisted
+        </span>
+      )}
       {solves !== undefined && (
         <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
           {solves} solves
         </span>
       )}
+
+      {/* Level bar: solid green is mastered, the amber band above it is
+          assisted — reached, but not yet earned cleanly. */}
+      <div
+        className="relative h-24 w-1.5 overflow-hidden rounded-full bg-line-2 dark:bg-white/10"
+        title={`${mastered} of ${total} ${level} mastered${assisted > 0 ? `, ${assisted} assisted` : ""}`}
+      >
+        <div
+          className="absolute inset-x-0 bottom-0 bg-amber-500/70 transition-[height] duration-700 dark:bg-amber-400/60"
+          style={{ height: `${assistedPct}%` }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 bg-green-500/80 transition-[height] duration-700 dark:bg-green-400/70"
+          style={{ height: `${masteredPct}%` }}
+        />
+      </div>
       <span className="whitespace-nowrap text-[10px] tabular-nums text-gray-500 dark:text-muted">
         {mastered}/{total} mastered
       </span>
+      {assisted > 0 && (
+        <span
+          className="whitespace-nowrap text-[10px] tabular-nums text-amber-600 dark:text-amber-400"
+          title="Answered correctly with the readings visible — they return for a clean recall"
+        >
+          {assisted} assisted
+        </span>
+      )}
 
       {!reviewing && due > 0 && (
         <button
@@ -509,6 +549,8 @@ const App: React.FC = () => {
    * recorded as assisted and cannot advance the streak.
    */
   const [peeked, setPeeked] = useState(false);
+  /** Assisted answers given in the set currently being worked through. */
+  const [sessionAssisted, setSessionAssisted] = useState(0);
   /** True when at least one chunk in this sentence carries a reading to peek at. */
   const hasReadings = !!sentence &&
     (sentence.wordBank || []).some((c) => c.furigana.includes("["));
@@ -709,6 +751,7 @@ const App: React.FC = () => {
       setRecording({});
       setShowTranslation(false);
       setIsSequencePlaying(false);
+      setSessionAssisted(0);
 
       try {
         const fullBank = await getBank(targetLevel);
@@ -1014,6 +1057,7 @@ const App: React.FC = () => {
         sentence.kanji,
         peeked ? "assisted" : "correct",
       );
+      if (peeked) setSessionAssisted((n) => n + 1);
       if (isReviewing) {
         // Reviewing only re-arms the sentence's clock; it is already mastered.
         setReviewDone((done) => done + 1);
@@ -1143,7 +1187,7 @@ const App: React.FC = () => {
     () =>
       bank && bank.level === level
         ? countMastered(bank.sentences, progressMap, level)
-        : { total: 0, mastered: 0 },
+        : { total: 0, mastered: 0, assisted: 0 },
     [bank, progressMap, level],
   );
   const levelComplete = counts.total > 0 && counts.mastered === counts.total;
@@ -1255,6 +1299,8 @@ const App: React.FC = () => {
         solves={isReviewing ? undefined : setCounts.solves}
         mastered={counts.mastered}
         total={counts.total}
+        assisted={counts.assisted}
+        setAssisted={sessionAssisted}
         due={dueCount}
         reviewing={isReviewing}
         onSave={handleSave}
@@ -1413,6 +1459,37 @@ const App: React.FC = () => {
                     on this device.
                   </li>
                 </ul>
+              </section>
+
+              <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">
+                  Readings and peeking
+                </h3>
+                <p>
+                  The chunk readings are <strong>hidden while you answer</strong>{" "}
+                  — otherwise the drill becomes transcription rather than
+                  listening. If you need them, <strong>Peek at readings</strong>{" "}
+                  (beside <em>Show answer</em>) turns them on for the sentence and
+                  marks the attempt <strong>assisted</strong>.
+                </p>
+                <p className="mt-2">
+                  An assisted answer still counts as correct: the sentence stays
+                  in the batch and its review clock restarts. What it cannot do is
+                  advance the streak, so a peeked answer never becomes a mastery
+                  tick. It returns for a clean pass instead.
+                </p>
+                <p className="mt-2">
+                  The rail shows both: solid green is mastered, the amber band
+                  above it is assisted but not yet clean. The line under it reads{" "}
+                  <em>142/200 mastered</em> with <em>9 assisted</em> beneath. That
+                  second number is the honest one — it is how much of your recall
+                  came with the readings on.
+                </p>
+                <p className="mt-2">
+                  <strong>Allow reading peek</strong> in the settings decides
+                  whether the peek control appears at all. With it off there is no
+                  crutch to reach for.
+                </p>
               </section>
 
               <section>
@@ -1816,6 +1893,16 @@ const App: React.FC = () => {
             </div>
             <p className="mt-1 text-center text-[10px] tabular-nums text-gray-500 dark:text-muted">
               {counts.mastered}/{counts.total} mastered · {level}
+              {counts.assisted > 0 && (
+                <span className="text-amber-600 dark:text-amber-400">
+                  {" "}· {counts.assisted} assisted
+                </span>
+              )}
+              {sessionAssisted > 0 && (
+                <span className="text-amber-600 dark:text-amber-400">
+                  {" "}· {sessionAssisted} this set
+                </span>
+              )}
             </p>
             {!isReviewing && dueCount > 0 && (
               <button
