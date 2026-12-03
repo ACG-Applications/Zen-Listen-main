@@ -48,6 +48,12 @@ export interface JapaneseSentence {
   /** Inline readings: each reading binds to the kanji run before its bracket. */
   furigana: string;
   translation: string;
+  /**
+   * Optional note for sentences whose chunk glosses do not add up to the
+   * translation — an idiom, or a word used in a non-literal sense. Shown under
+   * the English after a reveal. Keep it to one sentence: it is a key, not an essay.
+   */
+  nuance?: string;
   wordBank: WordChunk[];
   /** Optional pattern id (p1…p35) from data/patterns.json. */
   pattern?: string;

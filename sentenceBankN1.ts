@@ -104,6 +104,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれのはなしはもとより、かれのたいどにもはらがたった",
     "furigana": "彼[かれ]の話[はなし]はもとより、彼[かれ]の態度[たいど]にも腹[はら]が立[た]った",
     "translation": "Not to mention his words, I was also angry at his attitude.",
+    "nuance": "腹が立つ — literally: the stomach rises; an idiom meaning to get angry.",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "his" },
       { "ja": "の", "furigana": "の", "en": "of" },
@@ -115,9 +116,9 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "態度", "furigana": "態度[たいど]", "en": "attitude" },
       { "ja": "に", "furigana": "に", "en": "at" },
       { "ja": "も", "furigana": "も", "en": "also" },
-      { "ja": "腹", "furigana": "腹[はら]", "en": "anger" },
+      { "ja": "腹", "furigana": "腹[はら]", "en": "stomach, belly" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
-      { "ja": "立った", "furigana": "立[た]った", "en": "rose (got angry)" },
+      { "ja": "立った", "furigana": "立[た]った", "en": "stood up, rose" },
       { "ja": "だけでなく", "furigana": "だけでなく", "en": "not only " },
       { "ja": "喜んだ", "furigana": "喜[よろこ]んだ", "en": "was glad " }
     ]

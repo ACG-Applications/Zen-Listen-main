@@ -3638,14 +3638,15 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれのたいどにはらがたった",
     "furigana": "彼[かれ]の態度[たいど]に腹[はら]が立[た]った",
     "translation": "I got angry at his attitude.",
+    "nuance": "腹が立つ — literally: the stomach rises; an idiom meaning to get angry.",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "his" },
       { "ja": "の", "furigana": "の", "en": "possessive" },
       { "ja": "態度", "furigana": "態度[たいど]", "en": "Attitude" },
       { "ja": "に", "furigana": "に", "en": "at" },
-      { "ja": "腹", "furigana": "腹[はら]", "en": "anger" },
+      { "ja": "腹", "furigana": "腹[はら]", "en": "stomach, belly" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
-      { "ja": "立った", "furigana": "立[た]った", "en": "rose (got angry)" },
+      { "ja": "立った", "furigana": "立[た]った", "en": "stood up, rose" },
       { "ja": "を", "furigana": "を", "en": "object marker" },
       { "ja": "喜んだ", "furigana": "喜[よろこ]んだ", "en": "was glad" }
     ]

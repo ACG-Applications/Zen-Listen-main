@@ -2313,9 +2313,16 @@ const App: React.FC = () => {
                     Reveal English
                   </button>
                 ) : (
-                  <p className="text-xl text-gray-700 dark:text-body font-light tracking-wide animate-in fade-in duration-300">
-                    {displayedSentence.translation}
-                  </p>
+                  <>
+                    <p className="text-xl text-gray-700 dark:text-body font-light tracking-wide animate-in fade-in duration-300">
+                      {displayedSentence.translation}
+                    </p>
+                    {displayedSentence.nuance && (
+                      <p className="mt-2 max-w-lg text-center text-xs italic text-gray-500 dark:text-muted animate-in fade-in duration-300">
+                        {displayedSentence.nuance}
+                      </p>
+                    )}
+                  </>
                 )}
               </div>
             </div>
