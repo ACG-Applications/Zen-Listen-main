@@ -2389,12 +2389,19 @@ const App: React.FC = () => {
                     </div>
                   </div>
                 ) : !isViewingHistory && !showTranslation ? (
-                  <button
-                    onClick={() => setShowTranslation(true)}
-                    className="text-xs font-semibold tracking-[0.1em] text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors border-b border-line-2 hover:border-black dark:hover:border-ink pb-0.5"
-                  >
-                    Reveal English
-                  </button>
+                  <>
+                    {comprehensionOn && !compOptions && (
+                      <p className="mb-2 text-[10px] uppercase tracking-[0.15em] text-gray-400 dark:text-faint">
+                        No check for this sentence yet
+                      </p>
+                    )}
+                    <button
+                      onClick={() => setShowTranslation(true)}
+                      className="text-xs font-semibold tracking-[0.1em] text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors border-b border-line-2 hover:border-black dark:hover:border-ink pb-0.5"
+                    >
+                      Reveal English
+                    </button>
+                  </>
                 ) : (
                   <>
                     {compPick !== null && compOptions && !isViewingHistory && (

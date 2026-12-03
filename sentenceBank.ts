@@ -832,6 +832,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "となりのひとはまいばんおそくまでおきています",
     "furigana": "隣[となり]の人[ひと]は毎晩[まいばん]遅[おそ]くまで起[お]きています",
     "translation": "The neighbor stays up late every night.",
+    "distractors": ["The neighbor goes to bed early every night.", "My friend stays up late every night."],
     "wordBank": [
       { "ja": "隣", "furigana": "隣[となり]", "en": "Neighbor (next door)" },
       { "ja": "の", "furigana": "の", "en": "of / 's" },
@@ -850,6 +851,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "むすめはがっこうでともだちをまちます",
     "furigana": "娘[むすめ]は学校[がっこう]で友達[ともだち]を待[ま]ちます",
     "translation": "My daughter waits for her friend at school.",
+    "distractors": ["My daughter waits for her teacher at school.", "My son waits for his friend at school."],
     "pattern": "p2",
     "wordBank": [
       { "ja": "娘", "furigana": "娘[むすめ]", "en": "Daughter" },
@@ -868,6 +870,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "むすこはやきゅうがすきです",
     "furigana": "息子[むすこ]は野球[やきゅう]が好[す]きです",
     "translation": "My son likes baseball.",
+    "distractors": ["My son likes soccer.", "My daughter likes baseball."],
     "pattern": "p4",
     "wordBank": [
       { "ja": "息子", "furigana": "息子[むすこ]", "en": "son" },
@@ -885,6 +888,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "りょうしんはりょこうがだいすきです",
     "furigana": "両親[りょうしん]は旅行[りょこう]が大好[だいす]きです",
     "translation": "My parents love traveling.",
+    "distractors": ["My grandparents love traveling.", "My parents hate traveling."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "両親", "furigana": "両親[りょうしん]", "en": "Parents" },
@@ -902,6 +906,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あかちゃんがないているのをききました",
     "furigana": "赤[あか]ちゃんが泣[な]いているのを聞[き]きました",
     "translation": "I heard a baby crying.",
+    "distractors": ["I heard a baby laughing.", "I saw a baby crying."],
     "pattern": "p2",
     "wordBank": [
       { "ja": "赤ちゃん", "furigana": "赤[あか]ちゃん", "en": "Baby" },
@@ -919,6 +924,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはとてもまじめなにんげんです",
     "furigana": "彼[かれ]はとても真面目[まじめ]な人間[にんげん]です",
     "translation": "He is a very serious person.",
+    "distractors": ["He is not a very serious person.", "She is a very serious person."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "He" },
@@ -936,6 +942,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こどもたちはこうえんであそんでいます",
     "furigana": "子供[こども]たちは公園[こうえん]で遊[あそ]んでいます",
     "translation": "The children are playing in the park.",
+    "distractors": ["The children are playing at school.", "The adults are playing in the park."],
     "wordBank": [
       { "ja": "子供たち", "furigana": "子供[こども]たち", "en": "children" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -951,6 +958,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そぼはいつもえがおではなします",
     "furigana": "祖母[そぼ]はいつも笑顔[えがお]で話[はな]します",
     "translation": "My grandmother always speaks with a smile.",
+    "distractors": ["My grandmother sometimes speaks with a smile.", "My grandfather always speaks with a smile."],
     "wordBank": [
       { "ja": "祖母", "furigana": "祖母[そぼ]", "en": "Grandmother" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -967,6 +975,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あにはわたしよりせがたかいです",
     "furigana": "兄[あに]は私[わたし]より背[せ]が高[たか]いです",
     "translation": "My older brother is taller than me.",
+    "distractors": ["My older brother is shorter than me.", "My younger brother is taller than me."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "兄", "furigana": "兄[あに]", "en": "older brother" },
@@ -986,6 +995,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "えきはどこですか",
     "furigana": "駅[えき]はどこですか",
     "translation": "Where is the station?",
+    "distractors": ["Where is the school?", "Where is the post office?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "駅", "furigana": "駅[えき]", "en": "Station" },
@@ -1002,6 +1012,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "みぎにまがってちょくしんしてください",
     "furigana": "右[みぎ]に曲[ま]がって直進[ちょくしん]してください",
     "translation": "Turn right and go straight.",
+    "distractors": ["Turn left and go straight.", "Turn right and go back."],
     "pattern": "p11",
     "wordBank": [
       { "ja": "右", "furigana": "右[みぎ]", "en": "Right" },
@@ -1018,6 +1029,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こうさてんをわたってひだりです",
     "furigana": "交差点[こうさてん]を渡[わた]って左[ひだり]です",
     "translation": "Cross the intersection and it's on the left.",
+    "distractors": ["Cross the intersection and it's on the right.", "Cross the bridge and it's on the left."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "交差点", "furigana": "交差点[こうさてん]", "en": "Intersection" },
@@ -1034,6 +1046,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ぎんこうはスーパーのとなりにあります",
     "furigana": "銀行[ぎんこう]はスーパーの隣[となり]にあります",
     "translation": "The bank is next to the supermarket.",
+    "distractors": ["The bank is in front of the supermarket.", "The post office is next to the supermarket."],
     "wordBank": [
       { "ja": "銀行", "furigana": "銀行[ぎんこう]", "en": "Bank" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -1051,6 +1064,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "としょかんはがっこうのむかいです",
     "furigana": "図書館[としょかん]は学校[がっこう]の向[む]かいです",
     "translation": "The library is across from the school.",
+    "distractors": ["The library is next to the school.", "The library is across from the bank."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "図書館", "furigana": "図書館[としょかん]", "en": "Library" },
@@ -1068,6 +1082,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ゆうびんきょくはかどをまがったところにあります",
     "furigana": "郵便局[ゆうびんきょく]は角[かど]を曲[ま]がった所[ところ]にあります",
     "translation": "The post office is around the corner.",
+    "distractors": ["The post office is straight ahead.", "The hospital is around the corner."],
     "pattern": "p2",
     "wordBank": [
       { "ja": "郵便局", "furigana": "郵便局[ゆうびんきょく]", "en": "Post office" },
@@ -1087,6 +1102,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "バスていまであるいてごふんです",
     "furigana": "バス停[てい]まで歩[ある]いて五分[ごふん]です",
     "translation": "It's a five-minute walk to the bus stop.",
+    "distractors": ["It's a ten-minute walk to the bus stop.", "It's a five-minute walk to the station."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "バス停", "furigana": "バス停[てい]", "en": "Bus stop" },
@@ -1103,6 +1119,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しんかんせんはとうきょうからおおさかまでにじかんはんです",
     "furigana": "新幹線[しんかんせん]は東京[とうきょう]から大阪[おおさか]まで二時間半[にじかんはん]です",
     "translation": "The Shinkansen takes 2.5 hours from Tokyo to Osaka.",
+    "distractors": ["The Shinkansen takes 3.5 hours from Tokyo to Osaka.", "The airplane takes 2.5 hours from Tokyo to Osaka."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "新幹線", "furigana": "新幹線[しんかんせん]", "en": "Shinkansen" },
@@ -1122,6 +1139,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ちかてつにのってにえきです",
     "furigana": "地下鉄[ちかてつ]に乗[の]って二駅[にえき]です",
     "translation": "Take the subway for two stops.",
+    "distractors": ["Take the subway for three stops.", "Take the bus for two stops."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "地下鉄", "furigana": "地下鉄[ちかてつ]", "en": "Subway" },
@@ -1138,6 +1156,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ひこうきははやいですがすこしたかいです",
     "furigana": "飛行機[ひこうき]は速[はや]いですが少[すこ]し高[たか]いです",
     "translation": "The airplane is fast but a little expensive.",
+    "distractors": ["The airplane is slow but a little expensive.", "The airplane is fast and very cheap."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "飛行機", "furigana": "飛行機[ひこうき]", "en": "Airplane" },
@@ -1157,6 +1176,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "タクシーでいったほうがいいです",
     "furigana": "タクシーで行[い]った方[ほう]がいいです",
     "translation": "It's better to go by taxi.",
+    "distractors": ["It's better to go by bus.", "It's better not to go by taxi."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "タクシー", "furigana": "タクシー", "en": "Taxi" },
@@ -1175,6 +1195,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "じてんしゃでえきまでじゅっぷんです",
     "furigana": "自転車[じてんしゃ]で駅[えき]まで十分[じゅっぷん]です",
     "translation": "It's 10 minutes to the station by bicycle.",
+    "distractors": ["It's 10 minutes to the station on foot.", "It's 20 minutes to the station by bicycle."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "自転車", "furigana": "自転車[じてんしゃ]", "en": "Bicycle" },
@@ -1192,6 +1213,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "みちにまよいました",
     "furigana": "道[みち]に迷[まよ]いました",
     "translation": "I got lost.",
+    "distractors": ["I didn't get lost.", "My friend got lost."],
     "wordBank": [
       { "ja": "道", "furigana": "道[みち]", "en": "road" },
       { "ja": "に", "furigana": "に", "en": "in/at" },
@@ -1205,6 +1227,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ちずをみながらあるきます",
     "furigana": "地図[ちず]を見[み]ながら歩[ある]きます",
     "translation": "I walk while looking at the map.",
+    "distractors": ["I walk while listening to music.", "I walk without looking at the map."],
     "pattern": "p2",
     "wordBank": [
       { "ja": "地図", "furigana": "地図[ちず]", "en": "Map" },
@@ -1221,6 +1244,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かんばんがみえますか",
     "furigana": "看板[かんばん]が見[み]えますか",
     "translation": "Can you see the sign?",
+    "distractors": ["Can you see the mountain?", "Can you see the station?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "看板", "furigana": "看板[かんばん]", "en": "Sign" },
@@ -1236,6 +1260,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まっすぐいってください",
     "furigana": "まっすぐ行[い]ってください",
     "translation": "Please go straight.",
+    "distractors": ["Please turn right.", "Please stop here."],
     "pattern": "p11",
     "wordBank": [
       { "ja": "まっすぐ", "furigana": "まっすぐ", "en": "straight" },
@@ -1250,6 +1275,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ここでとまってください",
     "furigana": "ここで止[と]まってください",
     "translation": "Please stop here.",
+    "distractors": ["Please stop there.", "Please wait here."],
     "pattern": "p11",
     "wordBank": [
       { "ja": "ここ", "furigana": "ここ", "en": "here" },
@@ -1265,6 +1291,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "つぎのかどをひだりです",
     "furigana": "次[つぎ]の角[かど]を左[ひだり]です",
     "translation": "At the next corner, it's on the left.",
+    "distractors": ["At the next corner, it's on the right.", "At the second corner, it's on the left."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "次", "furigana": "次[つぎ]", "en": "Next" },
@@ -1282,6 +1309,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まわりにコンビニがありますか",
     "furigana": "まわりにコンビニがありますか",
     "translation": "Is there a convenience store around here?",
+    "distractors": ["Is there a supermarket around here?", "Is there a convenience store near the station?"],
     "pattern": "p3",
     "wordBank": [
       { "ja": "まわり", "furigana": "まわり", "en": "around" },
@@ -1299,6 +1327,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "とおくにやまがみえます",
     "furigana": "遠[とお]くに山[やま]が見[み]えます",
     "translation": "I can see mountains in the distance.",
+    "distractors": ["I can see the sea in the distance.", "I can see buildings in the distance."],
     "wordBank": [
       { "ja": "遠く", "furigana": "遠[とお]く", "en": "in the distance" },
       { "ja": "に", "furigana": "に", "en": "in (location)" },
@@ -1314,6 +1343,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "エレベーターでさんかいにあがります",
     "furigana": "エレベーターで三階[さんかい]に上[あ]がります",
     "translation": "Take the elevator up to the third floor.",
+    "distractors": ["Take the elevator up to the second floor.", "Take the stairs up to the third floor."],
     "wordBank": [
       { "ja": "エレベーター", "furigana": "エレベーター", "en": "Elevator" },
       { "ja": "で", "furigana": "で", "en": "by (means)" },
@@ -1329,6 +1359,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "でぐちはひだりがわです",
     "furigana": "出口[でぐち]は左側[ひだりがわ]です",
     "translation": "The exit is on the left side.",
+    "distractors": ["The exit is on the right side.", "The entrance is on the left side."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "出口", "furigana": "出口[でぐち]", "en": "Exit" },
@@ -1344,6 +1375,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いりぐちでまちあわせましょう",
     "furigana": "入口[いりぐち]で待[ま]ち合[あ]わせましょう",
     "translation": "Let's meet at the entrance.",
+    "distractors": ["Let's meet at the exit.", "Let's meet in front of the station."],
     "pattern": "p23",
     "wordBank": [
       { "ja": "入口", "furigana": "入口[いりぐち]", "en": "Entrance" },
@@ -1358,6 +1390,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ちゅうしゃじょうはたてもののうしろです",
     "furigana": "駐車場[ちゅうしゃじょう]は建物[たてもの]の後[うし]ろです",
     "translation": "The parking lot is behind the building.",
+    "distractors": ["The parking lot is in front of the building.", "The entrance is behind the building."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "駐車場", "furigana": "駐車場[ちゅうしゃじょう]", "en": "Parking lot" },
@@ -1375,6 +1408,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かいだんをあがってにかいです",
     "furigana": "階段[かいだん]を上[あ]がって二階[にかい]です",
     "translation": "Go up the stairs and it's the second floor.",
+    "distractors": ["Go up the stairs and it's the third floor.", "Take the elevator and it's the second floor."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "階段", "furigana": "階段[かいだん]", "en": "Stairs" },
@@ -1391,6 +1425,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いらっしゃいませ。なにをさがしていますか",
     "furigana": "いらっしゃいませ。何[なに]を探[さが]していますか",
     "translation": "Welcome. What are you looking for?",
+    "distractors": ["Welcome. What are you buying?", "Goodbye. What are you looking for?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "いらっしゃいませ。", "furigana": "いらっしゃいませ。", "en": "Welcome." },
@@ -1407,6 +1442,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このりんごはいっこいくらですか",
     "furigana": "このりんごは一個[いっこ]いくらですか",
     "translation": "How much is this apple?",
+    "distractors": ["How much are two apples?", "How much is this orange?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "This" },
@@ -1425,6 +1461,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "さんぼんでごひゃくえんです",
     "furigana": "三本[さんぼん]で五百円[ごひゃくえん]です",
     "translation": "Three bottles for 500 yen.",
+    "distractors": ["Three bottles for 300 yen.", "Two bottles for 500 yen."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "三本", "furigana": "三本[さんぼん]", "en": "Three bottles" },
@@ -1440,6 +1477,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "もっとやすいのはありませんか",
     "furigana": "もっと安[やす]いのはありませんか",
     "translation": "Don't you have something cheaper?",
+    "distractors": ["Don't you have something bigger?", "Is there anything more expensive?"],
     "pattern": "p24",
     "wordBank": [
       { "ja": "もっと", "furigana": "もっと", "en": "more" },
@@ -1457,6 +1495,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しちゃくしてもいいですか",
     "furigana": "試着[しちゃく]してもいいですか",
     "translation": "May I try this on (clothes)?",
+    "distractors": ["May I return this?", "May I buy this?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "試着して", "furigana": "試着[しちゃく]して", "en": "try on" },
@@ -1473,6 +1512,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "サイズがあいません",
     "furigana": "サイズが合[あ]いません",
     "translation": "The size doesn't fit.",
+    "distractors": ["The colour doesn't suit me.", "The size fits."],
     "wordBank": [
       { "ja": "サイズ", "furigana": "サイズ", "en": "Size" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
@@ -1486,6 +1526,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "クレジットカードはつかえますか",
     "furigana": "クレジットカードは使[つか]えますか",
     "translation": "Can I use a credit card?",
+    "distractors": ["Can I use cash?", "Is a credit card necessary?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "クレジットカード", "furigana": "クレジットカード", "en": "Credit card" },
@@ -1501,6 +1542,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "げんきんだけです",
     "furigana": "現金[げんきん]だけです",
     "translation": "Cash only.",
+    "distractors": ["Cash or card.", "Card only."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "現金", "furigana": "現金[げんきん]", "en": "Cash" },
@@ -1515,6 +1557,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ふくろはゆうりょうですか",
     "furigana": "袋[ふくろ]は有料[ゆうりょう]ですか",
     "translation": "Is there a fee for the bag?",
+    "distractors": ["Is the bag free?", "Is there a fee for delivery?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "袋", "furigana": "袋[ふくろ]", "en": "Bag" },
@@ -1531,6 +1574,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "レシートをください",
     "furigana": "レシートをください",
     "translation": "Please give me the receipt.",
+    "distractors": ["Please give me a bag.", "Do you need a receipt?"],
     "pattern": "p11",
     "wordBank": [
       { "ja": "レシート", "furigana": "レシート", "en": "Receipt" },
@@ -1545,6 +1589,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "すしがたべたいです",
     "furigana": "寿司[すし]が食[た]べたいです",
     "translation": "I want to eat sushi.",
+    "distractors": ["I don't want to eat sushi.", "I want to eat ramen."],
     "pattern": "p1",
     "wordBank": [
       { "ja": "寿司", "furigana": "寿司[すし]", "en": "Sushi" },
@@ -1560,6 +1605,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ラーメンにたまごをいれてください",
     "furigana": "ラーメンに卵[たまご]を入[い]れてください",
     "translation": "Please add an egg to the ramen.",
+    "distractors": ["Please add vegetables to the ramen.", "Please don't add an egg to the ramen."],
     "pattern": "p11",
     "wordBank": [
       { "ja": "ラーメン", "furigana": "ラーメン", "en": "ramen" },
@@ -1577,6 +1623,7 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このりょうりはなにがはいっていますか",
     "furigana": "この料理[りょうり]は何[なに]が入[はい]っていますか",
     "translation": "What does this dish contain?",
+    "distractors": ["How much is this dish?", "Does this dish contain meat?"],
     "pattern": "p10",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "This" },
