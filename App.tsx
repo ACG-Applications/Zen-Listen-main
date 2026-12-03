@@ -2670,7 +2670,7 @@ const App: React.FC = () => {
       </div>
       </div>
 
-      <footer className="mt-auto pt-8 text-[10px] text-gray-500 dark:text-muted opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full">
+      <footer className="mt-auto pt-8 text-[10px] text-gray-500 dark:text-muted opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full xl:pr-[23rem]">
         Base code by{" "}
         <a
           href="https://github.com/chrisloveliverpool-debug/Zen-Listen"
