@@ -6,6 +6,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはあしたのかいぎにしゅっせきするはずです",
     "furigana": "彼[かれ]は明日[あした]の会議[かいぎ]に出席[しゅっせき]するはずです",
     "translation": "He should attend tomorrow's meeting.",
+    "distractors": ["He should attend today's meeting.", "He shouldn't attend tomorrow's meeting."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "He" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -25,6 +26,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "てんきよほうによると、あしたはあめがふるらしいです",
     "furigana": "天気予報[てんきよほう]によると、明日[あした]は雨[あめ]が降[ふ]るらしいです",
     "translation": "According to the weather forecast, it seems it will rain tomorrow.",
+    "distractors": ["According to the weather forecast, it seems it will snow tomorrow.", "According to the news, it seems it will rain tomorrow."],
     "wordBank": [
       { "ja": "天気予報", "furigana": "天気予報[てんきよほう]", "en": "weather forecast" },
       { "ja": "に", "furigana": "に", "en": "according to" },
@@ -45,6 +47,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かのじょはまるでにんぎょうみたいにかわいいです",
     "furigana": "彼女[かのじょ]はまるで人形[にんぎょう]みたいに可愛[かわい]いです",
     "translation": "She is cute like a doll.",
+    "distractors": ["She is not cute at all.", "Her sister is cute like a doll."],
     "wordBank": [
       { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "She" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -62,6 +65,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このみせのラーメンはおいしいというひょうばんです",
     "furigana": "この店[みせ]のラーメンは美味[おい]しいという評判[ひょうばん]です",
     "translation": "This shop's ramen has a reputation for being delicious.",
+    "distractors": ["This shop's ramen has a reputation for being cheap.", "This shop's udon has a reputation for being delicious."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "店", "furigana": "店[みせ]", "en": "shop" },
@@ -81,6 +85,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いそげば、まだでんしゃにまにあうかもしれません",
     "furigana": "急[いそ]げば、まだ電車[でんしゃ]に間[ま]に合[あ]うかもしれません",
     "translation": "If we hurry, we might still make it in time for the train.",
+    "distractors": ["If we hurry, we might still miss the train.", "If we hurry, we might still make it in time for the bus."],
     "wordBank": [
       { "ja": "急げば", "furigana": "急[いそ]げば", "en": "if we hurry" },
       { "ja": "まだ", "furigana": "まだ", "en": "still" },
@@ -98,6 +103,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しゅうまつはどこかへでかけようとおもっています",
     "furigana": "週末[しゅうまつ]はどこかへ出[で]かけようと思[おも]っています",
     "translation": "I am thinking of going somewhere this weekend.",
+    "distractors": ["I am thinking of staying home this weekend.", "I am thinking of going somewhere next weekend."],
     "wordBank": [
       { "ja": "週末", "furigana": "週末[しゅうまつ]", "en": "weekend" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -115,6 +121,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれがいったことはほんとうかどうかわかりません",
     "furigana": "彼[かれ]が言[い]ったことは本当[ほんとう]かどうか分[わ]かりません",
     "translation": "I don't know whether what he said is true or not.",
+    "distractors": ["I know that what he said is true.", "I don't know whether what she said is true or not."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
@@ -133,6 +140,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "にほんごをべんきょうすればするほど、むずかしくなります",
     "furigana": "日本語[にほんご]を勉強[べんきょう]すればするほど、難[むずか]しくなります",
     "translation": "The more you study Japanese, the more difficult it becomes.",
+    "distractors": ["The more you study Japanese, the easier it becomes.", "The more you study Chinese, the more difficult it becomes."],
     "wordBank": [
       { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
       { "ja": "を", "furigana": "を", "en": "object marker" },
@@ -149,6 +157,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいにきいたら、このもんだいのこたえがわかりました",
     "furigana": "先生[せんせい]に聞[き]いたら、この問題[もんだい]の答[こた]えが分[わ]かりました",
     "translation": "When I asked the teacher, I understood the answer to this problem.",
+    "distractors": ["When I asked the teacher, I didn't understand the answer.", "When I asked my friend, I understood the answer."],
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
       { "ja": "に", "furigana": "に", "en": "to" },
@@ -168,6 +177,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まいにちうんどうしているのに、ぜんぜんやせません",
     "furigana": "毎日[まいにち]運動[うんどう]しているのに、全然[ぜんぜん]痩[や]せません",
     "translation": "Even though I exercise every day, I haven't lost weight at all.",
+    "distractors": ["Because I exercise every day, I have lost weight.", "Even though I exercise every week, I haven't lost weight at all."],
     "wordBank": [
       { "ja": "毎日", "furigana": "毎日[まいにち]", "en": "every day" },
       { "ja": "運動", "furigana": "運動[うんどう]", "en": "exercise" },
@@ -184,6 +194,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このかんじはなんとよむかしっていますか",
     "furigana": "この漢字[かんじ]は何[なん]と読[よ]むか知[し]っていますか",
     "translation": "Do you know how to read this kanji?",
+    "distractors": ["Do you know how to write this kanji?", "Do you know what this kanji means?"],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "漢字", "furigana": "漢字[かんじ]", "en": "kanji" },
@@ -203,6 +214,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはいそがしいふりをしていますが、ほんとうはひまです",
     "furigana": "彼[かれ]は忙[いそが]しいふりをしていますが、本当[ほんとう]は暇[ひま]です",
     "translation": "He pretends to be busy, but he is actually free.",
+    "distractors": ["He pretends to be busy, and he really is busy.", "He pretends to be free, but he is actually busy."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -223,6 +235,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめがふりそうなので、かさをもっていきます",
     "furigana": "雨[あめ]が降[ふ]りそうなので、傘[かさ]を持[も]って行[い]きます",
     "translation": "Since it looks like it's going to rain, I'll take an umbrella.",
+    "distractors": ["Since it looks like it's going to clear up, I'll take an umbrella.", "Since it looks like it's going to rain, I'll leave my umbrella."],
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
@@ -241,6 +254,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "たなかさんはらいげつけっこんするそうです",
     "furigana": "田中[たなか]さんは来月[らいげつ]結婚[けっこん]するそうです",
     "translation": "I heard that Mr. Tanaka is getting married next month.",
+    "distractors": ["I heard that Mr. Tanaka got married last month.", "I heard that Ms. Tanaka is getting married next month."],
     "wordBank": [
       { "ja": "田中さん", "furigana": "田中[たなか]さん", "en": "Mr. Tanaka" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -257,6 +271,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このしごとはわたしひとりではむりかもしれません",
     "furigana": "この仕事[しごと]は私[わたし]一人[ひとり]では無理[むり]かもしれません",
     "translation": "I might not be able to do this job alone.",
+    "distractors": ["I can definitely do this job alone.", "I might not be able to do this job with help."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "仕事", "furigana": "仕事[しごと]", "en": "job" },
@@ -276,6 +291,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こどものころからずっとこのまちにすんでいます",
     "furigana": "子供[こども]の頃[ころ]からずっとこの町[まち]に住[す]んでいます",
     "translation": "I have lived in this town since I was a child.",
+    "distractors": ["I have lived in this town since last year.", "I have lived in that town since I was a child."],
     "wordBank": [
       { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
       { "ja": "の", "furigana": "の", "en": "of" },
@@ -295,6 +311,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいはがくせいたちにさくぶんをかかせました",
     "furigana": "先生[せんせい]は学生[がくせい]たちに作文[さくぶん]を書[か]かせました",
     "translation": "The teacher made the students write an essay.",
+    "distractors": ["The teacher made the students read an essay.", "The students made the teacher write an essay."],
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -313,6 +330,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "さいふをぬすまれて、とてもこまっています",
     "furigana": "財布[さいふ]を盗[ぬす]まれて、とても困[こま]っています",
     "translation": "My wallet was stolen, and I'm in a lot of trouble.",
+    "distractors": ["I lost my wallet, and I'm in a lot of trouble.", "My bag was stolen, and I'm in a lot of trouble."],
     "wordBank": [
       { "ja": "財布", "furigana": "財布[さいふ]", "en": "wallet" },
       { "ja": "を", "furigana": "を", "en": "object marker" },
@@ -328,6 +346,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いそがしかったら、てつだってあげますよ",
     "furigana": "忙[いそが]しかったら、手伝[てつだ]ってあげますよ",
     "translation": "If you're busy, I'll help you.",
+    "distractors": ["If you're busy, I won't help you.", "If you're free, I'll help you."],
     "wordBank": [
       { "ja": "忙しかったら", "furigana": "忙[いそが]しかったら", "en": "if you're busy" },
       { "ja": "手伝って", "furigana": "手伝[てつだ]って", "en": "help" },
@@ -342,6 +361,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはおこっているようにみえます",
     "furigana": "彼[かれ]は怒[おこ]っているように見[み]えます",
     "translation": "He looks like he is angry.",
+    "distractors": ["He looks like he is happy.", "He doesn't look angry."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -357,6 +377,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このりょうりはみためはわるいですが、あじはいいです",
     "furigana": "この料理[りょうり]は見[み]た目[め]は悪[わる]いですが、味[あじ]はいいです",
     "translation": "This dish looks bad, but it tastes good.",
+    "distractors": ["This dish looks bad, and it tastes bad too.", "This dish looks good, but it tastes bad."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "料理", "furigana": "料理[りょうり]", "en": "dish" },
@@ -379,6 +400,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "どんなにつかれていても、はをみがいてからねます",
     "furigana": "どんなに疲[つか]れていても、歯[は]を磨[みが]いてから寝[ね]ます",
     "translation": "No matter how tired I am, I go to bed after brushing my teeth.",
+    "distractors": ["No matter how tired I am, I go to bed without brushing my teeth.", "No matter how busy I am, I go to bed after brushing my teeth."],
     "wordBank": [
       { "ja": "どんなに", "furigana": "どんなに", "en": "no matter how" },
       { "ja": "疲れていても", "furigana": "疲[つか]れていても", "en": "even if I am tired" },
@@ -396,6 +418,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まどをあけたままねてしまいました",
     "furigana": "窓[まど]を開[あ]けたまま寝[ね]てしまいました",
     "translation": "I fell asleep with the window open.",
+    "distractors": ["I fell asleep with the window closed.", "I fell asleep with the TV on."],
     "wordBank": [
       { "ja": "窓", "furigana": "窓[まど]", "en": "window" },
       { "ja": "を", "furigana": "を", "en": "object marker" },
@@ -411,6 +434,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こどもはははおやのそばからはなれません",
     "furigana": "子供[こども]は母親[ははおや]のそばから離[はな]れません",
     "translation": "The child won't leave his mother's side.",
+    "distractors": ["The child won't leave his father's side.", "The child left his mother's side."],
     "wordBank": [
       { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -428,6 +452,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このしょうせつはよめばよむほどおもしろいです",
     "furigana": "この小説[しょうせつ]は読[よ]めば読[よ]むほど面白[おもしろ]いです",
     "translation": "The more you read this novel, the more interesting it becomes.",
+    "distractors": ["The more you read this novel, the more boring it becomes.", "The more you read that novel, the more interesting it becomes."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "小説", "furigana": "小説[しょうせつ]", "en": "novel" },
@@ -445,6 +470,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはわたしのはなしをぜんぜんきいてくれません",
     "furigana": "彼[かれ]は私[わたし]の話[はなし]を全然[ぜんぜん]聞[き]いてくれません",
     "translation": "He doesn't listen to what I say at all.",
+    "distractors": ["He always listens to what I say.", "He doesn't listen to what she says at all."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -464,6 +490,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "じゅぎょうにおくれたので、せんせいにあやまりました",
     "furigana": "授業[じゅぎょう]に遅[おく]れたので、先生[せんせい]に謝[あやま]りました",
     "translation": "Since I was late for class, I apologized to the teacher.",
+    "distractors": ["Since I was late for class, I thanked the teacher.", "Since I was late for work, I apologized to the teacher."],
     "wordBank": [
       { "ja": "授業", "furigana": "授業[じゅぎょう]", "en": "class" },
       { "ja": "に", "furigana": "に", "en": "for" },
@@ -481,6 +508,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そのけんについては、まだなにもきまっていません",
     "furigana": "その件[けん]については、まだ何[なに]も決[き]まっていません",
     "translation": "Nothing has been decided about that matter yet.",
+    "distractors": ["Everything has already been decided about that matter.", "Nothing has been decided about this matter yet."],
     "wordBank": [
       { "ja": "その", "furigana": "その", "en": "that" },
       { "ja": "件", "furigana": "件[けん]", "en": "matter" },
@@ -498,6 +526,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめがふらないうちに、かいものにいきましょう",
     "furigana": "雨[あめ]が降[ふ]らないうちに、買[か]い物[もの]に行[い]きましょう",
     "translation": "Let's go shopping before it starts raining.",
+    "distractors": ["Let's go shopping after it starts raining.", "Let's go home before it starts raining."],
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
@@ -515,6 +544,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かのじょはりょうりだけでなく、そうじもじょうずです",
     "furigana": "彼女[かのじょ]は料理[りょうり]だけでなく、掃除[そうじ]も上手[じょうず]です",
     "translation": "She is good not only at cooking but also at cleaning.",
+    "distractors": ["She is good at cooking but not at cleaning.", "He is good not only at cooking but also at cleaning."],
     "wordBank": [
       { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "she" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -533,6 +563,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せっかくきたのだから、ゆっくりしていってください",
     "furigana": "せっかく来[き]たのだから、ゆっくりしていってください",
     "translation": "Since you came all this way, please take your time.",
+    "distractors": ["Since you came all this way, please go home soon.", "Since you are busy, please take your time."],
     "wordBank": [
       { "ja": "せっかく", "furigana": "せっかく", "en": "going to the trouble" },
       { "ja": "来た", "furigana": "来[き]た", "en": "came" },
@@ -551,6 +582,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "くすりをのんだら、ねつがさがりました",
     "furigana": "薬[くすり]を飲[の]んだら、熱[ねつ]が下[さ]がりました",
     "translation": "After taking the medicine, my fever went down.",
+    "distractors": ["After taking the medicine, my fever went up.", "After taking the medicine, my headache went away."],
     "wordBank": [
       { "ja": "薬", "furigana": "薬[くすり]", "en": "medicine" },
       { "ja": "を", "furigana": "を", "en": "object marker" },
@@ -567,6 +599,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あのせんせいはきびしいですが、とてもいいひとです",
     "furigana": "あの先生[せんせい]は厳[きび]しいですが、とてもいい人[ひと]です",
     "translation": "That teacher is strict, but a very good person.",
+    "distractors": ["That teacher is strict and a bad person.", "That teacher is not strict, but a very good person."],
     "wordBank": [
       { "ja": "あの", "furigana": "あの", "en": "that" },
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -587,6 +620,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはなにもいわないで、へやをでていきました",
     "furigana": "彼[かれ]は何[なに]も言[い]わないで、部屋[へや]を出[で]て行[い]きました",
     "translation": "He left the room without saying anything.",
+    "distractors": ["He left the room after saying something.", "She left the room without saying anything."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -605,6 +639,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このもんだいはむずかしすぎて、だれもとけません",
     "furigana": "この問題[もんだい]は難[むずか]しすぎて、誰[だれ]も解[と]けません",
     "translation": "This problem is too difficult, so no one can solve it.",
+    "distractors": ["This problem is too easy, so everyone can solve it.", "This problem is too difficult, but everyone can solve it."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "問題", "furigana": "問題[もんだい]", "en": "problem" },
@@ -621,6 +656,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "にほんではおじぎをするのがれいぎとされています",
     "furigana": "日本[にほん]ではお辞儀[じぎ]をするのが礼儀[れいぎ]とされています",
     "translation": "In Japan, bowing is considered good manners.",
+    "distractors": ["In Japan, bowing is considered rude.", "In America, bowing is considered good manners."],
     "wordBank": [
       { "ja": "日本", "furigana": "日本[にほん]", "en": "Japan" },
       { "ja": "では", "furigana": "では", "en": "in" },
@@ -641,6 +677,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "わたしはかれにうそをつかれて、とてもかなしかったです",
     "furigana": "私[わたし]は彼[かれ]に嘘[うそ]をつかれて、とても悲[かな]しかったです",
     "translation": "I was lied to by him, and I was very sad.",
+    "distractors": ["I lied to him, and I was very sad.", "I was lied to by him, and I was very angry."],
     "wordBank": [
       { "ja": "私", "furigana": "私[わたし]", "en": "I" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -661,6 +698,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そうじがめんどうなら、ロボットにやらせたらどうですか",
     "furigana": "掃除[そうじ]が面倒[めんどう]なら、ロボットにやらせたらどうですか",
     "translation": "If cleaning is a hassle, why don't you have a robot do it?",
+    "distractors": ["If cleaning is easy, why don't you have a robot do it?", "If cleaning is a hassle, why don't you do it yourself?"],
     "wordBank": [
       { "ja": "掃除", "furigana": "掃除[そうじ]", "en": "cleaning" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
@@ -681,6 +719,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはにほんごがはなせるだけでなく、ちゅうごくごもはなせます",
     "furigana": "彼[かれ]は日本語[にほんご]が話[はな]せるだけでなく、中国語[ちゅうごくご]も話[はな]せます",
     "translation": "He can speak not only Japanese but also Chinese.",
+    "distractors": ["He can speak Japanese but not Chinese.", "She can speak not only Japanese but also Chinese."],
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -700,6 +739,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "おかねがたりないので、すこしかしてもらえませんか",
     "furigana": "お金[かね]が足[た]りないので、少[すこ]し貸[か]してもらえませんか",
     "translation": "I don't have enough money, so could you lend me a little?",
+    "distractors": ["I have enough money, so could you lend me a little?", "I don't have enough money, so could you pay for me?"],
     "wordBank": [
       { "ja": "お金", "furigana": "お金[かね]", "en": "money" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
@@ -717,6 +757,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんぱいにそうだんしたら、いいアドバイスをもらいました",
     "furigana": "先輩[せんぱい]に相談[そうだん]したら、いいアドバイスをもらいました",
     "translation": "When I consulted my senior, I got good advice.",
+    "distractors": ["When I consulted my senior, I gave good advice.", "When I consulted my teacher, I got good advice."],
     "wordBank": [
       { "ja": "先輩", "furigana": "先輩[せんぱい]", "en": "senior" },
       { "ja": "に", "furigana": "に", "en": "to" },
@@ -734,6 +775,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かのじょはおこりっぽいですが、じつはやさしいです",
     "furigana": "彼女[かのじょ]は怒[おこ]りっぽいですが、実[じつ]は優[やさ]しいです",
     "translation": "She seems short-tempered, but actually she is kind.",
+    "distractors": ["She seems short-tempered, and actually she is unkind.", "He seems short-tempered, but actually he is kind."],
     "wordBank": [
       { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "she" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -752,6 +794,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このしごとをおわらせるには、あとふつかかかります",
     "furigana": "この仕事[しごと]を終[お]わらせるには、あと二日[ふつか]かかります",
     "translation": "It will take two more days to finish this job.",
+    "distractors": ["It will take one more day to finish this job.", "It will take two more days to start this job."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "仕事", "furigana": "仕事[しごと]", "en": "job" },
@@ -770,6 +813,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいのせつめいはわかりやすかったです",
     "furigana": "先生[せんせい]の説明[せつめい]は分[わ]かりやすかったです",
     "translation": "The teacher's explanation was easy to understand.",
+    "distractors": ["The teacher's explanation was hard to understand.", "The teacher's question was easy to understand."],
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
       { "ja": "の", "furigana": "の", "en": "of" },
@@ -786,6 +830,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "きょうははやくかえろうとおもったのに、ざんぎょうになりました",
     "furigana": "今日[きょう]は早[はや]く帰[かえ]ろうと思[おも]ったのに、残業[ざんぎょう]になりました",
     "translation": "Even though I thought I would go home early today, I ended up working overtime.",
+    "distractors": ["Because I thought I would go home early today, I ended up working overtime.", "Even though I thought I would go home late today, I ended up working overtime."],
     "wordBank": [
       { "ja": "今日", "furigana": "今日[きょう]", "en": "today" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -806,6 +851,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "はははわたしがだいがくにいくのをはんたいしています",
     "furigana": "母[はは]は私[わたし]が大学[だいがく]に行[い]くのを反対[はんたい]しています",
     "translation": "My mother is against me going to university.",
+    "distractors": ["My mother is in favour of me going to university.", "My father is against me going to university."],
     "wordBank": [
       { "ja": "母", "furigana": "母[はは]", "en": "mother" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
@@ -826,6 +872,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このカメラはかるくてもちやすいです",
     "furigana": "このカメラは軽[かる]くて持[も]ちやすいです",
     "translation": "This camera is light and easy to carry.",
+    "distractors": ["This camera is heavy and easy to carry.", "This camera is light but hard to carry."],
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
       { "ja": "カメラ", "furigana": "カメラ", "en": "camera" },
@@ -842,6 +889,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あのみせはいつもこんでいるので、よやくしたほうがいいです",
     "furigana": "あの店[みせ]はいつも込[こ]んでいるので、予約[よやく]したほうがいいです",
     "translation": "That restaurant is always crowded, so it's better to make a reservation.",
+    "distractors": ["That restaurant is always empty, so it's better to make a reservation.", "That restaurant is always crowded, so it's better not to make a reservation."],
     "wordBank": [
       { "ja": "あの", "furigana": "あの", "en": "that" },
       { "ja": "店", "furigana": "店[みせ]", "en": "restaurant" },
@@ -862,6 +910,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ケーキをぜんぶたべてしまいました",
     "furigana": "ケーキを全部[ぜんぶ]食[た]べてしまいました",
     "translation": "I ended up eating the whole cake.",
+    "distractors": ["I ended up eating half the cake.", "I saved the whole cake."],
     "pattern": "p18",
     "wordBank": [
       { "ja": "ケーキ", "furigana": "ケーキ", "en": "cake" },
@@ -878,6 +927,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "でんしゃにおくれてしまいました",
     "furigana": "電車[でんしゃ]に遅[おく]れてしまいました",
     "translation": "I ended up being late for the train.",
+    "distractors": ["I ended up being late for the bus.", "I caught the train in time."],
     "pattern": "p18",
     "wordBank": [
       { "ja": "電車", "furigana": "電車[でんしゃ]", "en": "train" },
@@ -893,6 +943,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しゅくだいをわすれてしまいました",
     "furigana": "宿題[しゅくだい]を忘[わす]れてしまいました",
     "translation": "I ended up forgetting my homework.",
+    "distractors": ["I ended up forgetting my textbook.", "I remembered my homework."],
     "pattern": "p18",
     "wordBank": [
       { "ja": "宿題", "furigana": "宿題[しゅくだい]", "en": "homework" },
@@ -908,6 +959,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "コーヒーをこぼしてしまいました",
     "furigana": "コーヒーをこぼしてしまいました",
     "translation": "I ended up spilling the coffee.",
+    "distractors": ["I ended up spilling the tea.", "I drank the coffee."],
     "pattern": "p18",
     "wordBank": [
       { "ja": "コーヒー", "furigana": "コーヒー", "en": "coffee" },
@@ -923,6 +975,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ともだちにいってしまいました",
     "furigana": "友達[ともだち]に言[い]ってしまいました",
     "translation": "I ended up telling my friend.",
+    "distractors": ["I ended up telling my teacher.", "I never told my friend."],
     "pattern": "p18",
     "wordBank": [
       { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
@@ -938,6 +991,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "すこしやすんだらどうですか",
     "furigana": "少[すこ]し休[やす]んだらどうですか",
     "translation": "How about resting a little?",
+    "distractors": ["How about working a little?", "How about going home?"],
     "pattern": "p22",
     "wordBank": [
       { "ja": "少し", "furigana": "少[すこ]し", "en": "a little" },
@@ -954,6 +1008,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいにきいたらどうですか",
     "furigana": "先生[せんせい]に聞[き]いたらどうですか",
     "translation": "How about asking the teacher?",
+    "distractors": ["How about asking your friend?", "How about not asking the teacher?"],
     "pattern": "p22",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -971,6 +1026,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "くすりをのんだらどうですか",
     "furigana": "薬[くすり]を飲[の]んだらどうですか",
     "translation": "How about taking some medicine?",
+    "distractors": ["How about not taking any medicine?", "How about seeing the doctor?"],
     "pattern": "p22",
     "wordBank": [
       { "ja": "薬", "furigana": "薬[くすり]", "en": "medicine" },
@@ -988,6 +1044,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "タクシーでいったらどうですか",
     "furigana": "タクシーで行[い]ったらどうですか",
     "translation": "How about going by taxi?",
+    "distractors": ["How about going by bus?", "How about walking?"],
     "pattern": "p22",
     "wordBank": [
       { "ja": "タクシー", "furigana": "タクシー", "en": "taxi" },
@@ -1005,6 +1062,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "もういちどはなしたらどうですか",
     "furigana": "もう一度[いちど]話[はな]したらどうですか",
     "translation": "How about talking to them once more?",
+    "distractors": ["How about talking to them tomorrow?", "How about not talking to them again?"],
     "pattern": "p22",
     "wordBank": [
       { "ja": "もう", "furigana": "もう", "en": "more" },
@@ -1022,6 +1080,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "わすれないようにメモします",
     "furigana": "忘[わす]れないようにメモします",
     "translation": "I make a note so that I don't forget.",
+    "distractors": ["I make a note so that I don't lose it.", "I forget to make a note."],
     "pattern": "p30",
     "wordBank": [
       { "ja": "忘れない", "furigana": "忘[わす]れない", "en": "not forget" },
@@ -1037,6 +1096,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "おくれないようにいえをはやくでます",
     "furigana": "遅[おく]れないように家[いえ]を早[はや]く出[で]ます",
     "translation": "I leave home early so as not to be late.",
+    "distractors": ["I leave home late so as not to be late.", "I leave home early so as to be late."],
     "pattern": "p30",
     "wordBank": [
       { "ja": "遅れない", "furigana": "遅[おく]れない", "en": "not be late" },
@@ -1054,6 +1114,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "みえるようにおおきくかきます",
     "furigana": "見[み]えるように大[おお]きく書[か]きます",
     "translation": "I write large so that it can be seen.",
+    "distractors": ["I write small so that it can be seen.", "I write large so that it can be read quickly."],
     "pattern": "p30",
     "wordBank": [
       { "ja": "見える", "furigana": "見[み]える", "en": "be visible" },
@@ -1069,6 +1130,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まにあうようにはやくでます",
     "furigana": "間[ま]に合[あ]うように早[はや]く出[で]ます",
     "translation": "I leave early so as to be in time.",
+    "distractors": ["I leave late so as to be in time.", "I leave early so as to be late."],
     "pattern": "p30",
     "wordBank": [
       { "ja": "間に", "furigana": "間[ま]に", "en": "in time" },
@@ -1085,6 +1147,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "にほんごがじょうずになるようにべんきょうします",
     "furigana": "日本語[にほんご]が上手[じょうず]になるように勉強[べんきょう]します",
     "translation": "I study so that my Japanese improves.",
+    "distractors": ["I study because my Japanese improved.", "I study so that my English improves."],
     "pattern": "p30",
     "wordBank": [
       { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
@@ -1103,6 +1166,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このもんだいはむずかしすぎます",
     "furigana": "この問題[もんだい]は難[むずか]しすぎます",
     "translation": "This problem is too difficult.",
+    "distractors": ["This problem is too easy.", "That problem is too difficult."],
     "pattern": "p31",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -1119,6 +1183,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "きのうはのみすぎました",
     "furigana": "昨日[きのう]は飲[の]みすぎました",
     "translation": "I drank too much yesterday.",
+    "distractors": ["I drank too little yesterday.", "I ate too much yesterday."],
     "pattern": "p31",
     "wordBank": [
       { "ja": "昨日", "furigana": "昨日[きのう]", "en": "yesterday" },
@@ -1134,6 +1199,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このふくはたかすぎます",
     "furigana": "この服[ふく]は高[たか]すぎます",
     "translation": "These clothes are too expensive.",
+    "distractors": ["These clothes are too cheap.", "Those clothes are too expensive."],
     "pattern": "p31",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -1150,6 +1216,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "たべすぎておなかがいたいです",
     "furigana": "食[た]べすぎてお腹[なか]が痛[いた]いです",
     "translation": "I ate too much and my stomach hurts.",
+    "distractors": ["I ate too little and my stomach hurts.", "I ate too much and my head hurts."],
     "pattern": "p31",
     "wordBank": [
       { "ja": "食べ", "furigana": "食[た]べ", "en": "eat" },
@@ -1167,6 +1234,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このほんはながすぎます",
     "furigana": "この本[ほん]は長[なが]すぎます",
     "translation": "This book is too long.",
+    "distractors": ["This book is too short.", "This film is too long."],
     "pattern": "p31",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -1183,6 +1251,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "さきにひるごはんをたべておきます",
     "furigana": "先[さき]に昼[ひる]ご飯[はん]を食[た]べておきます",
     "translation": "I'll eat lunch beforehand.",
+    "distractors": ["I'll eat lunch later.", "I'll eat dinner beforehand."],
     "pattern": "p32",
     "wordBank": [
       { "ja": "先", "furigana": "先[さき]", "en": "beforehand" },
@@ -1201,6 +1270,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まどをあけておきます",
     "furigana": "窓[まど]を開[あ]けておきます",
     "translation": "I'll leave the window open.",
+    "distractors": ["I'll leave the window closed.", "I'll leave the door open."],
     "pattern": "p32",
     "wordBank": [
       { "ja": "窓", "furigana": "窓[まど]", "en": "window" },
@@ -1216,6 +1286,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ホテルをよやくしておきます",
     "furigana": "ホテルを予約[よやく]しておきます",
     "translation": "I'll book the hotel in advance.",
+    "distractors": ["I'll book the hotel later.", "I'll book the flight in advance."],
     "pattern": "p32",
     "wordBank": [
       { "ja": "ホテル", "furigana": "ホテル", "en": "hotel" },
@@ -1232,6 +1303,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "でんきをけしておきます",
     "furigana": "電気[でんき]を消[け]しておきます",
     "translation": "I'll turn the light off.",
+    "distractors": ["I'll leave the light on.", "I'll turn the TV off."],
     "pattern": "p32",
     "wordBank": [
       { "ja": "電気", "furigana": "電気[でんき]", "en": "light" },
@@ -1247,6 +1319,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しりょうをじゅんびしておきます",
     "furigana": "資料[しりょう]を準備[じゅんび]しておきます",
     "translation": "I'll prepare the materials in advance.",
+    "distractors": ["I'll prepare the materials later.", "I'll read the materials in advance."],
     "pattern": "p32",
     "wordBank": [
       { "ja": "資料", "furigana": "資料[しりょう]", "en": "materials" },
@@ -1263,6 +1336,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まどがあけてあります",
     "furigana": "窓[まど]が開[あ]けてあります",
     "translation": "The window has been left open.",
+    "distractors": ["The window has been left closed.", "The door has been left open."],
     "pattern": "p33",
     "wordBank": [
       { "ja": "窓", "furigana": "窓[まど]", "en": "window" },
@@ -1278,6 +1352,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "テーブルにはながおいてあります",
     "furigana": "テーブルに花[はな]が置[お]いてあります",
     "translation": "There are flowers on the table.",
+    "distractors": ["There are flowers in the garden.", "There are books on the table."],
     "pattern": "p33",
     "wordBank": [
       { "ja": "テーブル", "furigana": "テーブル", "en": "table" },
@@ -1295,6 +1370,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "へやにつくえがおいてあります",
     "furigana": "部屋[へや]に机[つくえ]が置[お]いてあります",
     "translation": "There is a desk in the room.",
+    "distractors": ["There is a bed in the room.", "There is a desk in the office."],
     "pattern": "p33",
     "wordBank": [
       { "ja": "部屋", "furigana": "部屋[へや]", "en": "room" },
@@ -1312,6 +1388,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "れいぞうこにビールがいれてあります",
     "furigana": "冷蔵庫[れいぞうこ]にビールが入[い]れてあります",
     "translation": "There is beer in the fridge.",
+    "distractors": ["There is wine in the fridge.", "There is beer in the cupboard."],
     "pattern": "p33",
     "wordBank": [
       { "ja": "冷蔵庫", "furigana": "冷蔵庫[れいぞうこ]", "en": "fridge" },
@@ -1329,6 +1406,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こくばんにじがかいてあります",
     "furigana": "黒板[こくばん]に字[じ]が書[か]いてあります",
     "translation": "There is writing on the blackboard.",
+    "distractors": ["There is writing on the whiteboard.", "There is a picture on the blackboard."],
     "pattern": "p33",
     "wordBank": [
       { "ja": "黒板", "furigana": "黒板[こくばん]", "en": "blackboard" },
@@ -1346,6 +1424,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "じかんがあればいきます",
     "furigana": "時間[じかん]があれば行[い]きます",
     "translation": "If I have time, I'll go.",
+    "distractors": ["If I have time, I won't go.", "If I have money, I'll go."],
     "pattern": "p34",
     "wordBank": [
       { "ja": "時間", "furigana": "時間[じかん]", "en": "time" },
@@ -1361,6 +1440,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめがふればしあいはちゅうしです",
     "furigana": "雨[あめ]が降[ふ]れば試合[しあい]は中止[ちゅうし]です",
     "translation": "If it rains, the match is cancelled.",
+    "distractors": ["If it rains, the match will be held.", "If it snows, the match is cancelled."],
     "pattern": "p34",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -1379,6 +1459,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "やすければかいます",
     "furigana": "安[やす]ければ買[か]います",
     "translation": "If it is cheap, I'll buy it.",
+    "distractors": ["If it is expensive, I'll buy it.", "If it is cheap, I won't buy it."],
     "pattern": "p34",
     "wordBank": [
       { "ja": "安ければ", "furigana": "安[やす]ければ", "en": "if it is cheap" },
@@ -1392,6 +1473,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "わかればおしえてください",
     "furigana": "わかれば教[おし]えてください",
     "translation": "If you understand, please tell me.",
+    "distractors": ["If you don't understand, please tell me.", "If you understand, please write it down."],
     "pattern": "p34",
     "wordBank": [
       { "ja": "わかれば", "furigana": "わかれば", "en": "if you understand" },
@@ -1406,6 +1488,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "おかねがあればりょこうします",
     "furigana": "お金[かね]があれば旅行[りょこう]します",
     "translation": "If I had money, I would travel.",
+    "distractors": ["If I had money, I wouldn't travel.", "If I had time, I would travel."],
     "pattern": "p34",
     "wordBank": [
       { "ja": "お金", "furigana": "お金[かね]", "en": "money" },
@@ -1421,6 +1504,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あしたならだいじょうぶです",
     "furigana": "明日[あした]なら大丈夫[だいじょうぶ]です",
     "translation": "Tomorrow would be fine.",
+    "distractors": ["Today would be fine.", "Tomorrow would not be fine."],
     "pattern": "p35",
     "wordBank": [
       { "ja": "明日", "furigana": "明日[あした]", "en": "tomorrow" },
@@ -1436,6 +1520,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいならしっています",
     "furigana": "先生[せんせい]なら知[し]っています",
     "translation": "The teacher would know.",
+    "distractors": ["The student would know.", "The teacher wouldn't know."],
     "pattern": "p35",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -1451,6 +1536,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめならいきません",
     "furigana": "雨[あめ]なら行[い]きません",
     "translation": "If it rains, I won't go.",
+    "distractors": ["If it rains, I will go.", "If it is sunny, I won't go."],
     "pattern": "p35",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -1465,6 +1551,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "にくならたべます",
     "furigana": "肉[にく]なら食[た]べます",
     "translation": "If it is meat, I'll eat it.",
+    "distractors": ["If it is fish, I'll eat it.", "If it is meat, I won't eat it."],
     "pattern": "p35",
     "wordBank": [
       { "ja": "肉", "furigana": "肉[にく]", "en": "meat" },
@@ -1479,6 +1566,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "タクシーならはやいです",
     "furigana": "タクシーなら早[はや]いです",
     "translation": "By taxi it is quick.",
+    "distractors": ["By bus it is quick.", "By taxi it is slow."],
     "pattern": "p35",
     "wordBank": [
       { "ja": "タクシー", "furigana": "タクシー", "en": "taxi" },
@@ -1494,6 +1582,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ちいさいながらもたのしいいえです",
     "furigana": "小[ちい]さいながらも楽[たの]しい家[いえ]です",
     "translation": "It is a small but happy home.",
+    "distractors": ["It is a big but happy home.", "It is a small and unhappy home."],
     "pattern": "p36",
     "wordBank": [
       { "ja": "小さい", "furigana": "小[ちい]さい", "en": "small" },
@@ -1510,6 +1599,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "わかいながらもけいけんがあります",
     "furigana": "若[わか]いながらも経験[けいけん]があります",
     "translation": "Although young, he has experience.",
+    "distractors": ["Although old, he has experience.", "Although young, he has no experience."],
     "pattern": "p36",
     "wordBank": [
       { "ja": "若い", "furigana": "若[わか]い", "en": "young" },
@@ -1526,6 +1616,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かぞくのためにはたらいています",
     "furigana": "家族[かぞく]のために働[はたら]いています",
     "translation": "I work for my family.",
+    "distractors": ["I work for my company.", "I work with my family."],
     "pattern": "p37",
     "wordBank": [
       { "ja": "家族", "furigana": "家族[かぞく]", "en": "family" },
@@ -1543,6 +1634,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "びょうきのためにがっこうをやすみました",
     "furigana": "病気[びょうき]のために学校[がっこう]を休[やす]みました",
     "translation": "I was absent from school because of illness.",
+    "distractors": ["I was absent from work because of illness.", "I went to school despite illness."],
     "pattern": "p37",
     "wordBank": [
       { "ja": "病気", "furigana": "病気[びょうき]", "en": "illness" },
@@ -1561,6 +1653,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まいにちはやくねるようにしています",
     "furigana": "毎日[まいにち]早[はや]く寝[ね]るようにしています",
     "translation": "I try to go to bed early every day.",
+    "distractors": ["I try to go to bed late every day.", "I used to go to bed early every day."],
     "pattern": "p38",
     "wordBank": [
       { "ja": "毎日", "furigana": "毎日[まいにち]", "en": "every day" },
@@ -1578,6 +1671,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "やさいをたべるようにしてください",
     "furigana": "野菜[やさい]を食[た]べるようにしてください",
     "translation": "Please try to eat vegetables.",
+    "distractors": ["Please try to eat fruit.", "Please stop eating vegetables."],
     "pattern": "p38",
     "wordBank": [
       { "ja": "野菜", "furigana": "野菜[やさい]", "en": "vegetables" },
@@ -1595,6 +1689,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "らいげつひっこすことになりました",
     "furigana": "来月[らいげつ]引[ひ]っ越[こ]すことになりました",
     "translation": "It has been decided that we move next month.",
+    "distractors": ["It has been decided that we move next year.", "I have decided to move next month."],
     "pattern": "p39",
     "wordBank": [
       { "ja": "来月", "furigana": "来月[らいげつ]", "en": "next month" },
@@ -1611,6 +1706,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かいぎはさんじからおこなうことになりました",
     "furigana": "会議[かいぎ]は三時[さんじ]から行[おこな]うことになりました",
     "translation": "It has been decided that the meeting will run from three.",
+    "distractors": ["It has been decided that the meeting will run from four.", "It has been decided that the meeting will be cancelled."],
     "pattern": "p39",
     "wordBank": [
       { "ja": "会議", "furigana": "会議[かいぎ]", "en": "meeting" },
@@ -1630,6 +1726,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まいあさはしることにしました",
     "furigana": "毎朝[まいあさ]走[はし]ることにしました",
     "translation": "I have decided to run every morning.",
+    "distractors": ["I have decided to run every evening.", "It has been decided that I run every morning."],
     "pattern": "p40",
     "wordBank": [
       { "ja": "毎朝", "furigana": "毎朝[まいあさ]", "en": "every morning" },
@@ -1646,6 +1743,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ことしはにほんへいくことにしました",
     "furigana": "今年[ことし]は日本[にほん]へ行[い]くことにしました",
     "translation": "I have decided to go to Japan this year.",
+    "distractors": ["I have decided to go to Japan next year.", "I have decided not to go to Japan this year."],
     "pattern": "p40",
     "wordBank": [
       { "ja": "今年", "furigana": "今年[ことし]", "en": "this year" },
@@ -1665,6 +1763,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "やすいながらもおいしいです",
     "furigana": "安[やす]いながらも美味[おい]しいです",
     "translation": "It is cheap but delicious.",
+    "distractors": ["It is cheap and not delicious.", "It is expensive but delicious."],
     "pattern": "p36",
     "wordBank": [
       { "ja": "安い", "furigana": "安[やす]い", "en": "cheap" },
@@ -1680,6 +1779,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いそがしいながらもたのしくはたらいています",
     "furigana": "忙[いそが]しいながらも楽[たの]しく働[はたら]いています",
     "translation": "I am busy but enjoying my work.",
+    "distractors": ["I am busy and not enjoying my work.", "I am free but enjoying my work."],
     "pattern": "p36",
     "wordBank": [
       { "ja": "忙しい", "furigana": "忙[いそが]しい", "en": "busy" },
@@ -1696,6 +1796,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こどもながらもよくわかっています",
     "furigana": "子供[こども]ながらもよくわかっています",
     "translation": "Even as a child, he understands well.",
+    "distractors": ["Even as an adult, he understands well.", "Even as a child, he doesn't understand."],
     "pattern": "p36",
     "wordBank": [
       { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
@@ -1712,6 +1813,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "みじかいながらもたのしいりょこうでした",
     "furigana": "短[みじか]いながらも楽[たの]しい旅行[りょこう]でした",
     "translation": "It was a short but enjoyable trip.",
+    "distractors": ["It was a long but enjoyable trip.", "It was a short and boring trip."],
     "pattern": "p36",
     "wordBank": [
       { "ja": "短い", "furigana": "短[みじか]い", "en": "short" },
@@ -1728,6 +1830,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しけんのためにまいにちべんきょうしています",
     "furigana": "試験[しけん]のために毎日[まいにち]勉強[べんきょう]しています",
     "translation": "I study every day for the exam.",
+    "distractors": ["I study every day for work.", "I study every week for the exam."],
     "pattern": "p37",
     "wordBank": [
       { "ja": "試験", "furigana": "試験[しけん]", "en": "exam" },
@@ -1746,6 +1849,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "からだのためにやさいをたべます",
     "furigana": "体[からだ]のために野菜[やさい]を食[た]べます",
     "translation": "I eat vegetables for my health.",
+    "distractors": ["I eat vegetables for fun.", "I eat fruit for my health."],
     "pattern": "p37",
     "wordBank": [
       { "ja": "体", "furigana": "体[からだ]", "en": "body" },
@@ -1764,6 +1868,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かぞくのためにりょうりをつくります",
     "furigana": "家族[かぞく]のために料理[りょうり]を作[つく]ります",
     "translation": "I cook for my family.",
+    "distractors": ["I cook for my friends.", "I cook with my family."],
     "pattern": "p37",
     "wordBank": [
       { "ja": "家族", "furigana": "家族[かぞく]", "en": "family" },
@@ -1782,6 +1887,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しょうらいのためにちょきんしています",
     "furigana": "将来[しょうらい]のために貯金[ちょきん]しています",
     "translation": "I am saving for the future.",
+    "distractors": ["I am saving for a house.", "I am not saving for the future."],
     "pattern": "p37",
     "wordBank": [
       { "ja": "将来", "furigana": "将来[しょうらい]", "en": "future" },
@@ -1799,6 +1905,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まいにちうんどうするようにしています",
     "furigana": "毎日[まいにち]運動[うんどう]するようにしています",
     "translation": "I try to exercise every day.",
+    "distractors": ["I try to exercise every week.", "I gave up exercising every day."],
     "pattern": "p38",
     "wordBank": [
       { "ja": "毎日", "furigana": "毎日[まいにち]", "en": "every day" },
@@ -1815,6 +1922,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あまいものをたべないようにしています",
     "furigana": "甘[あま]いものを食[た]べないようにしています",
     "translation": "I try not to eat sweet things.",
+    "distractors": ["I try to eat sweet things.", "I try not to eat spicy things."],
     "pattern": "p38",
     "wordBank": [
       { "ja": "甘い", "furigana": "甘[あま]い", "en": "sweet" },
@@ -1833,6 +1941,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "じかんをまもるようにしてください",
     "furigana": "時間[じかん]を守[まも]るようにしてください",
     "translation": "Please make sure you are on time.",
+    "distractors": ["Please make sure you are late.", "Please make sure you finish on time."],
     "pattern": "p38",
     "wordBank": [
       { "ja": "時間", "furigana": "時間[じかん]", "en": "time" },
@@ -1850,6 +1959,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "わすれものをしないようにしてください",
     "furigana": "忘[わす]れ物[もの]をしないようにしてください",
     "translation": "Please try not to leave anything behind.",
+    "distractors": ["Please try to leave something behind.", "Please try not to forget your key."],
     "pattern": "p38",
     "wordBank": [
       { "ja": "忘れ物", "furigana": "忘[わす]れ物[もの]", "en": "forgotten item" },
@@ -1867,6 +1977,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "らいねんおおさかではたらくことになりました",
     "furigana": "来年[らいねん]大阪[おおさか]で働[はたら]くことになりました",
     "translation": "It has been decided that I will work in Osaka next year.",
+    "distractors": ["It has been decided that I will work in Tokyo next year.", "I have decided to work in Osaka next year."],
     "pattern": "p39",
     "wordBank": [
       { "ja": "来年", "furigana": "来年[らいねん]", "en": "next year" },
@@ -1885,6 +1996,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かいぎはらいしゅうにえんきすることになりました",
     "furigana": "会議[かいぎ]は来週[らいしゅう]に延期[えんき]することになりました",
     "translation": "It has been decided that the meeting is postponed to next week.",
+    "distractors": ["It has been decided that the meeting is brought forward to this week.", "It has been decided that the meeting is cancelled."],
     "pattern": "p39",
     "wordBank": [
       { "ja": "会議", "furigana": "会議[かいぎ]", "en": "meeting" },
@@ -1905,6 +2017,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "らいげつからよるのしごとをすることになりました",
     "furigana": "来月[らいげつ]から夜[よる]の仕事[しごと]をすることになりました",
     "translation": "It has been decided that I will do night work from next month.",
+    "distractors": ["It has been decided that I will do night work from next week.", "It has been decided that I will do day work from next month."],
     "pattern": "p39",
     "wordBank": [
       { "ja": "来月", "furigana": "来月[らいげつ]", "en": "next month" },
@@ -1926,6 +2039,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "クラスではっぴょうすることになりました",
     "furigana": "クラスで発表[はっぴょう]することになりました",
     "translation": "It has been decided that I will present to the class.",
+    "distractors": ["It has been decided that I will present to the teachers.", "It has been decided that someone else will present to the class."],
     "pattern": "p39",
     "wordBank": [
       { "ja": "クラス", "furigana": "クラス", "en": "class" },
@@ -1944,6 +2058,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "らいねんからにほんごをおしえることにしました",
     "furigana": "来年[らいねん]から日本語[にほんご]を教[おし]えることにしました",
     "translation": "I have decided to teach Japanese from next year.",
+    "distractors": ["I have decided to teach Japanese from this year.", "I have decided to learn Japanese from next year."],
     "pattern": "p40",
     "wordBank": [
       { "ja": "来年", "furigana": "来年[らいねん]", "en": "next year" },
@@ -1963,6 +2078,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "タバコをやめることにしました",
     "furigana": "タバコをやめることにしました",
     "translation": "I have decided to give up smoking.",
+    "distractors": ["I have decided to start smoking.", "I have decided to give up drinking."],
     "pattern": "p40",
     "wordBank": [
       { "ja": "タバコ", "furigana": "タバコ", "en": "cigarettes" },
@@ -1980,6 +2096,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "まいにちいちじかんあるくことにしました",
     "furigana": "毎日[まいにち]一時間[いちじかん]歩[ある]くことにしました",
     "translation": "I have decided to walk for an hour every day.",
+    "distractors": ["I have decided to walk for an hour every week.", "I have decided to run for an hour every day."],
     "pattern": "p40",
     "wordBank": [
       { "ja": "毎日", "furigana": "毎日[まいにち]", "en": "every day" },
@@ -1997,6 +2114,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しゅうまつはいえでやすむことにしました",
     "furigana": "週末[しゅうまつ]は家[いえ]で休[やす]むことにしました",
     "translation": "I have decided to rest at home this weekend.",
+    "distractors": ["I have decided to work at home this weekend.", "I have decided to rest at home next weekend."],
     "pattern": "p40",
     "wordBank": [
       { "ja": "週末", "furigana": "週末[しゅうまつ]", "en": "weekend" },
@@ -2016,6 +2134,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いまかえってきたばかりです",
     "furigana": "今[いま]帰[かえ]ってきたばかりです",
     "translation": "I have just got home.",
+    "distractors": ["I got home a long time ago.", "I have just left home."],
     "pattern": "p41",
     "wordBank": [
       { "ja": "今", "furigana": "今[いま]", "en": "now" },
@@ -2032,6 +2151,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ひるごはんをたべたばかりです",
     "furigana": "昼[ひる]ご飯[はん]を食[た]べたばかりです",
     "translation": "I have just eaten lunch.",
+    "distractors": ["I have just eaten breakfast.", "I haven't eaten lunch yet."],
     "pattern": "p41",
     "wordBank": [
       { "ja": "昼", "furigana": "昼[ひる]", "en": "noon" },
@@ -2049,6 +2169,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このくつはかったばかりです",
     "furigana": "この靴[くつ]は買[か]ったばかりです",
     "translation": "These shoes were just bought.",
+    "distractors": ["These shoes were bought long ago.", "This bag was just bought."],
     "pattern": "p41",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -2066,6 +2187,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはもんくばかりいっています",
     "furigana": "彼[かれ]は文句[もんく]ばかり言[い]っています",
     "translation": "He does nothing but complain.",
+    "distractors": ["He does nothing but laugh.", "She does nothing but complain."],
     "pattern": "p41",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2083,6 +2205,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "にほんりょうりばかりたべています",
     "furigana": "日本料理[にほんりょうり]ばかり食[た]べています",
     "translation": "I eat nothing but Japanese food.",
+    "distractors": ["I eat nothing but Chinese food.", "I eat Japanese food occasionally."],
     "pattern": "p41",
     "wordBank": [
       { "ja": "日本料理", "furigana": "日本料理[にほんりょうり]", "en": "Japanese food" },
@@ -2098,6 +2221,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "はじめたばかりなので、まだへたです",
     "furigana": "始[はじ]めたばかりなので、まだ下手[へた]です",
     "translation": "I have only just started, so I am still bad at it.",
+    "distractors": ["I started long ago, so I am still bad at it.", "I have only just started, so I am already good at it."],
     "pattern": "p41",
     "wordBank": [
       { "ja": "始めた", "furigana": "始[はじ]めた", "en": "started" },
@@ -2115,6 +2239,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いまからでかけるところです",
     "furigana": "今[いま]から出[で]かけるところです",
     "translation": "I am about to go out.",
+    "distractors": ["I have just come back.", "I am about to go to bed."],
     "pattern": "p42",
     "wordBank": [
       { "ja": "今", "furigana": "今[いま]", "en": "now" },
@@ -2131,6 +2256,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "いまごはんをたべているところです",
     "furigana": "今[いま]ご飯[はん]を食[た]べているところです",
     "translation": "I am in the middle of eating.",
+    "distractors": ["I have just finished eating.", "I am about to eat."],
     "pattern": "p42",
     "wordBank": [
       { "ja": "今", "furigana": "今[いま]", "en": "now" },
@@ -2149,6 +2275,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ちょうどかえってきたところです",
     "furigana": "ちょうど帰[かえ]ってきたところです",
     "translation": "I have just got back.",
+    "distractors": ["I am about to go out.", "I got back a long time ago."],
     "pattern": "p42",
     "wordBank": [
       { "ja": "ちょうど", "furigana": "ちょうど", "en": "just" },
@@ -2165,6 +2292,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "これからひるごはんをつくるところです",
     "furigana": "これから昼[ひる]ご飯[はん]を作[つく]るところです",
     "translation": "I am about to make lunch now.",
+    "distractors": ["I have just made lunch.", "I am in the middle of making lunch."],
     "pattern": "p42",
     "wordBank": [
       { "ja": "これから", "furigana": "これから", "en": "from now" },
@@ -2183,6 +2311,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かいぎはいまおわったところです",
     "furigana": "会議[かいぎ]は今[いま]終[お]わったところです",
     "translation": "The meeting has just finished.",
+    "distractors": ["The meeting is about to start.", "The meeting has been going on for a while."],
     "pattern": "p42",
     "wordBank": [
       { "ja": "会議", "furigana": "会議[かいぎ]", "en": "meeting" },
@@ -2200,6 +2329,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "えきについたところです",
     "furigana": "駅[えき]に着[つ]いたところです",
     "translation": "I have just arrived at the station.",
+    "distractors": ["I arrived at the station a long time ago.", "I have just left the station."],
     "pattern": "p42",
     "wordBank": [
       { "ja": "駅", "furigana": "駅[えき]", "en": "station" },
@@ -2216,6 +2346,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このケーキはおいしそうです",
     "furigana": "このケーキは美味[おい]しそうです",
     "translation": "This cake looks delicious.",
+    "distractors": ["This cake looks terrible.", "That cake looks delicious."],
     "pattern": "p43",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -2232,6 +2363,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめがふりそうです",
     "furigana": "雨[あめ]が降[ふ]りそうです",
     "translation": "It looks like it is going to rain.",
+    "distractors": ["It looks like it is going to snow.", "It doesn't look like it is going to rain."],
     "pattern": "p43",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -2247,6 +2379,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そのほんはむずかしそうです",
     "furigana": "その本[ほん]は難[むずか]しそうです",
     "translation": "That book looks difficult.",
+    "distractors": ["That book looks easy.", "This book looks difficult."],
     "pattern": "p43",
     "wordBank": [
       { "ja": "その", "furigana": "その", "en": "that" },
@@ -2263,6 +2396,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはげんきそうです",
     "furigana": "彼[かれ]は元気[げんき]そうです",
     "translation": "He looks well.",
+    "distractors": ["He looks ill.", "She looks well."],
     "pattern": "p43",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2278,6 +2412,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このりょうりはからそうです",
     "furigana": "この料理[りょうり]は辛[から]そうです",
     "translation": "This dish looks spicy.",
+    "distractors": ["This dish looks sweet.", "That dish looks spicy."],
     "pattern": "p43",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -2294,6 +2429,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かのじょはうれしそうです",
     "furigana": "彼女[かのじょ]は嬉[うれ]しそうです",
     "translation": "She looks happy.",
+    "distractors": ["She looks sad.", "He looks happy."],
     "pattern": "p43",
     "wordBank": [
       { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "she" },
@@ -2309,6 +2445,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あしたはあめらしいです",
     "furigana": "明日[あした]は雨[あめ]らしいです",
     "translation": "Apparently it will rain tomorrow.",
+    "distractors": ["Apparently it will snow tomorrow.", "Apparently it will rain today."],
     "pattern": "p44",
     "wordBank": [
       { "ja": "明日", "furigana": "明日[あした]", "en": "tomorrow" },
@@ -2325,6 +2462,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはこないらしいです",
     "furigana": "彼[かれ]は来[こ]ないらしいです",
     "translation": "Apparently he is not coming.",
+    "distractors": ["Apparently he is coming.", "Apparently she is not coming."],
     "pattern": "p44",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2341,6 +2479,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このみせはにんきらしいです",
     "furigana": "この店[みせ]は人気[にんき]らしいです",
     "translation": "Apparently this shop is popular.",
+    "distractors": ["Apparently this shop is unpopular.", "Apparently that shop is popular."],
     "pattern": "p44",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -2358,6 +2497,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "たなかさんはびょうきらしいです",
     "furigana": "田中[たなか]さんは病気[びょうき]らしいです",
     "translation": "Apparently Mr Tanaka is ill.",
+    "distractors": ["Apparently Mr Tanaka is well.", "Apparently Ms Tanaka is ill."],
     "pattern": "p44",
     "wordBank": [
       { "ja": "田中", "furigana": "田中[たなか]", "en": "Tanaka" },
@@ -2375,6 +2515,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そのはなしはほんとうらしいです",
     "furigana": "その話[はなし]は本当[ほんとう]らしいです",
     "translation": "Apparently that story is true.",
+    "distractors": ["Apparently that story is false.", "Apparently this story is true."],
     "pattern": "p44",
     "wordBank": [
       { "ja": "その", "furigana": "その", "en": "that" },
@@ -2392,6 +2533,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "みちがこんでいるらしいです",
     "furigana": "道[みち]が混[こ]んでいるらしいです",
     "translation": "Apparently the roads are crowded.",
+    "distractors": ["Apparently the roads are empty.", "Apparently the trains are crowded."],
     "pattern": "p44",
     "wordBank": [
       { "ja": "道", "furigana": "道[みち]", "en": "road" },
@@ -2409,6 +2551,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "これはケーキみたいです",
     "furigana": "これはケーキみたいです",
     "translation": "This is like a cake.",
+    "distractors": ["This is like bread.", "That is like a cake."],
     "pattern": "p45",
     "wordBank": [
       { "ja": "これ", "furigana": "これ", "en": "this" },
@@ -2425,6 +2568,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれはこどもみたいです",
     "furigana": "彼[かれ]は子供[こども]みたいです",
     "translation": "He is like a child.",
+    "distractors": ["He is like an adult.", "She is like a child."],
     "pattern": "p45",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2441,6 +2585,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめみたいです",
     "furigana": "雨[あめ]みたいです",
     "translation": "It looks like rain.",
+    "distractors": ["It looks like snow.", "It looks like sunshine."],
     "pattern": "p45",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -2455,6 +2600,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ゆめみたいです",
     "furigana": "夢[ゆめ]みたいです",
     "translation": "It is like a dream.",
+    "distractors": ["It is like a nightmare.", "It is reality."],
     "pattern": "p45",
     "wordBank": [
       { "ja": "夢", "furigana": "夢[ゆめ]", "en": "dream" },
@@ -2469,6 +2615,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "だれかきたみたいです",
     "furigana": "誰[だれ]か来[き]たみたいです",
     "translation": "It looks like someone has come.",
+    "distractors": ["It looks like someone has left.", "It looks like nobody has come."],
     "pattern": "p45",
     "wordBank": [
       { "ja": "誰か", "furigana": "誰[だれ]か", "en": "someone" },
@@ -2484,6 +2631,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このみせはやすいみたいです",
     "furigana": "この店[みせ]は安[やす]いみたいです",
     "translation": "This shop seems cheap.",
+    "distractors": ["This shop seems expensive.", "That shop seems cheap."],
     "pattern": "p45",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -2501,6 +2649,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれがそんなことをするはずがない",
     "furigana": "彼[かれ]がそんなことをするはずがない",
     "translation": "He would never do such a thing.",
+    "distractors": ["He would probably do such a thing.", "She would never do such a thing."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2521,6 +2670,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こんなにやすいはずがない",
     "furigana": "こんなに安[やす]いはずがない",
     "translation": "It cannot be this cheap.",
+    "distractors": ["It must be this cheap.", "It cannot be this expensive."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "こんなに", "furigana": "こんなに", "en": "this much" },
@@ -2537,6 +2687,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かのじょがうそをつくはずがない",
     "furigana": "彼女[かのじょ]がうそをつくはずがない",
     "translation": "She would not tell a lie.",
+    "distractors": ["She would probably tell a lie.", "He would not tell a lie."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "she" },
@@ -2556,6 +2707,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あしたまでにおわるはずがない",
     "furigana": "明日[あした]までに終[お]わるはずがない",
     "translation": "It cannot be finished by tomorrow.",
+    "distractors": ["It must be finished by tomorrow.", "It cannot be finished by today."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "明日", "furigana": "明日[あした]", "en": "tomorrow" },
@@ -2574,6 +2726,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そんなにはやくくるはずがない",
     "furigana": "そんなに早[はや]く来[く]るはずがない",
     "translation": "He cannot be coming that early.",
+    "distractors": ["He is probably coming that early.", "He cannot be coming that late."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "そんなに", "furigana": "そんなに", "en": "that much" },
@@ -2591,6 +2744,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このもんだいがわかるはずがない",
     "furigana": "この問題[もんだい]がわかるはずがない",
     "translation": "There is no way he understands this problem.",
+    "distractors": ["There is no way he misunderstands this problem.", "There is no way she understands this problem."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -2609,6 +2763,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "だからさむいわけです",
     "furigana": "だから寒[さむ]いわけです",
     "translation": "That is why it is cold.",
+    "distractors": ["That is why it is warm.", "That is why it is raining."],
     "pattern": "p47",
     "wordBank": [
       { "ja": "だから", "furigana": "だから", "en": "therefore" },
@@ -2624,6 +2779,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれがおこるわけです",
     "furigana": "彼[かれ]が怒[おこ]るわけです",
     "translation": "No wonder he is angry.",
+    "distractors": ["No wonder he is happy.", "No wonder she is angry."],
     "pattern": "p47",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2640,6 +2796,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そういうわけできょうはやすみます",
     "furigana": "そういうわけで今日[きょう]は休[やす]みます",
     "translation": "That is why I am resting today.",
+    "distractors": ["That is why I am working today.", "That is why I am resting tomorrow."],
     "pattern": "p47",
     "wordBank": [
       { "ja": "そういう", "furigana": "そういう", "en": "that kind of" },
@@ -2657,6 +2814,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "じゅうねんもすんでいたわけですか",
     "furigana": "十年[じゅうねん]も住[す]んでいたわけですか",
     "translation": "So you lived there for ten years.",
+    "distractors": ["So you lived there for one year.", "So you worked there for ten years."],
     "pattern": "p47",
     "wordBank": [
       { "ja": "十年", "furigana": "十年[じゅうねん]", "en": "ten years" },
@@ -2675,6 +2833,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "でんきがけえているわけです",
     "furigana": "電気[でんき]が消[け]えているわけです",
     "translation": "No wonder the lights are off.",
+    "distractors": ["No wonder the lights are on.", "No wonder the TV is off."],
     "pattern": "p47",
     "wordBank": [
       { "ja": "電気", "furigana": "電気[でんき]", "en": "light" },
@@ -2692,6 +2851,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "しらなかったわけです",
     "furigana": "知[し]らなかったわけです",
     "translation": "So that is why you did not know.",
+    "distractors": ["So that is why you knew.", "So that is why I did not know."],
     "pattern": "p47",
     "wordBank": [
       { "ja": "知らなかった", "furigana": "知[し]らなかった", "en": "did not know" },
@@ -2706,6 +2866,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいのおかげでごうかくしました",
     "furigana": "先生[せんせい]のおかげで合格[ごうかく]しました",
     "translation": "Thanks to my teacher, I passed.",
+    "distractors": ["Because of my teacher, I failed.", "Thanks to my friend, I passed."],
     "pattern": "p48",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -2723,6 +2884,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "くすりのおかげでげんきになりました",
     "furigana": "薬[くすり]のおかげで元気[げんき]になりました",
     "translation": "Thanks to the medicine, I got well.",
+    "distractors": ["Because of the medicine, I got worse.", "Thanks to the rest, I got well."],
     "pattern": "p48",
     "wordBank": [
       { "ja": "薬", "furigana": "薬[くすり]", "en": "medicine" },
@@ -2741,6 +2903,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ともだちのおかげでたのしかったです",
     "furigana": "友達[ともだち]のおかげで楽[たの]しかったです",
     "translation": "Thanks to my friends, it was fun.",
+    "distractors": ["Because of my friends, it was boring.", "Thanks to my family, it was fun."],
     "pattern": "p48",
     "wordBank": [
       { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
@@ -2758,6 +2921,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "てんきのおかげできもちがいいです",
     "furigana": "天気[てんき]のおかげで気持[きも]ちがいいです",
     "translation": "Thanks to the weather, I feel good.",
+    "distractors": ["Because of the weather, I feel bad.", "Thanks to the food, I feel good."],
     "pattern": "p48",
     "wordBank": [
       { "ja": "天気", "furigana": "天気[てんき]", "en": "weather" },
@@ -2777,6 +2941,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かぞくのおかげでせいかつできます",
     "furigana": "家族[かぞく]のおかげで生活[せいかつ]できます",
     "translation": "Thanks to my family, I can live.",
+    "distractors": ["Thanks to my work, I can live.", "Because of my family, I cannot live."],
     "pattern": "p48",
     "wordBank": [
       { "ja": "家族", "furigana": "家族[かぞく]", "en": "family" },
@@ -2794,6 +2959,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あなたのおかげでまにあいました",
     "furigana": "あなたのおかげで間[ま]に合[あ]いました",
     "translation": "Thanks to you, I was in time.",
+    "distractors": ["Because of you, I was late.", "Thanks to my friend, I was in time."],
     "pattern": "p48",
     "wordBank": [
       { "ja": "あなた", "furigana": "あなた", "en": "you" },
@@ -2811,6 +2977,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめのせいでしあいがちゅうしになりました",
     "furigana": "雨[あめ]のせいで試合[しあい]が中止[ちゅうし]になりました",
     "translation": "Because of the rain, the match was cancelled.",
+    "distractors": ["Thanks to the rain, the match was cancelled.", "Because of the rain, the match was held."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -2831,6 +2998,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ねぼうしたせいででんしゃにおくれました",
     "furigana": "寝坊[ねぼう]したせいで電車[でんしゃ]に遅[おく]れました",
     "translation": "Because I overslept, I was late for the train.",
+    "distractors": ["Because I overslept, I caught the train.", "Because I stayed up late, I was late for the train."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "寝坊", "furigana": "寝坊[ねぼう]", "en": "oversleeping" },
@@ -2849,6 +3017,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれのせいでしごとがふえました",
     "furigana": "彼[かれ]のせいで仕事[しごと]が増[ふ]えました",
     "translation": "Because of him, my work increased.",
+    "distractors": ["Thanks to him, my work increased.", "Because of him, my work decreased."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -2867,6 +3036,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かぜのせいであたまがいたいです",
     "furigana": "かぜのせいで頭[あたま]が痛[いた]いです",
     "translation": "Because of my cold, my head hurts.",
+    "distractors": ["Because of my cold, my stomach hurts.", "Thanks to my cold, my head hurts."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "かぜ", "furigana": "かぜ", "en": "cold" },
@@ -2886,6 +3056,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "わたしのせいでみんながまっています",
     "furigana": "私[わたし]のせいでみんなが待[ま]っています",
     "translation": "Because of me, everyone is waiting.",
+    "distractors": ["Thanks to me, everyone is waiting.", "Because of me, everyone has left."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "私", "furigana": "私[わたし]", "en": "I" },
@@ -2905,6 +3076,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "たいふうのせいでがっこうがやすみです",
     "furigana": "台風[たいふう]のせいで学校[がっこう]が休[やす]みです",
     "translation": "Because of the typhoon, school is closed.",
+    "distractors": ["Because of the typhoon, school is open.", "Because of the rain, school is closed."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "台風", "furigana": "台風[たいふう]", "en": "typhoon" },
@@ -2924,6 +3096,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "はやくきてほしいです",
     "furigana": "早[はや]く来[き]てほしいです",
     "translation": "I want you to come early.",
+    "distractors": ["I want you to come late.", "I don't want you to come."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "早く", "furigana": "早[はや]く", "en": "early" },
@@ -2939,6 +3112,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "もうすこししずかにしてほしいです",
     "furigana": "もう少[すこ]し静[しず]かにしてほしいです",
     "translation": "I want you to be a little quieter.",
+    "distractors": ["I want you to be a little louder.", "I want them to be a little quieter."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "もう", "furigana": "もう", "en": "more" },
@@ -2957,6 +3131,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ともだちにもっとにほんごをおしえてほしいです",
     "furigana": "友達[ともだち]にもっと日本語[にほんご]を教[おし]えてほしいです",
     "translation": "I want my friend to teach me more Japanese.",
+    "distractors": ["I want my friend to teach me more English.", "I want to teach my friend more Japanese."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "友達", "furigana": "友達[ともだち]", "en": "friend" },
@@ -2976,6 +3151,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいにせつめいしてほしいです",
     "furigana": "先生[せんせい]に説明[せつめい]してほしいです",
     "translation": "I want the teacher to explain.",
+    "distractors": ["I want the student to explain.", "I don't want the teacher to explain."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -2993,6 +3169,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ははにりょうりをつくってほしいです",
     "furigana": "母[はは]に料理[りょうり]を作[つく]ってほしいです",
     "translation": "I want my mother to cook for me.",
+    "distractors": ["I want to cook for my mother.", "I want my father to cook for me."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "母", "furigana": "母[はは]", "en": "mother" },
@@ -3011,6 +3188,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "だれかにてつだってほしいです",
     "furigana": "誰[だれ]かに手伝[てつだ]ってほしいです",
     "translation": "I want someone to help me.",
+    "distractors": ["I want to help someone.", "I don't want anyone to help me."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "誰か", "furigana": "誰[だれ]か", "en": "someone" },
@@ -3027,6 +3205,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "これからもにほんごをべんきょうしていきます",
     "furigana": "これからも日本語[にほんご]を勉強[べんきょう]していきます",
     "translation": "I will keep studying Japanese from now on.",
+    "distractors": ["I will stop studying Japanese from now on.", "I will keep studying Chinese from now on."],
     "pattern": "p51",
     "wordBank": [
       { "ja": "これから", "furigana": "これから", "en": "from now on" },
@@ -3045,6 +3224,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "だんだんさむくなってきました",
     "furigana": "だんだん寒[さむ]くなってきました",
     "translation": "It has gradually become colder.",
+    "distractors": ["It has gradually become warmer.", "It has suddenly become colder."],
     "pattern": "p51",
     "wordBank": [
       { "ja": "だんだん", "furigana": "だんだん", "en": "gradually" },
@@ -3060,6 +3240,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "にほんごがわかってきました",
     "furigana": "日本語[にほんご]がわかってきました",
     "translation": "I am starting to understand Japanese.",
+    "distractors": ["I am starting to forget Japanese.", "I am starting to understand Chinese."],
     "pattern": "p51",
     "wordBank": [
       { "ja": "日本語", "furigana": "日本語[にほんご]", "en": "Japanese" },
@@ -3075,6 +3256,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "これからもっといそがしくなっていくでしょう",
     "furigana": "これからもっと忙[いそが]しくなっていくでしょう",
     "translation": "It will become busier from now on.",
+    "distractors": ["It will become less busy from now on.", "It will become busier next year."],
     "pattern": "p51",
     "wordBank": [
       { "ja": "これから", "furigana": "これから", "en": "from now on" },
@@ -3092,6 +3274,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "おなかがすいてきました",
     "furigana": "お腹[なか]が空[す]いてきました",
     "translation": "I am getting hungry.",
+    "distractors": ["I am getting thirsty.", "I am getting full."],
     "pattern": "p51",
     "wordBank": [
       { "ja": "お腹", "furigana": "お腹[なか]", "en": "stomach" },
@@ -3107,6 +3290,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめがふってきました",
     "furigana": "雨[あめ]が降[ふ]ってきました",
     "translation": "It has started to rain.",
+    "distractors": ["It has started to snow.", "It has stopped raining."],
     "pattern": "p51",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -3122,6 +3306,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいにほめられました",
     "furigana": "先生[せんせい]にほめられました",
     "translation": "I was praised by my teacher.",
+    "distractors": ["I was scolded by my teacher.", "I praised my teacher."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -3136,6 +3321,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "おとうとにケーキをたべられました",
     "furigana": "弟[おとうと]にケーキを食[た]べられました",
     "translation": "My little brother ate my cake on me.",
+    "distractors": ["I ate my little brother's cake.", "My little brother ate my pudding."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "弟", "furigana": "弟[おとうと]", "en": "little brother" },
@@ -3152,6 +3338,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "あめにふられました",
     "furigana": "雨[あめ]に降[ふ]られました",
     "translation": "I got rained on.",
+    "distractors": ["I got snowed on.", "I avoided the rain."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "雨", "furigana": "雨[あめ]", "en": "rain" },
@@ -3166,6 +3353,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "このほんはたくさんのひとによまれています",
     "furigana": "この本[ほん]はたくさんの人[ひと]に読[よ]まれています",
     "translation": "This book is read by many people.",
+    "distractors": ["This book is read by few people.", "This magazine is read by many people."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "この", "furigana": "この", "en": "this" },
@@ -3185,6 +3373,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "えきでさいふをぬすまれました",
     "furigana": "駅[えき]で財布[さいふ]を盗[ぬす]まれました",
     "translation": "My wallet was stolen at the station.",
+    "distractors": ["My wallet was stolen at the airport.", "My bag was stolen at the station."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "駅", "furigana": "駅[えき]", "en": "station" },
@@ -3201,6 +3390,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かれにわらわれました",
     "furigana": "彼[かれ]に笑[わら]われました",
     "translation": "I was laughed at by him.",
+    "distractors": ["I laughed at him.", "I was praised by him."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "彼", "furigana": "彼[かれ]", "en": "he" },
@@ -3215,6 +3405,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "はははわたしにやさいをたべさせました",
     "furigana": "母[はは]は私[わたし]に野菜[やさい]を食[た]べさせました",
     "translation": "My mother made me eat vegetables.",
+    "distractors": ["My mother let me eat vegetables.", "My mother made me eat fruit."],
     "pattern": "p53",
     "wordBank": [
       { "ja": "母", "furigana": "母[はは]", "en": "mother" },
@@ -3233,6 +3424,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいはがくせいにほんをよませました",
     "furigana": "先生[せんせい]は学生[がくせい]に本[ほん]を読[よ]ませました",
     "translation": "The teacher made the students read the book.",
+    "distractors": ["The teacher let the students read the book.", "The teacher made the students write a book."],
     "pattern": "p53",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -3251,6 +3443,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ちちはおとうとをかいものにいかせました",
     "furigana": "父[ちち]は弟[おとうと]を買[か]い物[もの]に行[い]かせました",
     "translation": "My father sent my brother shopping.",
+    "distractors": ["My father went shopping with my brother.", "My father sent me shopping."],
     "pattern": "p53",
     "wordBank": [
       { "ja": "父", "furigana": "父[ちち]", "en": "father" },
@@ -3269,6 +3462,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "ぶちょうはわたしをまたせました",
     "furigana": "部長[ぶちょう]は私[わたし]を待[ま]たせました",
     "translation": "The manager kept me waiting.",
+    "distractors": ["The manager waited for me.", "The manager kept him waiting."],
     "pattern": "p53",
     "wordBank": [
       { "ja": "部長", "furigana": "部長[ぶちょう]", "en": "manager" },
@@ -3285,6 +3479,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "こどもをあそばせました",
     "furigana": "子供[こども]を遊[あそ]ばせました",
     "translation": "I let my child play.",
+    "distractors": ["I made my child play.", "I let my child study."],
     "pattern": "p53",
     "wordBank": [
       { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
@@ -3299,6 +3494,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいはわたしににほんごをはなさせました",
     "furigana": "先生[せんせい]は私[わたし]に日本語[にほんご]を話[はな]させました",
     "translation": "The teacher made me speak Japanese.",
+    "distractors": ["The teacher let me speak Japanese.", "The teacher made me speak English."],
     "pattern": "p53",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
@@ -3317,6 +3513,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "そんなはずがない",
     "furigana": "そんなはずがない",
     "translation": "That cannot be.",
+    "distractors": ["That must be so.", "That might be so."],
     "pattern": "p46",
     "wordBank": [
       { "ja": "そんな", "furigana": "そんな", "en": "such" },
@@ -3332,6 +3529,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "かのじょのせいでおくれました",
     "furigana": "彼女[かのじょ]のせいで遅[おく]れました",
     "translation": "I was late because of her.",
+    "distractors": ["I was late because of him.", "She was late because of me."],
     "pattern": "p49",
     "wordBank": [
       { "ja": "彼女", "furigana": "彼女[かのじょ]", "en": "she" },
@@ -3348,6 +3546,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "はやくかえしてほしいです",
     "furigana": "早[はや]く返[かえ]してほしいです",
     "translation": "I want you to give it back soon.",
+    "distractors": ["I want you to give it back later.", "I don't want it back."],
     "pattern": "p50",
     "wordBank": [
       { "ja": "早く", "furigana": "早[はや]く", "en": "soon" },
@@ -3363,6 +3562,7 @@ export const N3_SENTENCE_BANK: JapaneseSentence[] = [
     "kana": "せんせいによばれました",
     "furigana": "先生[せんせい]に呼[よ]ばれました",
     "translation": "I was called by the teacher.",
+    "distractors": ["I called the teacher.", "I was called by the manager."],
     "pattern": "p52",
     "wordBank": [
       { "ja": "先生", "furigana": "先生[せんせい]", "en": "teacher" },
