@@ -1543,8 +1543,7 @@ const App: React.FC = () => {
                   glosses hide while the question is open, for the same reason.
                 </p>
                 <p className="mt-2">
-                  Only the first N5 sentences carry a check so far. A sentence without
-                  one simply reveals its English as before.
+                  Every sentence in the bank carries a check, at all five levels.
                 </p>
               </section>
 
