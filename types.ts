@@ -54,6 +54,12 @@ export interface JapaneseSentence {
    * the English after a reveal. Keep it to one sentence: it is a key, not an essay.
    */
   nuance?: string;
+  /**
+   * Two wrong English readings, for the comprehension check. They should differ
+   * from the translation in subject, tense, polarity or one key detail — never by
+   * swapping in an unrelated topic, which lets the learner eliminate on sight.
+   */
+  distractors?: [string, string];
   wordBank: WordChunk[];
   /** Optional pattern id (p1…p35) from data/patterns.json. */
   pattern?: string;

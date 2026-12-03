@@ -541,6 +541,14 @@ const App: React.FC = () => {
   const [showFurigana, setShowFurigana] = useState(true);
   const [isSlowAudio, setIsSlowAudio] = useState(false);
   const [enableWordAudio, setEnableWordAudio] = useState(false);
+  /** Comprehension check: pick the English that matches what was heard. */
+  const [comprehensionOn, setComprehensionOn] = useState(
+    () => localStorage.getItem("zen-listen:comprehension") === "1",
+  );
+  const [compPick, setCompPick] = useState<number | null>(null);
+  const [compOptions, setCompOptions] = useState<
+    { text: string; correct: boolean }[] | null
+  >(null);
   const [showEigo, setShowEigo] = useState(false);
   const [showWordFurigana, setShowWordFurigana] = useState(false);
   /**
@@ -626,7 +634,26 @@ const App: React.FC = () => {
   // Every new sentence starts with its readings hidden again.
   useEffect(() => {
     setPeeked(false);
+    setCompPick(null);
+    setCompOptions(
+      sentence && sentence.distractors
+        ? shuffle(
+            [sentence.translation, ...sentence.distractors].map((text, i) => ({
+              text,
+              correct: i === 0,
+            })),
+          )
+        : null,
+    );
   }, [sentence]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("zen-listen:comprehension", comprehensionOn ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  }, [comprehensionOn]);
 
   // Apply the theme class, persist the choice and keep the PWA/status-bar colour
   // in sync so the browser chrome matches the page.
@@ -1190,6 +1217,14 @@ const App: React.FC = () => {
         : { total: 0, mastered: 0, assisted: 0 },
     [bank, progressMap, level],
   );
+  /** Glosses are hidden while the comprehension question is unanswered. */
+  const comprehensionPending = !!(
+    comprehensionOn &&
+    compOptions &&
+    isCorrect &&
+    compPick === null &&
+    !isViewingHistory
+  );
   const levelComplete = counts.total > 0 && counts.mastered === counts.total;
 
   // Progress of the batch being worked through right now.
@@ -1489,6 +1524,27 @@ const App: React.FC = () => {
                   <strong>Allow reading peek</strong> in the settings decides
                   whether the peek control appears at all. With it off there is no
                   crutch to reach for.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-bold text-black dark:text-ink mb-1">
+                  Comprehension check
+                </h3>
+                <p>
+                  Off by default. With it on, a sentence you have just built asks{" "}
+                  <strong>what did you hear?</strong> — three English readings, one
+                  right. The wrong ones differ in subject, tense or polarity, so you
+                  cannot eliminate on topic alone.
+                </p>
+                <p className="mt-2">
+                  It tests a different skill from assembling the chunks: assembling
+                  proves you heard the words, this proves you understood them. Word
+                  glosses hide while the question is open, for the same reason.
+                </p>
+                <p className="mt-2">
+                  Only the first N5 sentences carry a check so far. A sentence without
+                  one simply reveals its English as before.
                 </p>
               </section>
 
@@ -1828,6 +1884,10 @@ const App: React.FC = () => {
             label="Allow reading peek"
             checked={showWordFurigana}
             onChange={() => setShowWordFurigana(!showWordFurigana)}
+          />          <Toggle
+            label="Comprehension check"
+            checked={comprehensionOn}
+            onChange={() => setComprehensionOn(!comprehensionOn)}
           />
         </div>
 
@@ -2075,7 +2135,7 @@ const App: React.FC = () => {
                   <WordBlock
                     key={`selected-${idx}`}
                     chunk={chunk}
-                    showEigo={showEigo}
+                    showEigo={showEigo && !comprehensionPending}
                     showWordFurigana={showWordFurigana && peeked}
                     onClick={() => handleWordClick(chunk, idx, false)}
                     variant={isCorrect ? "correct" : "selected"}
@@ -2179,7 +2239,7 @@ const App: React.FC = () => {
                     <WordBlock
                       key={`bank-${idx}`}
                       chunk={chunk}
-                      showEigo={showEigo}
+                      showEigo={showEigo && !comprehensionPending}
                       showWordFurigana={showWordFurigana && peeked}
                       onClick={() => handleWordClick(chunk, idx, true)}
                       variant="available"
@@ -2305,7 +2365,30 @@ const App: React.FC = () => {
               {/* -------------------------------------- */}
 
               <div className="pt-4 max-w-lg mx-auto flex flex-col items-center min-h-[3rem]">
-                {!isViewingHistory && !showTranslation ? (
+                {!isViewingHistory &&
+                !showTranslation &&
+                comprehensionOn &&
+                compOptions ? (
+                  <div className="w-full">
+                    <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-muted">
+                      What did you hear?
+                    </p>
+                    <div className="flex w-full flex-col gap-2">
+                      {compOptions.map((option, index) => (
+                        <button
+                          key={index}
+                          onClick={() => {
+                            setCompPick(index);
+                            setShowTranslation(true);
+                          }}
+                          className="w-full rounded-xl border border-line px-4 py-2.5 text-left text-sm text-gray-700 dark:text-body transition-colors hover:border-line-2 hover:text-black dark:hover:text-ink"
+                        >
+                          {option.text}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : !isViewingHistory && !showTranslation ? (
                   <button
                     onClick={() => setShowTranslation(true)}
                     className="text-xs font-semibold tracking-[0.1em] text-gray-500 dark:text-muted hover:text-black dark:hover:text-ink transition-colors border-b border-line-2 hover:border-black dark:hover:border-ink pb-0.5"
@@ -2314,6 +2397,19 @@ const App: React.FC = () => {
                   </button>
                 ) : (
                   <>
+                    {compPick !== null && compOptions && !isViewingHistory && (
+                      <p
+                        className={`mb-2 text-xs font-semibold ${
+                          compOptions[compPick]?.correct
+                            ? "text-green-600 dark:text-green-400"
+                            : "text-amber-600 dark:text-amber-400"
+                        }`}
+                      >
+                        {compOptions[compPick]?.correct
+                          ? "Understood"
+                          : "Not quite — the answer is below"}
+                      </p>
+                    )}
                     <p className="text-xl text-gray-700 dark:text-body font-light tracking-wide animate-in fade-in duration-300">
                       {displayedSentence.translation}
                     </p>
