@@ -212,21 +212,42 @@ function tiles(sentence, chunks) {
 }
 
 /**
- * Chunks the sentence does not need: the plausible wrong answers.
+ * How many chunks the sentence does not need, capped at three.
  *
- * "Not needed" means the sentence still assembles without it - which is the only
- * test that matches what the learner experiences. A substring test gets this
- * wrong both ways: 車 is a decoy even though it sits inside 自転車, and a duplicate
- * を is a decoy even though を is in the sentence.
+ * The bank keeps exactly two, so a sentence with more is as wrong as one with
+ * fewer: the learner is left holding three pills that do not belong, with no way
+ * to know which. The count is the total minus the size of the largest set of
+ * chunks that can still cover the sentence exactly.
  */
 export function countDistractors(sentence) {
   const bare = String(sentence.kanji || "").replace(PUNCTUATION, "");
   const chunks = bareChunks(sentence);
-  let count = 0;
-  for (let i = 0; i < chunks.length; i += 1) {
-    if (canAssemble(bare, chunks.filter((_, index) => index !== i))) count += 1;
-  }
-  return count;
+
+  const counts = new Map();
+  for (const chunk of chunks) counts.set(chunk, (counts.get(chunk) ?? 0) + 1);
+  const keys = [...counts.keys()].filter(Boolean);
+  if (keys.length === 0) return chunks.length;
+
+  const memo = new Map();
+  const cover = (pos) => {
+    if (pos === bare.length) return 0;
+    const signature = `${pos}|${keys.map((key) => counts.get(key)).join(",")}`;
+    if (memo.has(signature)) return memo.get(signature);
+    let best = -1;
+    for (const key of keys) {
+      if (counts.get(key) === 0 || !bare.startsWith(key, pos)) continue;
+      counts.set(key, counts.get(key) - 1);
+      const rest = cover(pos + key.length);
+      counts.set(key, counts.get(key) + 1);
+      if (rest >= 0) best = Math.max(best, rest + 1);
+    }
+    memo.set(signature, best);
+    return best;
+  };
+
+  const used = cover(0);
+  if (used < 0) return 3; // cannot be built at all; sentenceDefects reports that
+  return Math.min(3, chunks.length - used);
 }
 
 

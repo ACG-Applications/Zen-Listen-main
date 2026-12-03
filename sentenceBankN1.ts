@@ -422,16 +422,15 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "時間", "furigana": "時間[じかん]", "en": "time" },
       { "ja": "が", "furigana": "が", "en": "subject marker" },
       { "ja": "経つ", "furigana": "経[た]つ", "en": "pass" },
-      { "ja": "に", "furigana": "に", "en": "particle" },
-      { "ja": "つれて", "furigana": "つれて", "en": "as" },
       { "ja": "その", "furigana": "その", "en": "that" },
       { "ja": "事故", "furigana": "事故[じこ]", "en": "accident" },
       { "ja": "の", "furigana": "の", "en": "of" },
       { "ja": "記憶", "furigana": "記憶[きおく]", "en": "memory" },
       { "ja": "も", "furigana": "も", "en": "also" },
       { "ja": "薄れていった", "furigana": "薄[うす]れていった", "en": "faded" },
-      { "ja": "強くなっていった", "furigana": "強[つよ]くなっていった", "en": "became stronger " },
-      { "ja": "につれて", "furigana": "につれて", "en": "as " }
+      { "ja": "につれて", "furigana": "につれて", "en": "as" },
+      { "ja": "強くなっていった", "furigana": "強[つよ]くなっていった", "en": "became stronger" },
+      { "ja": "弱くなっていった", "furigana": "弱[よわ]くなっていった", "en": "became weaker" }
     ]
   },
   {
@@ -1245,8 +1244,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "と", "furigana": "と", "en": "quoting particle" },
       { "ja": "わかった", "furigana": "わかった", "en": "understood" },
       { "ja": "笑った", "furigana": "笑[わら]った", "en": "laughed" },
-      { "ja": "遠い", "furigana": "遠[とお]い", "en": "far" },
-      { "ja": "少ない", "furigana": "少[すく]ない", "en": "few" }
+      { "ja": "泣かなかった", "furigana": "泣[な]かなかった", "en": "did not cry" }
     ]
   },
   {
@@ -1544,8 +1542,7 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "わかった", "furigana": "わかった", "en": "understood" },
       { "ja": "子供", "furigana": "子供[こども]", "en": "child" },
       { "ja": "忘れた", "furigana": "忘[わす]れた", "en": "forgot" },
-      { "ja": "見なかった", "furigana": "見[み]なかった", "en": "did not see" },
-      { "ja": "の", "furigana": "の", "en": "of" },
+      { "ja": "の", "furigana": "の", "en": "of" }
     ]
   },
   {
@@ -1948,7 +1945,6 @@ export const N1_SENTENCE_BANK: JapaneseSentence[] = [
     "pattern": "p77",
     "wordBank": [
       { "ja": "静か", "furigana": "静[しず]か", "en": "quiet" },
-      { "ja": "な", "furigana": "な", "en": "is" },
       { "ja": "どころか", "furigana": "どころか", "en": "far from" },
       { "ja": "とても", "furigana": "とても", "en": "very" },
       { "ja": "うるさい", "furigana": "うるさい", "en": "noisy" },

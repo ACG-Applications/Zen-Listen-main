@@ -171,7 +171,6 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "を", "furigana": "を", "en": "object marker" },
       { "ja": "見ました", "furigana": "見[み]ました", "en": "saw" },
       { "ja": "見ます", "furigana": "見[み]ます", "en": "see" },
-      { "ja": "大きい", "furigana": "大[おお]きい", "en": "big" },
       { "ja": "に", "furigana": "に", "en": "at" }
     ]
   },
@@ -692,7 +691,6 @@ export const N5_SENTENCE_BANK: JapaneseSentence[] = [
     "wordBank": [
       { "ja": "新しい", "furigana": "新[あたら]しい", "en": "new" },
       { "ja": "隣人", "furigana": "隣人[りんじん]", "en": "neighbour" },
-      { "ja": "の", "furigana": "の", "en": "of / 's" },
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "とても", "furigana": "とても", "en": "very" },
       { "ja": "親切", "furigana": "親切[しんせつ]", "en": "kind" },

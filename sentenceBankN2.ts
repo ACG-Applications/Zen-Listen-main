@@ -1021,7 +1021,6 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "は", "furigana": "は", "en": "topic marker" },
       { "ja": "信じ", "furigana": "信[しん]じ", "en": "believe" },
       { "ja": "かねます", "furigana": "かねます", "en": "find it hard to" },
-      { "ja": "します", "furigana": "します", "en": "do" },
       { "ja": "聞きます", "furigana": "聞[き]きます", "en": "ask" },
       { "ja": "話します", "furigana": "話[はな]します", "en": "speak" }
     ]
@@ -1036,7 +1035,6 @@ export const N2_SENTENCE_BANK: JapaneseSentence[] = [
     "wordBank": [
       { "ja": "承知", "furigana": "承知[しょうち]", "en": "consent" },
       { "ja": "しかねます", "furigana": "しかねます", "en": "find it hard to" },
-      { "ja": "します", "furigana": "します", "en": "do" },
       { "ja": "決めます", "furigana": "決[き]めます", "en": "decide" },
       { "ja": "答えます", "furigana": "答[こた]えます", "en": "answer" }
     ]

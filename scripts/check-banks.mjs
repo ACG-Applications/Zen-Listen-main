@@ -75,7 +75,10 @@ for (const { level, file } of BANKS) {
       }
     }
 
-    if (countDistractors(sentence) < 2) stats.thinDistractors += 1;
+    const distractors = countDistractors(sentence);
+    if (distractors < 2) stats.thinDistractors += 1;
+    else if (distractors > 2)
+      defects.push(`${where}: ${distractors === 3 ? "three or more" : distractors} distractors, the bank keeps two`);
 
     const worst = worstWordLevel(sentence, levelOfWord);
     if (worst) {

@@ -2583,9 +2583,6 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
       { "ja": "飲みます", "furigana": "飲[の]みます", "en": "drink" },
       { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" },
-      { "ja": "待ちます", "furigana": "待[ま]ちます", "en": "wait" },
-      { "ja": "行きます", "furigana": "行[い]きます", "en": "go" },
-      { "ja": "休みます", "furigana": "休[やす]みます", "en": "rest" },
       { "ja": "を", "furigana": "を", "en": "object marker" }
     ]
   },
@@ -2653,9 +2650,7 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "薬", "furigana": "薬[くすり]", "en": "medicine" },
       { "ja": "飲みます", "furigana": "飲[の]みます", "en": "drink" },
       { "ja": "休みます", "furigana": "休[やす]みます", "en": "rest" },
-      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" },
-      { "ja": "待ちます", "furigana": "待[ま]ちます", "en": "wait" },
-      { "ja": "行きます", "furigana": "行[い]きます", "en": "go" },
+      { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
       { "ja": "を", "furigana": "を", "en": "object marker" }
     ]
   },
@@ -2915,10 +2910,6 @@ export const N4_SENTENCE_BANK: JapaneseSentence[] = [
       { "ja": "します", "furigana": "します", "en": "do" },
       { "ja": "食べます", "furigana": "食[た]べます", "en": "eat" },
       { "ja": "見ます", "furigana": "見[み]ます", "en": "watch" },
-      { "ja": "出る", "furigana": "出[で]る", "en": "leave" },
-      { "ja": "買います", "furigana": "買[か]います", "en": "buy" },
-      { "ja": "帰ります", "furigana": "帰[かえ]ります", "en": "go home" },
-      { "ja": "読みます", "furigana": "読[よ]みます", "en": "read" },
       { "ja": "を", "furigana": "を", "en": "object marker" }
     ]
   },
