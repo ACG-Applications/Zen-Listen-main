@@ -1290,7 +1290,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700">
+    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700 xl:flex-row xl:items-start xl:justify-center xl:gap-12">
       <ProgressRail
         level={level}
         setMastered={railSetMastered}
@@ -1674,7 +1674,7 @@ const App: React.FC = () => {
         </div>
       )}
 
-      <div className="zl-controls z-30 flex w-full flex-col items-end space-y-4 xl:fixed xl:right-12 xl:top-12 xl:w-auto xl:space-y-0 xl:gap-y-4">
+      <div className="zl-controls z-30 flex w-full flex-col items-end space-y-4 xl:order-2 xl:sticky xl:top-10 xl:w-80 xl:shrink-0 xl:space-y-0 xl:gap-y-4">
         {/* --- Antonio (top right) --- */}
         <img
           src={`${import.meta.env.BASE_URL}Antonio.png`}
@@ -1851,7 +1851,7 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 xl:pt-24">
+      <div className="max-w-2xl w-full flex-grow flex flex-col items-center justify-center space-y-8 pt-4 pb-12 xl:order-1 xl:pt-6">
         <header className="text-center opacity-40">
           <h1 className="text-sm font-medium tracking-[0.3em] uppercase">
             {isViewingHistory
