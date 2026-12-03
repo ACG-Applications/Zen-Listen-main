@@ -2245,6 +2245,12 @@ const App: React.FC = () => {
                     />
                   ))}
                 </div>
+
+                {!isCorrect && !isRevealed && availableWords.length === 0 && (
+                  <p className="text-xs text-amber-600 dark:text-amber-400 text-center animate-in fade-in duration-300">
+                    That isn&apos;t it — tap a word in your answer to send it back
+                  </p>
+                )}
               </div>
             )}
           </div>
