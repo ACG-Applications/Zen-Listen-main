@@ -1290,7 +1290,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700 xl:flex-row xl:items-start xl:justify-center xl:gap-12">
+    <div className="app-shell flex flex-col items-center p-4 md:p-8 bg-page text-[#2c2c2c] dark:text-ink selection:bg-raised dark:selection:bg-white/10 font-sans transition-all duration-700">
       <ProgressRail
         level={level}
         setMastered={railSetMastered}
@@ -1674,6 +1674,9 @@ const App: React.FC = () => {
         </div>
       )}
 
+      {/* The reading area and the controls share a row at xl; the footer stays
+          below both, so it can never be picked up as a third column. */}
+      <div className="flex w-full flex-col items-center xl:flex-row xl:items-start xl:justify-center xl:gap-12">
       <div className="zl-controls z-30 flex w-full flex-col items-end space-y-4 xl:order-2 xl:sticky xl:top-10 xl:w-80 xl:shrink-0 xl:space-y-0 xl:gap-y-4">
         {/* --- Antonio (top right) --- */}
         <img
@@ -2554,6 +2557,7 @@ const App: React.FC = () => {
             )}
           </div>
         )}
+      </div>
       </div>
 
       <footer className="mt-auto pt-8 text-[10px] text-gray-500 dark:text-muted opacity-60 hover:opacity-100 transition-opacity duration-300 text-center px-4 w-full">
